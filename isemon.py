@@ -45,7 +45,7 @@ dashboard reads. Every part of it is also a command:
 """
 
 # Bumped by hand with every change to this file.
-__version__ = '1.10.383'
+__version__ = '1.10.384'
 # How far back it is safe to go from this version (1.10.232): the oldest one
 # that can still run on a database this version has used - the same tables,
 # the same columns, nothing written that it would misread. Going back to it
@@ -5764,7 +5764,11 @@ OTP_SAYS = {
     'scratch-token used': 'a one-off recovery code was used',
     'not a valid token': 'the token was wrong',
     'token has already been used once': 'that token had been used already',
-    'pincodes file not found!': 'this account has nothing enrolled here',
+    # Not an account with nothing enrolled (1.10.384): totpcgi says it when
+    # what was typed is no code of the token's length - the password typed
+    # again, a digit missing or one too many - and it looks, as for a PIN
+    # in front of the code, for a file of PINs nobody has.
+    'pincodes file not found!': 'not a code: a password, or the wrong length, was typed',
     # otp (1.0.x, the replacement for totpcgi), word for word out of its
     # source: the same line, more things it can say. A code sent by mail or
     # by SMS (otp 1.0.76) is accepted in words of its own.
@@ -30427,6 +30431,53 @@ class Storage(object):
         'Not a valid token (confirming a new token - too many, the new key is thrown away)',
     )
 
+    # What 1.10.226 to 1.10.383 wrote for totpcgi's "pincodes file not found!".
+    OTP_PINCODES_WAS = 'this account has nothing enrolled here'
+
+    def mend_otp_pincodes(self):
+        """totpcgi's "pincodes file not found!" said as what it is, once
+        (1.10.384): it was written as an account with nothing enrolled, which
+        is otp's own different sentence. The two are told apart by what the
+        record says the server wrote."""
+        if self.mended_once('otp_pincodes', '1.10.384'):
+            return 0
+        fixed = 0
+        try:
+            rows = self.db.execute(
+                "SELECT session, detail FROM failed WHERE kind = 'otp' AND reason = ?",
+                (self.OTP_PINCODES_WAS,)).fetchall()
+            mine = []
+            for row in rows:
+                try:
+                    text = self.unpack_detail(row['detail'])
+                except Exception:                   # noqa: BLE001
+                    continue
+                if isinstance(text, (bytes, bytearray, memoryview)):
+                    text = bytes(text).decode('utf-8', 'replace')
+                if 'pincodes file not found' in str(text or '').lower():
+                    mine.append(row['session'])
+            if mine:
+                words = otp_words('pincodes file not found!')
+                with self.db_write() as db:
+                    for at in range(0, len(mine), 500):
+                        some = mine[at:at + 500]
+                        cur = db.execute(
+                            'UPDATE failed SET reason = ? WHERE session IN (%s)'
+                            % ','.join('?' * len(some)), [words] + some)
+                        fixed += max(0, cur.rowcount or 0)
+        except sqlite3.Error as e:
+            log('putting totpcgi\u2019s "pincodes file not found" into words: %s'
+                % str(e)[:120], 'warn')
+            return fixed
+        if fixed:
+            self.forget_distinct()
+            if str(self.get_meta('seen_state') or '') in ('ready', 'building'):
+                self.seen_reset('totpcgi\u2019s "pincodes file not found" was put into words')
+        self.mended_done('otp_pincodes', '1.10.384')
+        log('database: a one-time repair, otp pincodes - %d refusal(s) now say a code '
+            'was not typed' % fixed, 'info')
+        return fixed
+
     def mend_otp_words(self):
         """otp's refusals in the page's words (1.10.226), once.
 
@@ -50364,6 +50415,7 @@ class Daemon(object):
         self.store.mend_ban_spellings()
         self.store.mend_pg_tables()
         self.store.mend_otp_words()
+        self.store.mend_otp_pincodes()
         self.store.mend_otp_pairs()
         self._settings_serial = self.store.settings_serial()
         self._config_stamp = config_file_stamp()

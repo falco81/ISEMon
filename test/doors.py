@@ -409,7 +409,7 @@ ok('...and which of the two token servers answered', got['server'], 'otpsec')
 bad = store.failed_rows(kind='otp')[0]
 ok('a refusal is put in words a person can act on',
    sorted(r['reason'] for r in bad),
-   ['the token was wrong', 'this account has nothing enrolled here'])
+   ['not a code: a password, or the wrong length, was typed', 'the token was wrong'])
 ok('the loopback is not written down as an address, because it is this server',
    [r['ip'] for r in bad], ['', ''])
 ok('a token attempt never counts towards a ban',

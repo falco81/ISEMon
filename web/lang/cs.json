@@ -3,7 +3,7 @@
   "code": "cs",
   "name": "Čeština",
   "english": "Czech",
-  "version": "1.10.383",
+  "version": "1.10.384",
   "made": "2026-10-02",
   "about": "Texty dashboardu v češtině. Stejná ID jako en.json; měňte jen \"text\", nikdy \"source\". Prázdný text znamená: zobrazit anglicky."
  },
@@ -18980,6 +18980,14 @@
    "source": "Norway",
    "text": "Norsko"
   },
+  "s.not-a-code-a-password-or.ddf6e6ce": {
+   "source": "not a code: a password, or the wrong length",
+   "text": "nezadán kód: heslo nebo špatná délka"
+  },
+  "s.not-a-code-a-password-or.ea660617": {
+   "source": "not a code: a password, or the wrong length, was typed",
+   "text": "nezadán kód: zadáno heslo nebo text špatné délky"
+  },
   "s.not-a-country-the-country-database.1f6cbed9": {
    "source": "Not a country: the country database has no place for this address. It is usually a private range (10.x, 172.16–31.x, 192.168.x), a reserved block, or something not allocated to anybody. Nothing is judged by a country either way.",
    "text": "Není to země: databáze zemí pro tuto adresu nemá žádné místo. Obvykle jde o privátní rozsah (10.x, 172.16–31.x, 192.168.x), rezervovaný blok nebo něco, co nikomu nebylo přiděleno. Podle země se tak či onak nic neposuzuje."
@@ -34336,10 +34344,6 @@
    "source": "this account has nothing enrolled here",
    "text": "tento účet tu nemá nic založeno"
   },
-  "s.this-account-has-nothing-enrolled-on.496e5c78": {
-   "source": "This account has nothing enrolled on the token server at all. Not a wrong number — a person who was never set up, or was set up somewhere else.",
-   "text": "Tento účet nemá na tokenovém serveru vůbec nic zaregistrováno. Nejde o chybné číslo — jde o uživatele, který nikdy nebyl nastaven, nebo byl nastaven jinde."
-  },
   "s.this-account-has-nothing-enrolled-on.c5063929": {
    "source": "This account has nothing enrolled on the token server at all. Not a wrong number — a person who was never set up.",
    "text": "Tento účet nemá na tokenovém serveru vůbec nic založeno. Nejde o chybné číslo – člověk, kterému nikdo nic nenastavil."
@@ -37731,6 +37735,10 @@
   "s.what-was-trying-it.1b919a5f": {
    "source": "What was trying it",
    "text": "Co to zkoušelo"
+  },
+  "s.what-was-typed-into-the-second.b4b41375": {
+   "source": "What was typed into the second window was no code at all: not a number of the token’s length — most often the directory password typed again, or a code with a digit missing or one too many. The token server then looks for a PIN in front of the code, finds no file of PINs, and says so. Not an account with nothing enrolled.",
+   "text": "Do druhého okna nebyl zadán kód: nebylo to číslo délky tokenu – nejčastěji znovu zadané doménové heslo, nebo kód s chybějící či přebývající číslicí. Token server pak hledá PIN před kódem, nenajde soubor s PINy a ohlásí to. Nejde o účet bez zaregistrovaného tokenu."
   },
   "s.what-was-written-down.488d9aab": {
    "source": "what was written down",
@@ -48673,6 +48681,10 @@
   "s.there-libgssapi-krb5.0fe3b7d9": {
    "source": "there (libgssapi_krb5)",
    "text": "je tu (libgssapi_krb5)"
+  },
+  "s.this-account-has-nothing-enrolled-on.496e5c78": {
+   "source": "This account has nothing enrolled on the token server at all. Not a wrong number — a person who was never set up, or was set up somewhere else.",
+   "text": "Tento účet nemá na tokenovém serveru vůbec nic zaregistrováno. Nejde o chybné číslo — jde o uživatele, který nikdy nebyl nastaven, nebo byl nastaven jinde."
   },
   "s.this-browser-cannot-have-the-card.fdb4cd76": {
    "source": "This browser cannot have the card checked (as an iPad cannot): this sign-in is not watched.",

@@ -49,11 +49,12 @@ ok('...a step out of time', W('Valid token within window size used'),
 ok('...a recovery code', W('Scratch-token used'), 'a one-off recovery code was used')
 ok('...wrong', W('Not a valid token'), 'the token was wrong')
 ok('...used already', W('Token has already been used once'), 'that token had been used already')
-ok('...nothing enrolled', W('pincodes file not found!'), 'this account has nothing enrolled here')
+# (1.10.384: totpcgi says it when what was typed is no code of the token's length)
+ok('...no code typed', W('pincodes file not found!'), 'not a code: a password, or the wrong length, was typed')
 ok('otp: a code by SMS', W('Code sent by SMS accepted'), 'a code by SMS was right')
 ok('otp: a code by mail', W('Code sent by mail accepted'), 'a code by mail was right')
-ok('otp: nothing enrolled, in its words, the same as totpcgi\'s',
-   W('No token is enrolled for this account'), W('pincodes file not found!'))
+ok('otp: nothing enrolled, in its words',
+   W('No token is enrolled for this account'), 'this account has nothing enrolled here')
 ok('otp: rate limit', W('Rate-limit reached, please try again later'),
    'too many tries: held back for a while')
 ok('otp: locked out', W('Locked out after too many wrong codes, please try again later'),
@@ -238,7 +239,7 @@ got = [tuple(r) for r in db.execute(
     "SELECT username, reason FROM failed WHERE kind = 'otp' AND server IN ('otp', 'otpsec') "
     'ORDER BY ts')]
 ok('the same words for the same lines', got,
-   [('pkolar', 'the token was wrong'), ('edvorak', 'this account has nothing enrolled here')])
+   [('pkolar', 'the token was wrong'), ('edvorak', 'not a code: a password, or the wrong length, was typed')])
 ok('...and a sign-in nothing more than it was',
    [tuple(r) for r in db.execute("SELECT subtype, service FROM passed WHERE server = 'otp'")],
    [('Valid token used', '')])

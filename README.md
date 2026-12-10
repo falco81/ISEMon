@@ -372,6 +372,18 @@ working.
 
 ## Version
 
+1.10.384
+
+- **otp: "pincodes file not found!" said as what it is** (test/fixes384_otp.py):
+  totpcgi says it when what was typed into the VPN's second window is no code
+  of the token's length - the directory password typed again, a code with a
+  digit missing or one too many - and it looks for a PIN in front of the code
+  in a file nobody has. It was shown as *this account has nothing enrolled
+  here*, which is otp's own, different sentence. It is now *not a code: a
+  password, or the wrong length, was typed*, with why beside it; the refusals
+  already kept are put right once, told apart by what the record says the
+  server wrote.
+
 1.10.383
 
 - **Every number and the rows it opens** - a check of every overview and table

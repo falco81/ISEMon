@@ -34625,7 +34625,7 @@ var TOKEN_WORDS = {
   'scratch-token used': ['a one-off recovery code', 'warn'],
   'not a valid token': ['the token was wrong', 'crit'],
   'token has already been used once': ['that token was used already', 'warn'],
-  'pincodes file not found!': ['nothing enrolled for this account', 'warn'],
+  'pincodes file not found!': ['not a code: a password, or the wrong length', 'warn'],
   /* otp, the replacement for totpcgi (1.10.226), word for word out of its
      source. */
   'code sent by sms accepted': ['a code by SMS was right', 'ok'],
@@ -34778,8 +34778,12 @@ var TOKEN_SAYS = {
     + 'while it changed; all day is a token out of step, or somebody guessing.',
   'token has already been used once': 'That exact number had been used before. The software '
     + 'refuses a repeat on purpose: it is what stops somebody replaying a number they saw.',
-  'pincodes file not found!': 'This account has nothing enrolled on the token server at all. '
-    + 'Not a wrong number \u2014 a person who was never set up, or was set up somewhere else.',
+  /* (1.10.384: it was said as an account with nothing enrolled.) */
+  'pincodes file not found!': 'What was typed into the second window was no code at all: not '
+    + 'a number of the token\u2019s length \u2014 most often the directory password typed '
+    + 'again, or a code with a digit missing or one too many. The token server then looks for '
+    + 'a PIN in front of the code, finds no file of PINs, and says so. Not an account with '
+    + 'nothing enrolled.',
   'code sent by sms accepted': 'otp sent a code by SMS after the directory password, and the '
     + 'one typed into the VPN\u2019s second window was it.',
   'code sent by mail accepted': 'otp mailed a code after the directory password, and the one '
