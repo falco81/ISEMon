@@ -215,7 +215,9 @@ try:
     # whether a job was interrupted goes by when its last line arrived).
     with store.db_write() as db:
         db.execute("UPDATE acme_jobs SET at = ? WHERE job = '4'", (now - 5 * 3600,))
-    v = store.acme_jobs_view(30)
+    # A month back from the day the sample was written, whatever day this is
+    # run on (1.10.384: from early December job 4711 fell out of the month).
+    v = store.acme_jobs_view(30 + max(0, int((time.time() - NOW) // 86400)))
     k = v['kpi']
     states = {j['job']: j['state'] for j in v['jobs']}
     ok('each job as it ended - or interrupted, or still running',
@@ -240,7 +242,7 @@ try:
     rows = store.acme_job_lines('4711', 'acme1')
     ok('one job, in the order it ran', [r['event'] for r in rows],
        ['start', 'step', 'http', 'step', 'http', 'validation', 'validation', 'end'])
-    c = store.acme_checks_view(30)
+    c = store.acme_checks_view(30 + max(0, int((time.time() - NOW) // 86400)))
     ok('the checks: as it stands, and when it began failing',
        (c['checks'][0]['state'], c['checks'][0]['fails'], c['incidents'][0]['went']),
        ('old', 1, 'bad'))
@@ -277,7 +279,8 @@ try:
     ok('the Jobs page', (st, d['on'], d['kpi']['failed']), (200, True, 1))
     st, d = call('/api/acmelog/job?job=4711&node=acme1', look)
     ok('one job', (st, len(d['rows']), d['rows'][0]['tag']), (200, 8, 'acme-jobs'))
-    st, d = call('/api/acmelog/checks?days=30', look)
+    st, d = call('/api/acmelog/checks?days=%d'
+                 % (30 + max(0, int((time.time() - NOW) // 86400))), look)
     ok('the Checks page', (st, len(d['checks'])), (200, 1))
     ok('signed out: not', call('/api/acmelog/jobs')[0], 401)
 

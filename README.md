@@ -383,6 +383,8 @@ working.
   password, or the wrong length, was typed*, with why beside it; the refusals
   already kept are put right once, told apart by what the record says the
   server wrote.
+- test/fixes288_acmejobs.py: its sample's month is counted from the day the
+  sample was written, whatever day it is run on.
 
 1.10.383
 
