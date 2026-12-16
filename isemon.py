@@ -45,7 +45,7 @@ dashboard reads. Every part of it is also a command:
 """
 
 # Bumped by hand with every change to this file.
-__version__ = '1.10.387'
+__version__ = '1.10.388'
 # How far back it is safe to go from this version (1.10.232): the oldest one
 # that can still run on a database this version has used - the same tables,
 # the same columns, nothing written that it would misread. Going back to it
@@ -47960,7 +47960,11 @@ class Storage(object):
                 # emergency lock that has to outlive the next sign-in, and
                 # resetting it here quietly undid it.
                 'ON CONFLICT(name) DO UPDATE SET role=excluded.role, from_dir=1, '
-                'dn=excluded.dn, display=excluded.display, groups=excluded.groups, '
+                'dn=excluded.dn, display=excluded.display, '
+                # ...the groups known kept while every group is asked after
+                # the sign-in (1.10.388), rather than cut to the direct ones.
+                'groups=CASE WHEN ? = 1 AND COALESCE(users.groups, \'\') <> \'\' '
+                'THEN users.groups ELSE excluded.groups END, '
                 'must_change=0',
                 (name, '', said.get('role') or 'readonly', now, 'the directory',
                  said.get('dn') or '', said.get('display') or '',
@@ -47968,7 +47972,14 @@ class Storage(object):
                  # distinguished names; 600 cut most administrators' lists in
                  # half, mid-name, and the account page showed the stumps.
                  ', '.join(said.get('groups') or [])[:4000],
-                 'from the directory'))
+                 'from the directory', 1 if said.get('groups_later') else 0))
+
+    def put_directory_groups(self, name, groups):
+        """Every group a directory account is in, asked after it signed in
+        (1.10.388), for the accounts page."""
+        with self.db_write() as db:
+            db.execute('UPDATE users SET groups=? WHERE name=? AND COALESCE(from_dir,0)=1',
+                       (', '.join(groups or [])[:4000], str(name or '').strip().lower()))
 
     def directory_users(self):
         """The accounts the directory owns, as they were last seen."""
@@ -62526,19 +62537,11 @@ class Daemon(object):
         chain - one more search, rather than walking the tree one group at a
         time over a link that may be slow.
         """
-        out = set()
+        out = self.directory_direct(entry)
 
         def note(dn):
-            dn = str(dn or '').strip()
-            if not dn:
-                return
-            out.add(dn.lower())
-            first = dn.split(',', 1)[0]
-            if '=' in first:
-                out.add(first.split('=', 1)[1].strip().lower())
+            out.update(self._directory_names(dn))
 
-        for dn in entry.get('attrs', {}).get('memberOf', []) or []:
-            note(dn)
         if int(CONFIG.get('directory_nested') or 0):
             whose = (entry.get('attrs', {}).get('distinguishedName')
                      or [entry.get('dn') or ''])[0]
@@ -62558,6 +62561,139 @@ class Daemon(object):
                     log('the directory would not follow nested groups: %s'
                         % str(e)[:120], 'debug')
         return out
+
+    @staticmethod
+    def _directory_names(dn):
+        """A group's distinguished name and its own name, lower-cased - what
+        a role's group may be written as."""
+        dn = str(dn or '').strip()
+        if not dn:
+            return set()
+        out = {dn.lower()}
+        first = dn.split(',', 1)[0]
+        if '=' in first:
+            out.add(first.split('=', 1)[1].strip().lower())
+        return out
+
+    def directory_direct(self, entry):
+        """The groups somebody was put in directly: their `memberOf`, read
+        with the account - nothing more is asked."""
+        out = set()
+        for dn in entry.get('attrs', {}).get('memberOf', []) or []:
+            out.update(self._directory_names(dn))
+        return out
+
+    # The groups named for the roles as the directory has them (1.10.388):
+    # {(base, as written): (when, [distinguished names])}, a few minutes.
+    DIR_WANTED_DNS = {}
+    DIR_WANTED_TTL_S = 300
+    DIR_WANTED_MAX = 500
+
+    def directory_wanted_dns(self, link, wanted):
+        """A role's group as written in the settings - its whole name or
+        just its own - as the distinguished names of the groups it is, under
+        the base: those the search for the groups somebody is in found before
+        (1.10.388), and no other. Kept a few minutes."""
+        base = str(CONFIG.get('directory_base') or '').strip()
+        key = (base.lower(), wanted)
+        now = time.time()
+        got = self.DIR_WANTED_DNS.get(key)
+        if got and 0 <= now - got[0] < self.DIR_WANTED_TTL_S:
+            return got[1]
+        if '=' in wanted.split(',', 1)[0]:
+            found = link.search(wanted, ldap_equal('objectClass', 'group'),
+                                ('distinguishedName',), scope=0, limit=1)
+        else:
+            found = link.search(base, ldap_and(ldap_equal('objectClass', 'group'),
+                                               ldap_equal('cn', wanted)),
+                                ('distinguishedName',), limit=50)
+        dns = []
+        for one in found or []:
+            dn = str((one.get('attrs', {}).get('distinguishedName') or [one.get('dn') or ''])[0])
+            low = dn.lower()
+            # Under the base, as the search over it was: the group itself,
+            # not its name, decides (a namesake elsewhere is not it).
+            if dn and (not base or low == base.lower() or low.endswith(',' + base.lower())) \
+                    and wanted in self._directory_names(dn):
+                dns.append(dn)
+        if len(self.DIR_WANTED_DNS) >= self.DIR_WANTED_MAX:
+            for old in sorted(self.DIR_WANTED_DNS, key=lambda k: self.DIR_WANTED_DNS[k][0])[
+                    :self.DIR_WANTED_MAX // 4]:
+                self.DIR_WANTED_DNS.pop(old, None)
+        self.DIR_WANTED_DNS[key] = (now, dns)
+        return dns
+
+    def directory_role_of(self, link, entry):
+        """Which role somebody earns, as directory_role(directory_groups())
+        says, without asking the directory for every group they are in
+        (1.10.388). That asked the whole domain for the groups with them in
+        their chain of members - seconds in a directory of thousands of
+        groups, at every sign-in. Now: what `memberOf` says directly, and
+        then, nesting on, one question of their own entry for each group a
+        role is given by - is it in this group, at any depth - in the order
+        the roles go, the first that answers yes deciding. Milliseconds."""
+        direct = self.directory_direct(entry)
+        nested = int(CONFIG.get('directory_nested') or 0)
+        whose = (entry.get('attrs', {}).get('distinguishedName')
+                 or [entry.get('dn') or ''])[0]
+        for role, key in (('fulladmin', 'directory_admin_group'),
+                          ('banadmin', 'directory_banadmin_group'),
+                          ('readonly', 'directory_readonly_group')):
+            wanted = self.directory_wanted(key)
+            if wanted & direct:
+                return role
+            if not nested or not whose:
+                continue
+            for w in sorted(wanted):
+                try:
+                    dns = self.directory_wanted_dns(link, w)
+                except LdapError as e:
+                    log('the directory would not say which group %s is: %s'
+                        % (w, str(e)[:120]), 'debug')
+                    continue
+                for g in dns:
+                    try:
+                        hit = link.search(whose, ldap_in_chain('memberOf', g), ('cn',),
+                                          scope=0, limit=1)
+                    except LdapError as e:
+                        # As before: a directory that will not follow the
+                        # nesting still answered the direct question.
+                        log('the directory would not follow nested groups: %s'
+                            % str(e)[:120], 'debug')
+                        continue
+                    if hit:
+                        return role
+        return None
+
+    def directory_groups_later(self, said):
+        """Every group somebody is in, for the accounts page only - asked
+        after they are in, on a thread of its own, never in the way of the
+        sign-in (1.10.388)."""
+        if not said.get('groups_later'):
+            return
+        name, dn = str(said.get('name') or ''), str(said.get('dn') or '')
+        if not name or not dn:
+            return
+
+        def run():
+            link = None
+            try:
+                link = self.directory_reader()
+                found = link.search(dn, ldap_present('objectClass'), self.WANTED_ATTRS,
+                                    scope=0, limit=1)
+                if found:
+                    self.store.put_directory_groups(
+                        name, sorted(self.directory_groups(link, found[0]))[:40])
+            except Exception as e:                      # noqa: BLE001
+                log('%s: every group, for the accounts page: %s' % (name, str(e)[:160]),
+                    'debug')
+            finally:
+                if link is not None:
+                    try:
+                        link.close()
+                    except Exception:                   # noqa: BLE001
+                        pass
+        threading.Thread(target=run, name='dir-groups', daemon=True).start()
 
     @staticmethod
     def directory_wanted(key):
@@ -62671,8 +62807,10 @@ class Daemon(object):
                 check.bind(who, password)
             finally:
                 check.close()
-            groups = self.directory_groups(link, entry)
-            role = self.directory_role(groups)
+            # The role from the groups named for it, asked of their entry
+            # (1.10.388); every group they are in is asked after they are in.
+            role = self.directory_role_of(link, entry)
+            groups = self.directory_direct(entry)
             if not role and not self.directory_any_group():
                 # No group named for any role (1.10.221): nobody from the
                 # directory gets in. Said apart in the events, so that the
@@ -62708,6 +62846,7 @@ class Daemon(object):
                             or entry['attrs'].get('sAMAccountName') or [''])[0],
                 'mail': (entry['attrs'].get('mail') or [''])[0],
                 'groups': sorted(groups)[:40],
+                'groups_later': bool(int(CONFIG.get('directory_nested') or 0)),
             }
         finally:
             link.close()
@@ -62779,7 +62918,7 @@ class Daemon(object):
                 role = None
                 if not gone and not off:
                     try:
-                        role = self.directory_role(self.directory_groups(link, entry))
+                        role = self.directory_role_of(link, entry)
                     except LdapError:
                         continue
                 if gone or off or not role:
@@ -63680,6 +63819,7 @@ class Daemon(object):
                     log('%s came back from the directory as %s, was %s'
                         % (name, said['role'], was), 'info')
                 self.store.remember_directory_user(said)
+                self.directory_groups_later(said)
                 # ...and the rows made before under the other names of the
                 # same person put into this one (1.10.339).
                 try:
@@ -63955,10 +64095,10 @@ class Daemon(object):
             ends = krb_filetime((attrs.get('accountExpires') or [''])[0])
             if ends and ends < time.time():
                 raise KrbError('the directory says the account %s has expired' % user)
-            groups = self.directory_groups(link, entry)
+            role = self.directory_role_of(link, entry)
+            groups = self.directory_direct(entry)
         finally:
             link.close()
-        role = self.directory_role(groups)
         if not role:
             raise KrbError('%s is known, and none of the groups given a role here holds it'
                            % principal)
@@ -63974,7 +64114,8 @@ class Daemon(object):
                     (attrs.get('userPrincipalName') or [''])[0], user) if str(v or '').strip()}),
                 'role': role,
                 'display': (attrs.get('displayName') or attrs.get('sAMAccountName') or [''])[0],
-                'mail': (attrs.get('mail') or [''])[0], 'groups': sorted(groups)[:40]}
+                'mail': (attrs.get('mail') or [''])[0], 'groups': sorted(groups)[:40],
+                'groups_later': bool(int(CONFIG.get('directory_nested') or 0))}
         if (local and local.get('disabled')) or self.store.dn_switched_off(who, said['aliases']):
             raise KrbError('%s is switched off here' % name)
         return {'principal': principal, 'name': name, 'role': role, 'said': said}
@@ -64005,6 +64146,7 @@ class Daemon(object):
                                           'directory have changed' % (name, said['role'], was),
                                  'warn', who=name)
         self.store.remember_directory_user(said)
+        self.directory_groups_later(said)
         try:
             self.store.merge_directory_person(name, said.get('dn'),
                                                        names=(said.get('aliases') or []) + [name])
@@ -64382,10 +64524,10 @@ class Daemon(object):
                 if f['sid'] and f['sid'] != mine:
                     raise CertLoginError('the SID in the certificate (%s) is not the one of %s'
                                          % (f['sid'], sam))
-            groups = self.directory_groups(link, entry)
+            role = self.directory_role_of(link, entry)
+            groups = self.directory_direct(entry)
         finally:
             link.close()
-        role = self.directory_role(groups)
         if not role:
             raise CertLoginError('%s is known, and none of the groups given a role here holds it'
                                  % upn)
@@ -64399,7 +64541,8 @@ class Daemon(object):
                 'aliases': sorted({str(v).strip().lower() for v in (sam, upn) if v}),
                 'role': role,
                 'display': (attrs.get('displayName') or attrs.get('sAMAccountName') or [''])[0],
-                'mail': (attrs.get('mail') or [''])[0], 'groups': sorted(groups)[:40]}
+                'mail': (attrs.get('mail') or [''])[0], 'groups': sorted(groups)[:40],
+                'groups_later': bool(int(CONFIG.get('directory_nested') or 0))}
         if (local and local.get('disabled')) or self.store.dn_switched_off(who, said['aliases']):
             raise CertLoginError('%s is switched off here' % name)
         return {'upn': upn, 'name': name, 'role': role, 'said': said, 'facts': f}
@@ -64427,6 +64570,7 @@ class Daemon(object):
                                           'directory have changed' % (name, said['role'], was),
                                  'warn', who=name)
         self.store.remember_directory_user(said)
+        self.directory_groups_later(said)
         try:
             self.store.merge_directory_person(name, said.get('dn'),
                                                        names=(said.get('aliases') or []) + [name])
@@ -66121,7 +66265,7 @@ class Daemon(object):
             'cannot be reached changes nothing, because an outage is not an answer about '
             'anybody. <code>0</code> never asks again, and a role then lasts as long as the '
             'sign-in does.',
-        'directory_nested': 'Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one more search per sign-in.',
+        'directory_nested': 'Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one question of the person\'s own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).',
         'block_tries': 'How many failed logins from one address earn a block.',
         'block_window_min': 'The span those failures are counted over.',
         'block_bogus_tries': 'Somebody who works here mistypes their own password. A scanner '

@@ -372,6 +372,24 @@ working.
 
 ## Version
 
+1.10.388
+
+- **Signing in from Active Directory without asking for every group**
+  (docs/ad-groups.md, test/fixes388_adgroups.py). With nested groups on, a
+  sign-in by password, with Windows (Kerberos) or with a certificate, and the
+  recheck of who is signed in, worked out the role from every group somebody
+  is in: a search of the whole domain for the groups with them in their
+  chain of members - seconds in a directory of thousands of groups. Now the
+  role comes from what `memberOf` says directly and then, for each group a
+  role is given by, one question of the person's own entry (scope base,
+  `memberOf` in chain) in the roles' order - milliseconds. The answer is the
+  one it was in every case the test holds it to (direct, nested across OUs,
+  a loop, both roles, names or distinguished names in any case, `( ) *` and
+  diacritics, nothing, nesting off, the directory not answering, a group
+  outside the base), the primary group counted by neither, as before.
+- The accounts page still shows every group somebody is in: asked after
+  they are in, on a thread of its own; the list known is kept meanwhile.
+
 1.10.387
 
 - **Helpdesk (Jira): its save bar as the rest of Settings** - the same card

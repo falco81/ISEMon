@@ -186,6 +186,8 @@ def find(link, upn):
 daemon.directory_reader = lambda which='directory', timeout=None: Link()
 daemon.certlogin_find = find
 daemon.directory_groups = lambda link, entry: set(entry.get('_g') or ())
+# ...and the role as worked out from them (1.10.388: asked of the entry).
+daemon.directory_role_of = lambda link, entry: daemon.directory_role(set(entry.get('_g') or ()))
 
 print('signing in with a certificate')
 got = daemon.certlogin_login(pem('falco'), ip='10.2.0.5', agent='test')

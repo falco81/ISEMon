@@ -3,7 +3,7 @@
   "code": "cs",
   "name": "Čeština",
   "english": "Czech",
-  "version": "1.10.387",
+  "version": "1.10.388",
   "made": "2026-10-02",
   "about": "Texty dashboardu v češtině. Stejná ID jako en.json; měňte jen \"text\", nikdy \"source\". Prázdný text znamená: zobrazit anglicky."
  },
@@ -14300,9 +14300,9 @@
    "source": "is given two pf tables (aliases) instead, through its API or over ssh. Each kind keeps its own settings: switching to another and back finds them as they were.",
    "text": "místo toho dostává dvě pf tabulky (aliasy), přes své API nebo přes ssh. Každý druh si drží vlastní nastavení: po přepnutí na jiný a zpět je najdete, jak byla."
   },
-  "s.is-in-neither-as-far-as.de86366a": {
-   "source": ", is in neither as far as this is concerned. It costs one more search per sign-in.",
-   "text": ", pro tuto aplikaci nepatří do žádné z nich. Stojí to jedno hledání navíc na každé přihlášení."
+  "s.is-in-neither-as-far-as.6bf78bd5": {
+   "source": ", is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).",
+   "text": ", pro tuto aplikaci nepatří do žádné z nich. Stojí to jeden dotaz na vlastní účet dané osoby za každou skupinu, která dává nějakou roli – milisekundy, ať má doména skupin kolik chce (docs/ad-groups.md)."
   },
   "s.is-is-not.aac6d118": {
    "source": "!= is \"is not\"",
@@ -39792,13 +39792,13 @@
    "source": "Whether anything is ever written to this firewall. Off keeps the address, the account, the port and the key exactly where they are and simply stops writing — for a firewall being replaced, or one that is down for the afternoon. Every address is still counted and banned here; nothing is carried to the router until this is on again.",
    "text": "Zda se do tohoto firewallu vůbec něco zapisuje. Vypnuto ponechá adresu, účet, port i klíč přesně tam, kde jsou, a jen přestane zapisovat — pro firewall, který se vyměňuje, nebo který je na odpoledne mimo provoz. Každá adresa se zde dál počítá a blokuje; do routeru se nic nepřenese, dokud se to znovu nezapne."
   },
-  "s.whether-being-in-a-group-that.a214c464": {
-   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one more search per sign-in.",
-   "text": "Zda se počítá i členství ve skupině, která je uvnitř některé z těchto skupin. Každý adresář s nějakou historií je vnořuje a bez této volby není někdo ve skupině Helpdesk , která je uvnitř ISE Watchers , z tohoto pohledu ani v jedné. Stojí to jedno hledání navíc na každé přihlášení."
-  },
   "s.whether-being-in-a-group-that.e22734bc": {
    "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in",
    "text": "Zda se počítá i členství ve skupině, která je uvnitř některé z těchto skupin. Každý adresář s nějakou historií je vnořuje a bez této volby není někdo ve skupině"
+  },
+  "s.whether-being-in-a-group-that.efac4adb": {
+   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).",
+   "text": "Zda se počítá členství ve skupině, která je uvnitř jedné z těchto skupin. Každý adresář, který už nějakou dobu existuje, skupiny vnořuje, a bez této volby není někdo ve skupině Helpdesk , která je uvnitř ISE Watchers , z pohledu této aplikace v žádné z nich. Stojí to jeden dotaz na vlastní účet dané osoby za každou skupinu, která dává nějakou roli – milisekundy, ať má doména skupin kolik chce (docs/ad-groups.md)."
   },
   "s.whether-it-changed-anything.fb2b4cd5": {
    "source": "whether it changed anything",
@@ -48164,9 +48164,9 @@
    "source": "Where the record goes, <code>example.cz</code>. Empty: as the server finds it.",
    "text": "Kam záznam patří, <code>example.cz</code>. Prázdné: jak ji server najde."
   },
-  "r.whether-being-in-a-group-that.0297bfa0": {
-   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one more search per sign-in.",
-   "text": "Zda se počítá členství ve skupině, která je uvnitř jedné z těchto skupin. Každý adresář, který už nějakou dobu existuje, skupiny vnořuje, a bez této volby není někdo ve skupině <i>Helpdesk</i>, která je uvnitř <i>ISE Watchers</i>, z pohledu této aplikace v žádné z nich. Stojí to jedno hledání navíc při každém přihlášení."
+  "r.whether-being-in-a-group-that.a444dd4b": {
+   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).",
+   "text": "Zda se počítá členství ve skupině, která je uvnitř jedné z těchto skupin. Každý adresář, který už nějakou dobu existuje, skupiny vnořuje, a bez této volby není někdo ve skupině <i>Helpdesk</i>, která je uvnitř <i>ISE Watchers</i>, z pohledu této aplikace v žádné z nich. Stojí to jeden dotaz na vlastní účet dané osoby za každou skupinu, která dává nějakou roli – milisekundy, ať má doména skupin kolik chce (docs/ad-groups.md)."
   },
   "r.whether-that-firewall-answered-when-this.ab024a5d": {
    "source": "Whether that firewall answered when this page was drawn. <b>Could not be read</b> is not the same as empty: nothing is known about what it is carrying, and the words behind it are whatever ssh said.",
@@ -48838,6 +48838,10 @@
    "source": "What ISE, NPS or another RADIUS/TACACS+ server said about the<br> refusals a controller wrote for it - in words, or None when too few<br> of them matched to say anything.",
    "text": "Co server ISE, NPS nebo jiný server RADIUS/TACACS+ uvedl k<br> odmítnutím, která pro něj zapsal řadič - slovy, nebo None, když se jich<br> shodovalo příliš málo, než aby se dalo něco říct."
   },
+  "r.whether-being-in-a-group-that.0297bfa0": {
+   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one more search per sign-in.",
+   "text": "Zda se počítá členství ve skupině, která je uvnitř jedné z těchto skupin. Každý adresář, který už nějakou dobu existuje, skupiny vnořuje, a bez této volby není někdo ve skupině <i>Helpdesk</i>, která je uvnitř <i>ISE Watchers</i>, z pohledu této aplikace v žádné z nich. Stojí to jedno hledání navíc při každém přihlášení."
+  },
   "r.whether-the-firewall-s-own-log.6ac4cbdf": {
    "source": "Whether the firewall’s own log is read: every session it let through or refused, what its web filter and its SSL inspection did, who signed in to its VPN and to the firewall itself, and what it said about its own health. Switched on, a <b>Traffic</b> tab appears between Logins and Domain. <b>Nothing read here is ever judged</b> and nothing here can earn anybody a ban. Switched off, not one file is opened.",
    "text": "Zda se čte vlastní log firewallu: každá relace, kterou propustil nebo odmítl, co udělal jeho webový filtr a SSL inspekce, kdo se přihlásil do jeho VPN a k samotnému firewallu a co hlásil o svém stavu. Je-li zapnuto, objeví se mezi Přihlášeními a Doménou záložka <b>Provoz</b>. <b>Nic zde přečteného se nikdy nevyhodnocuje</b> a nic zde nemůže nikomu vyvolat blokaci. Je-li vypnuto, neotevře se jediný soubor."
@@ -49441,6 +49445,10 @@
   "s.input-as-iptables-save-shows-it.d34f795b": {
    "source": "INPUT as iptables-save shows it, without ISEMON-IN. These lines are yours: isemon never changes them.",
    "text": "INPUT tak, jak ho ukazuje iptables-save, bez ISEMON-IN. Tyto řádky jsou vaše: isemon je nikdy nemění."
+  },
+  "s.is-in-neither-as-far-as.de86366a": {
+   "source": ", is in neither as far as this is concerned. It costs one more search per sign-in.",
+   "text": ", pro tuto aplikaci nepatří do žádné z nich. Stojí to jedno hledání navíc na každé přihlášení."
   },
   "s.is-letting-it-in-lets-every.5060f1c1": {
    "source": "is. Letting it in lets every address in that range in.",
@@ -50521,6 +50529,10 @@
   "s.whether-a-windows-nps-server-s.ece9cf02": {
    "source": "Whether a Windows NPS server’s logs are read at all. Off is the default and off is the whole of it: no file is opened, no button appears and nothing else here behaves differently. On, what NPS answered is shown beside what ISE answered, under buttons of its own — NPS VPN, NPS 802.1X LAN, NPS 802.1X Wi-Fi, NPS MAB LAN and NPS MAB Wi-Fi — and each of those appears only once NPS has really answered something through it. The switches’ own “is the server there” probes are recognised and left out. Nothing read here is ever judged and nothing here can earn anybody a ban, a VPN refusal included: the banning weighs ISE’s VPN.",
    "text": "Zda se logy serveru Windows NPS vůbec čtou. Vypnuto je výchozí a vypnuto znamená opravdu vše: žádný soubor se neotevře, žádné tlačítko se neobjeví a nic jiného se zde nechová jinak. Zapnuto: odpovědi NPS se zobrazují vedle odpovědí ISE, pod vlastními tlačítky — NPS VPN, NPS 802.1X LAN, NPS 802.1X Wi-Fi, NPS MAB LAN a NPS MAB Wi-Fi — a každé z nich se objeví, až když přes něj NPS skutečně něco odpověděl. Vlastní sondy switchů „je server dostupný“ se rozpoznají a vynechají. Nic zde načteného se nikdy nevyhodnocuje a nic zde nemůže nikomu vynést blokaci, ani odmítnutí VPN: blokování vyhodnocuje VPN z ISE."
+  },
+  "s.whether-being-in-a-group-that.a214c464": {
+   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one more search per sign-in.",
+   "text": "Zda se počítá i členství ve skupině, která je uvnitř některé z těchto skupin. Každý adresář s nějakou historií je vnořuje a bez této volby není někdo ve skupině Helpdesk , která je uvnitř ISE Watchers , z tohoto pohledu ani v jedné. Stojí to jedno hledání navíc na každé přihlášení."
   },
   "s.whether-the-domain-page-s-answers.0ca0b477": {
    "source": "whether the Domain page's answers are counted ahead of time, and whether that counting still agrees with the events",

@@ -3,7 +3,7 @@
   "code": "en",
   "name": "English",
   "english": "English",
-  "version": "1.10.387",
+  "version": "1.10.388",
   "made": "2026-12-16",
   "about": "The words of the dashboard in English. Every other language file has the same IDs. Change \"text\", never \"source\": the source is what the page is looked through for."
  },
@@ -14300,9 +14300,9 @@
    "source": "is given two pf tables (aliases) instead, through its API or over ssh. Each kind keeps its own settings: switching to another and back finds them as they were.",
    "text": "is given two pf tables (aliases) instead, through its API or over ssh. Each kind keeps its own settings: switching to another and back finds them as they were."
   },
-  "s.is-in-neither-as-far-as.de86366a": {
-   "source": ", is in neither as far as this is concerned. It costs one more search per sign-in.",
-   "text": ", is in neither as far as this is concerned. It costs one more search per sign-in."
+  "s.is-in-neither-as-far-as.6bf78bd5": {
+   "source": ", is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).",
+   "text": ", is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md)."
   },
   "s.is-is-not.aac6d118": {
    "source": "!= is \"is not\"",
@@ -39792,13 +39792,13 @@
    "source": "Whether anything is ever written to this firewall. Off keeps the address, the account, the port and the key exactly where they are and simply stops writing — for a firewall being replaced, or one that is down for the afternoon. Every address is still counted and banned here; nothing is carried to the router until this is on again.",
    "text": "Whether anything is ever written to this firewall. Off keeps the address, the account, the port and the key exactly where they are and simply stops writing — for a firewall being replaced, or one that is down for the afternoon. Every address is still counted and banned here; nothing is carried to the router until this is on again."
   },
-  "s.whether-being-in-a-group-that.a214c464": {
-   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one more search per sign-in.",
-   "text": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one more search per sign-in."
-  },
   "s.whether-being-in-a-group-that.e22734bc": {
    "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in",
    "text": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in"
+  },
+  "s.whether-being-in-a-group-that.efac4adb": {
+   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).",
+   "text": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in Helpdesk , which is inside ISE Watchers , is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md)."
   },
   "s.whether-it-changed-anything.fb2b4cd5": {
    "source": "whether it changed anything",
@@ -48164,9 +48164,9 @@
    "source": "Where the record goes, <code>example.cz</code>. Empty: as the server finds it.",
    "text": "Where the record goes, <code>example.cz</code>. Empty: as the server finds it."
   },
-  "r.whether-being-in-a-group-that.0297bfa0": {
-   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one more search per sign-in.",
-   "text": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one more search per sign-in."
+  "r.whether-being-in-a-group-that.a444dd4b": {
+   "source": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md).",
+   "text": "Whether being in a group that is inside one of those groups counts. Every directory of any age nests them, and without this somebody in <i>Helpdesk</i>, which is inside <i>ISE Watchers</i>, is in neither as far as this is concerned. It costs one question of the person's own entry for each group a role is given by - milliseconds, however many groups the domain has (docs/ad-groups.md)."
   },
   "r.whether-that-firewall-answered-when-this.ab024a5d": {
    "source": "Whether that firewall answered when this page was drawn. <b>Could not be read</b> is not the same as empty: nothing is known about what it is carrying, and the words behind it are whatever ssh said.",
