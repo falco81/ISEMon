@@ -799,6 +799,9 @@ if (isset($_GET['api'])) {
         'osup'         => '/api/osup',
         'trial'        => '/api/trial',
         'rbackup'      => '/api/rbackup',
+        /* Settings -> Helpdesk (Jira) (1.10.386): a full administrator's. */
+        'helpdesk'     => '/api/helpdesk',
+        'helpdesk-log' => '/api/helpdesk/log',
         /* Root's SSH keys (1.10.239). */
         'sshkeys'      => '/api/sshkeys',
         /* The users of this machine's own system (1.10.351). */
@@ -923,6 +926,14 @@ if (isset($_GET['api'])) {
         'osup'         => '/api/osup',
         'trial'        => '/api/trial',
         'rbackup'      => '/api/rbackup',
+        'helpdesk-save'   => '/api/helpdesk/save',
+        'helpdesk-try'    => '/api/helpdesk/try',
+        'helpdesk-lookup' => '/api/helpdesk/lookup',
+        'helpdesk-sample' => '/api/helpdesk/sample',
+        'helpdesk-test'   => '/api/helpdesk/test',
+        'helpdesk-run'    => '/api/helpdesk/run',
+        'helpdesk-mute'   => '/api/helpdesk/mute',
+        'helpdesk-forget' => '/api/helpdesk/forget',
         'sshkeys'      => '/api/sshkeys',
         'osusers'      => '/api/osusers',
         'storage'      => '/api/storage',
@@ -6068,6 +6079,320 @@ function srcText(el) {
   .lk-compact .lk-list{display:none}
   .lk-compact .lk-says{font-size:12px}
   @media (max-width:640px){.lk-compact .lk-cards{grid-template-columns:1fr}}
+  /* Settings → Helpdesk (Jira) (1.10.386, after acme 1.0.152): a hero with
+     the state and the numbers, tabs, cards - in the page's own colours, the
+     blue of the tickets' keys the page's own blue. */
+  .hd{display:flex;flex-direction:column;gap:16px;min-width:0;--hd-c:var(--info)}
+  .hd-ic{display:inline-flex;flex:none;line-height:0}
+  .hd-loading{padding:30px;text-align:center;color:var(--tx-dim)}
+
+  /* the hero */
+  .hd-hero{position:relative;display:flex;flex-direction:column;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(130% 150% at 0% 0%,color-mix(in srgb,var(--hd-m) 18%,transparent),transparent 55%),
+               radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,#388bfd 14%,transparent),transparent 60%),var(--panel);
+    box-shadow:inset 4px 0 0 var(--hd-m),0 1px 2px rgba(0,0,0,.2),0 16px 40px -26px color-mix(in srgb,var(--hd-m) 60%,transparent)}
+  .hd-hero.m-off{--hd-m:var(--tx-mut)}
+  .hd-hero.m-trial{--hd-m:var(--violet)}
+  .hd-hero.m-live{--hd-m:var(--ok)}
+  /* The stripe of its state an inset shadow, not a box laid over it: no
+     panel of a fixed width out of the flow (test/doors.py). */
+  .hd-hero-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0}
+  .hd-logo{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(145deg,color-mix(in srgb,#388bfd 22%,var(--panel2)),var(--panel2));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,#388bfd 35%,transparent),0 8px 20px -10px #1f6feb}
+  .hd-hero-tw{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .hd .hd-hero-t{margin:0;font-size:21px;font-weight:700;letter-spacing:-.2px}
+  .hd-hero-s{margin:0;color:var(--tx-dim);font-size:13.5px;line-height:1.45}
+  .hd-hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .hd-master{flex:0 1 auto}
+
+  /* pills */
+  .hd-pill{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.35;
+    border:1px solid color-mix(in srgb,var(--hd-p) 35%,transparent);color:var(--hd-p);background:color-mix(in srgb,var(--hd-p) 12%,transparent);
+    text-decoration:none;overflow-wrap:anywhere}
+  .hd-pill > span:last-child{min-width:0;overflow-wrap:anywhere}
+  .hd-pill.t-ok{--hd-p:var(--ok)}
+  .hd-pill.t-warn{--hd-p:var(--warn)}
+  .hd-pill.t-bad{--hd-p:var(--crit)}
+  .hd-pill.t-info{--hd-p:var(--info)}
+  .hd-pill.t-violet{--hd-p:var(--violet)}
+  .hd-pill.t-dim{--hd-p:var(--tx-dim)}
+  a.hd-pill:hover{filter:brightness(1.15);text-decoration:underline}
+
+  /* the segmented control */
+  .hd-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);max-width:100%}
+  .hd-segb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:10px;cursor:pointer;color:var(--tx-dim);
+    transition:background .15s,color .15s,box-shadow .15s;min-width:0}
+  .hd-segb:hover{color:var(--tx);background:color-mix(in srgb,var(--tx) 6%,transparent)}
+  .hd-segb:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+  .hd-segb.on{color:var(--tx);background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px color-mix(in srgb,var(--info) 45%,transparent)}
+  .hd-segb.on .hd-ic{color:var(--info)}
+  .hd-segw{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+  .hd-segw b{font-size:13px;font-weight:650}
+  .hd-segw small{font-size:11px;color:var(--tx-mut)}
+  .hd-seg.mini .hd-segb{padding:6px 11px}
+  .hd-master .hd-segb{padding:9px 15px}
+  .hd-master .hd-segb[data-v="trial"].on{box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px color-mix(in srgb,var(--violet) 60%,transparent)}
+  .hd-master .hd-segb[data-v="trial"].on .hd-ic{color:var(--violet)}
+  .hd-master .hd-segb[data-v="live"].on{box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px color-mix(in srgb,var(--ok) 60%,transparent)}
+  .hd-master .hd-segb[data-v="live"].on .hd-ic{color:var(--ok)}
+
+  /* the numbers */
+  .hd-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .hd-tile{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);min-width:0;
+    background:linear-gradient(160deg,color-mix(in srgb,var(--hd-t) 10%,var(--panel2)),var(--panel2) 70%)}
+  .hd-tile.t-ok{--hd-t:var(--ok)}
+  .hd-tile.t-warn{--hd-t:var(--warn)}
+  .hd-tile.t-bad{--hd-t:var(--crit)}
+  .hd-tile.t-info{--hd-t:var(--info)}
+  .hd-tile.t-violet{--hd-t:var(--violet)}
+  .hd-tile.t-dim{--hd-t:var(--tx-mut)}
+  .hd-tile-ic{position:absolute;right:12px;top:12px;color:var(--hd-t);opacity:.85}
+  .hd-tile-v{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--tx);line-height:1.15;overflow-wrap:anywhere}
+  .hd-tile-l{font-size:12px;color:var(--tx-dim)}
+
+  .hd-alert{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.45}
+  .hd-alert.bad{background:var(--crit-bg);border:1px solid color-mix(in srgb,var(--crit) 35%,transparent);color:var(--tx)}
+  .hd-alert.bad > .hd-ic{color:var(--crit);margin-top:1px}
+  .hd-alert.warn{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+  .hd-alert.warn > .hd-ic{color:var(--warn);margin-top:1px}
+  .hd-alert > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .hd-alert-s{overflow-wrap:anywhere;color:var(--tx-dim)}
+
+  /* the tabs */
+  .hd-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-x:auto;scrollbar-width:thin;
+    position:sticky;top:0;z-index:5}
+  .hd-tab{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;cursor:pointer;
+    font-size:13px;font-weight:600;color:var(--tx-dim);white-space:nowrap;transition:background .15s,color .15s}
+  .hd-tab:hover{color:var(--tx);background:var(--panel2)}
+  .hd-tab:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+  .hd-tab.on{color:var(--tx);background:linear-gradient(180deg,color-mix(in srgb,var(--info) 16%,var(--panel2)),var(--panel2));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--info) 40%,transparent)}
+  .hd-tab.on .hd-ic{color:var(--info)}
+  .hd-tab-n{font-style:normal;font-size:11px;font-weight:750;min-width:18px;padding:1px 6px;border-radius:999px;background:var(--warn-bg);color:var(--warn);text-align:center}
+
+  .hd-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .hd-lede{margin:0;color:var(--tx-dim);font-size:13.5px;line-height:1.5;max-width:900px}
+  .hd-grid{display:grid;gap:14px;min-width:0}
+  .hd-grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}
+  .hd-grid.cats{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+
+  /* cards */
+  .hd-card{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;min-width:0;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--hd-k,var(--info)) 5%,var(--panel)),var(--panel) 60%);
+    border-top:3px solid color-mix(in srgb,var(--hd-k,var(--info)) 65%,var(--line))}
+  .hd-card.k-info{--hd-k:var(--info)}
+  .hd-card.k-ok{--hd-k:var(--ok)}
+  .hd-card.k-warn{--hd-k:var(--warn)}
+  .hd-card.k-violet{--hd-k:var(--violet)}
+  .hd-card-h{display:flex;align-items:flex-start;gap:12px;min-width:0}
+  .hd-card-ic{width:36px;height:36px;border-radius:11px;align-items:center;justify-content:center;color:var(--hd-k,var(--info));
+    background:color-mix(in srgb,var(--hd-k,var(--info)) 14%,var(--panel2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hd-k,var(--info)) 28%,transparent)}
+  .hd-card-hw{flex:1;min-width:0}
+  .hd .hd-card-hw h3{margin:1px 0 2px;font-size:15px;font-weight:650}
+  .hd-card-hw p{margin:0;line-height:1.45}
+  .hd-card-b{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .hd .hd-f{margin:0}
+  .hd .hd-f > label{font-weight:600}
+  .hd-in,.hd .hd-f input[type=text],.hd .hd-f select{width:100%;max-width:100%;box-sizing:border-box}
+  .hd-num{width:100%;max-width:160px;box-sizing:border-box}
+  .hd-ta{width:100%;box-sizing:border-box;resize:vertical;min-height:64px}
+  .hd-ta.bad{border-color:var(--crit)!important;box-shadow:0 0 0 3px var(--crit-bg)}
+  .hd-row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:start}
+  .hd-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hd-adv{border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--panel2)}
+  .hd-adv summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:13px;color:var(--tx-dim)}
+  .hd-adv[open] summary{color:var(--tx)}
+  .hd-adv-b{display:flex;flex-direction:column;gap:12px;padding:2px 0 14px}
+  .hd-pick{display:flex;gap:8px;align-items:center;min-width:0}
+  .hd-pick > select,.hd-pick > input{flex:1 1 auto;min-width:0}
+  .hd-pick > .btn{flex:none}
+
+  /* the steps of Try */
+  .hd-steps{display:flex;flex-direction:column;gap:6px}
+  .hd-step{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:11px;font-size:13px;border:1px solid var(--line);background:var(--panel2)}
+  .hd-step > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .hd-step > div > span{color:var(--tx-dim);overflow-wrap:anywhere}
+  .hd-step-ic{width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;margin-top:1px}
+  .hd-step.ok{border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+  .hd-step.ok .hd-step-ic{color:var(--ok);background:var(--ok-bg)}
+  .hd-step.bad{border-color:color-mix(in srgb,var(--crit) 40%,var(--line))}
+  .hd-step.bad .hd-step-ic{color:var(--crit);background:var(--crit-bg)}
+  .hd-fields{display:flex;flex-direction:column;gap:4px}
+  .hd-fld{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 10px;border-radius:9px;background:var(--panel2);font-size:12.5px}
+  .hd-fld code{color:var(--info)}
+
+  /* the problems now */
+  .hd-probs{display:flex;flex-direction:column;gap:8px}
+  .hd-prob{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(150px,auto) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:13px;
+    border:1px solid var(--line);background:var(--panel2);border-left:4px solid var(--hd-l)}
+  .hd-prob.lv-bad{--hd-l:var(--crit)}
+  .hd-prob.lv-warn{--hd-l:var(--warn)}
+  .hd-prob-ic{width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;color:var(--hd-l);background:color-mix(in srgb,var(--hd-l) 13%,var(--panel))}
+  .hd-prob-w{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .hd-prob-t{font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}
+  .hd-prob-m{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .hd-prob-v{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;min-width:0}
+  .hd-why{max-width:260px}
+  .hd-prob-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .hd-tk{font-size:12.5px;padding:4px 11px}
+  .hd-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+  .hd-empty-ic{width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;color:var(--ok);background:var(--ok-bg);margin-bottom:4px}
+
+  /* the tickets */
+  .hd-tks{display:flex;flex-direction:column;gap:6px}
+  .hd-tkr{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+  .hd-tkr.gone{opacity:.75}
+  .hd-tkk{flex:none;font:700 12.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:7px 10px;border-radius:9px;color:#fff;text-decoration:none;
+    background:linear-gradient(135deg,#388bfd,#1f6feb);box-shadow:0 4px 12px -6px #1f6feb}
+  a.hd-tkk:hover{filter:brightness(1.1)}
+  .hd-tkw{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .hd-tkw b{font-size:13px;overflow-wrap:anywhere}
+
+  /* the categories */
+  .hd-cat{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--panel);
+    transition:border-color .15s,box-shadow .15s,opacity .15s;opacity:.78;min-width:0}
+  .hd-cat.on{opacity:1;border-color:color-mix(in srgb,var(--info) 40%,var(--line));box-shadow:0 10px 26px -18px color-mix(in srgb,var(--info) 70%,transparent);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--info) 6%,var(--panel)),var(--panel) 60%)}
+  .hd-cat-h{display:flex;align-items:center;gap:10px}
+  .hd-cat-ic{width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;color:var(--tx-dim);background:var(--panel2)}
+  .hd-cat.on .hd-cat-ic{color:var(--info);background:var(--info-bg)}
+  .hd-cat-hw{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .hd-cat-hw b{font-size:14px}
+  .hd-cat-sw{flex:none}
+  .hd-cat-s{margin:0;line-height:1.45}
+  .hd-cat-f{display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .hd-cat:not(.on) .hd-cat-f{display:none}
+  .hd-muted{display:flex;flex-direction:column;gap:6px}
+  .hd-mutedr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-radius:9px;background:var(--panel2)}
+  .hd-mutedr code{overflow-wrap:anywhere}
+
+  /* the chips */
+  .hd-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .hd-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;cursor:pointer;font-size:12px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--tx-dim);transition:all .12s}
+  .hd-chip:hover{color:var(--tx);border-color:color-mix(in srgb,var(--info) 40%,var(--line))}
+  .hd-chip.on{color:var(--tx);border-color:var(--info);background:var(--info-bg)}
+  .hd-chip.on .hd-ic{color:var(--info)}
+  .hd-chip.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  /* the rules */
+  .hd-routes{display:flex;flex-direction:column;gap:12px}
+  .hd-route{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;border-left:4px solid var(--violet)}
+  .hd-route.skip{border-left-color:var(--tx-mut)}
+  .hd-route.off{opacity:.65}
+  .hd-route-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+  .hd-route-n{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:750;font-size:12.5px;color:var(--violet);background:var(--violet-bg)}
+  .hd-route-name{flex:1 1 auto;min-width:0;font-weight:600}
+  .hd-route-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0}
+  .hd-route-m{display:flex;flex-direction:column;gap:10px;padding:14px 16px;min-width:0}
+  .hd-route-m + .hd-route-m{border-left:1px solid var(--line)}
+  .hd .hd-route-m h4{margin:0;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--tx-mut)}
+  .hd .btn.icon{padding:6px 8px}
+  .hd .btn.ghost{background:transparent}
+
+  /* the floods */
+  .hd-meter{display:flex;flex-direction:column;gap:4px}
+  .hd-meter-b{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+  .hd-meter-b span{display:block;height:100%;border-radius:999px;transition:width .3s}
+  .hd-meter-b span.ok{background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 60%,var(--info)))}
+  .hd-meter-b span.warn{background:var(--warn)}
+  .hd-meter-b span.bad{background:var(--crit)}
+
+  /* a ticket previewed */
+  .hd-ticket{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);min-height:120px}
+  .hd-ticket-h{display:flex;gap:8px;align-items:center;color:var(--info)}
+  .hd-ticket-k{font:700 12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--info)}
+  .hd .hd-ticket-t{margin:0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+  .hd-ticket-d{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.55;padding:12px;border-radius:10px;background:var(--panel);
+    border:1px solid var(--line);max-height:340px;overflow:auto}
+
+  /* the log */
+  .hd-log{display:flex;flex-direction:column}
+  .hd-logr{display:grid;grid-template-columns:130px 112px 90px minmax(0,1fr);gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13px}
+  .hd-logr:last-child{border-bottom:0}
+  .hd-log-t{color:var(--tx-dim);font-size:12px}
+  .hd-log-k{color:var(--info);text-decoration:none;font-weight:700;font-size:12.5px}
+  .hd-log-w{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .hd-log-w > span{overflow-wrap:anywhere}
+  .hd-log-w code{overflow-wrap:anywhere}
+
+
+  @media (max-width: 720px){
+    .hd-hero{padding:16px}
+    .hd-master{width:100%}
+    .hd-master .hd-segb{flex:1 1 0;justify-content:center}
+    .hd-master .hd-segw small{display:none}
+    .hd-prob{grid-template-columns:auto minmax(0,1fr)}
+    .hd-prob-v{grid-column:1 / -1;align-items:flex-start;text-align:left}
+    .hd-prob-a{grid-column:1 / -1;justify-content:flex-start}
+    .hd-why{max-width:none}
+    .hd-logr{grid-template-columns:1fr auto;}
+    .hd-log-w{grid-column:1 / -1}
+    .hd-route-m + .hd-route-m{border-left:0;border-top:1px solid var(--line)}
+    .hd-pick{flex-wrap:wrap}
+    .hd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  /* the texts' editor (1.0.154) */
+  .hd-grid.texts{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+  .hd-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .hd-sticky{position:sticky;top:64px}
+  .hd-ltabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:-2px}
+  .hd-ltab{all:unset;cursor:pointer;padding:8px 14px;font-size:13px;font-weight:650;color:var(--tx-dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .hd-ltab:hover{color:var(--tx)}
+  .hd-ltab.on{color:var(--tx);border-bottom-color:var(--violet)}
+  .hd-ltab.unused{opacity:.55}
+  .hd-ltab:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+  .hd-withcount{position:relative;display:flex;flex-direction:column;gap:3px}
+  .hd-count{align-self:flex-end;font-size:11px;color:var(--tx-mut);font-variant-numeric:tabular-nums}
+  .hd-count.over{color:var(--crit);font-weight:700}
+  .hd-desc{min-height:190px;line-height:1.55}
+  .hd-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+  .hd-preset{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);transition:border-color .15s,transform .15s}
+  .hd-preset:hover{border-color:color-mix(in srgb,var(--violet) 50%,var(--line));transform:translateY(-1px)}
+  .hd-preset:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+  .hd-preset b{font-size:13px}
+  .hd-preset span{font-size:11.5px;color:var(--tx-dim);line-height:1.35}
+  .hd-phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px}
+  .hd-ph{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);min-width:0}
+  .hd-ph:hover{border-color:color-mix(in srgb,var(--info) 45%,var(--line));background:color-mix(in srgb,var(--info) 7%,var(--panel2))}
+  .hd-ph:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+  .hd-ph code{flex:none;font-size:12px;color:var(--info)}
+  .hd-ph span{font-size:11.5px;color:var(--tx-dim);line-height:1.3;min-width:0;overflow-wrap:anywhere}
+  .hd-pvbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .hd-pickp{flex:1 1 220px;min-width:0;max-width:100%}
+  .hd-ticket-r{font-size:13px;line-height:1.55;padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);max-height:520px;overflow:auto;overflow-wrap:anywhere}
+  .hd-ticket-r p{margin:0 0 10px}
+  .hd-ticket-r a{color:var(--info)}
+  .hd .hd-r-h{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--tx)}
+  .hd .hd-r-h:first-child{margin-top:0}
+  .hd-r-hr{border:0;border-top:1px dashed var(--line);margin:16px 0}
+  .hd-r-t{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:12.5px}
+  .hd-r-t th{text-align:left;font-weight:600;color:var(--tx-dim);padding:5px 10px 5px 0;white-space:nowrap;vertical-align:top;width:1%}
+  .hd-r-t td{padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);overflow-wrap:anywhere}
+  .hd-r-code{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:11.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .hd-att{display:flex;flex-direction:column;gap:6px}
+  .hd-attbox{border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
+  .hd-attbox summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;flex-wrap:wrap}
+  .hd-attbox summary b{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+  .hd-att-l{margin-left:auto;font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:2px 8px;border-radius:999px}
+  .hd-att-t{margin:0;padding:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg)}
+  @media (max-width: 1100px){
+    .hd-grid.texts{grid-template-columns:minmax(0,1fr)}
+    .hd-sticky{position:static}
+  }
+
+  /* The pane's own save bar: the helpdesk's settings are one object of their
+     own, not settings of isemon.conf, so they are not on the page's bar. */
+  .hd-savebar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:10px;
+    flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;
+    background:var(--panel);box-shadow:0 -8px 24px -18px rgba(0,0,0,.6)}
+  .hd-savebar .hd-save-w{flex:1 1 160px;min-width:0;font-size:13px;color:var(--tx-dim)}
+  .hd-savebar.dirty{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+  .hd-savebar.dirty .hd-save-w{color:var(--warn);font-weight:600}
+  .hd-savebar > .hd-ic{color:var(--tx-mut)}
+  .hd-savebar.dirty > .hd-ic{color:var(--warn)}
 </style>
 <?php if ($spectro): /* after the page's own rules, which they restate (1.10.385) */ ?>
 <link rel="stylesheet" href="<?= h(isemon_look_css('theme.css')) ?>">
@@ -7769,6 +8094,7 @@ auditpol /set /subcategory:"Logon" /success:enable /failure:enable</pre>
     <button type="button" data-pane="carry"   data-icon="download" title="Everything that makes this installation what it is, as one file to carry to another machine.">Export and import</button>
     <div class="ctl-group">Monitoring and updates</div>
     <button type="button" data-pane="upgrade" data-icon="up" title="A new version, put in from here; this server in and out of service.">Upgrades</button>
+    <button type="button" class="admin-only" data-pane="helpdesk" data-icon="bell" title="What isemon sees wrong raised as tickets in Jira Service Management, Cloud or Data Center - only the worst kinds unless more are switched on; off until it is switched on, and then a trial that sends nothing.">Helpdesk (Jira)</button>
     <button type="button" data-pane="look"    data-icon="eye"    title="How the pages look: Classic, as they always have, or Spectro - light, dark or as the device is. For everybody, and for you alone.">Appearance</button>
     <button type="button" data-pane="about"   data-icon="info"   title="Version, uptime, what is being read and how long the last read took.">About</button>
   </nav>
@@ -9166,6 +9492,18 @@ isemon --upgrade-status                    # an upgrade started on these pages</
   </div>
 
   <!-- ---------- what fills the disks (1.10.309) ---------- -->
+  <div class="ctl-pane" id="pane-helpdesk" hidden>
+    <div class="ctl-head">
+      <h2 class="ctl-title">Helpdesk (Jira)</h2>
+      <p class="ctl-lede">What isemon sees wrong with itself, raised as a ticket in Jira Service
+        Management - a request of a service desk or an issue of a project, on Jira Cloud or Data
+        Center: one ticket a problem while it lasts, closed when it has been over long enough.
+        Only the worst go by default - isemon no longer protecting, an attack on the domain, a
+        disk filling up - and nothing is sent until it is switched on and out of its trial.</p>
+    </div>
+    <div id="hd-host"></div>
+  </div>
+
   <div class="ctl-pane wr" id="pane-storage" hidden>
     <div class="ctl-head">
       <h2 class="ctl-title">Disk and logs</h2>
@@ -11391,6 +11729,8 @@ function markHead() { return [{words: 'Kept out', cls: 'mark'}]; }
    turns its icon red with it.
    ========================================================================== */
 var ICONS = {
+  /* A bell: Settings -> Helpdesk (Jira), what is raised (1.10.386). */
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   /* An open book: How to put it back (1.10.273, as plexmon's). */
   book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/>',
   archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/>',
@@ -31043,7 +31383,8 @@ var PANES = {
             'power_auto_needed'],
   /* Settings → Proxy (1.10.268), as otp 1.0.166 has it. */
   proxy:   ['proxy', 'proxy_url', 'proxy_user', 'proxy_password', 'proxy_no', 'proxy_upgrade',
-            'proxy_os', 'proxy_acme', 'proxy_acme_dns', 'proxy_lists', 'proxy_geo', 'proxy_mac'],
+            'proxy_os', 'proxy_acme', 'proxy_acme_dns', 'proxy_lists', 'proxy_geo', 'proxy_mac',
+            'proxy_helpdesk'],
   /* Automatic certificates (1.10.251), drawn below the card of the certificate. */
   acme:    ['acme', 'acme_email', 'acme_ca', 'acme_url', 'acme_ca_pem', 'acme_name', 'acme_days',
             'acme_key', 'acme_account_key', 'acme_challenge', 'acme_dns', 'acme_dns_server', 'acme_dns_zone',
@@ -31829,7 +32170,7 @@ var ONLY_WHEN = {
   proxy_url: ['proxy', '1'], proxy_user: ['proxy', '1'], proxy_password: ['proxy', '1'],
   proxy_no: ['proxy', '1'], proxy_upgrade: ['proxy', '1'], proxy_os: ['proxy', '1'],
   proxy_acme: ['proxy', '1'], proxy_acme_dns: ['proxy', '1'], proxy_lists: ['proxy', '1'],
-  proxy_geo: ['proxy', '1'], proxy_mac: ['proxy', '1'],
+  proxy_geo: ['proxy', '1'], proxy_mac: ['proxy', '1'], proxy_helpdesk: ['proxy', '1'],
   /* Automatic certificates (1.10.251): as otp has them. */
   acme_email: ['acme', '1'], acme_ca: ['acme', '1'],
   acme_url: ['acme_ca', 'custom'], acme_ca_pem: ['acme_ca', 'custom'],
@@ -35467,6 +35808,7 @@ function showPane(name, quietly) {
   if (name === 'sshkeys' && typeof loadSshKeys === 'function') loadSshKeys();
   if (name === 'osusers' && typeof loadOsUsers === 'function') loadOsUsers();
   if (name === 'selinux' && typeof loadSelinux === 'function') loadSelinux();
+  if (name === 'helpdesk' && typeof loadHelpdesk === 'function') loadHelpdesk();
   if (name === 'look' && typeof drawLook === 'function') drawLook();
   if (name === 'tls' && typeof osrLoad === 'function') osrLoad();
   if (name === 'otp' && typeof loadOtpTls === 'function') loadOtpTls();
@@ -52930,6 +53272,1126 @@ function seFixConfirm(n, fs) {
   'medium');
 }
 setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
+
+/* ==========================================================================
+   Settings → Helpdesk (Jira) (1.10.386, after acme 1.0.152; docs/helpdesk-jira.md)
+   --------------------------------------------------------------------------
+   What isemon sees wrong raised as tickets in Jira Service Management (Cloud
+   or Data Center): a hero with the state (off, the trial, live) and the
+   numbers, and tabs - Overview (what each problem gets now, the tickets
+   open), Connection (Jira, signing in, where tickets go - read from Jira),
+   What is sent (each category of problem), Routing (rules by category,
+   level and words), Floods (limits, storms, quiet hours, comments, closing,
+   coming back), Texts (the words of a ticket, with its preview) and Log.
+   Everything is drawn from /api/helpdesk. The settings are kept by the
+   pane's own Save: they are one object of their own on the daemon, not
+   settings of isemon.conf, and the save bar of the other panes saves those.
+   A full administrator's. */
+(function () {
+  'use strict';
+
+  var HD = {d: null, cfg: null, saved: '', tab: 'overview', host: null, lists: {}};
+  var TABS = [['overview', 'Overview', 'pulse'], ['connection', 'Connection', 'plug'],
+              ['sent', 'What is sent', 'bell'], ['routing', 'Routing', 'next'],
+              ['floods', 'Floods', 'shield'], ['texts', 'Texts', 'edit'], ['log', 'Log', 'log']];
+  var VERDICT = {
+    ticket: ['ok', 'Ticket'], make: ['info', 'Due now'], wait: ['warn', 'Waits'],
+    held: ['warn', 'Held - the limit'], quiet: ['dim', 'Held - quiet'], off: ['dim', 'Not sent'],
+    muted: ['dim', 'Muted'], skip: ['dim', 'Left out']
+  };
+  var ACTION = {
+    make: ['ok', 'Raised'], comment: ['info', 'Commented'], close: ['ok', 'Closed'],
+    reopen: ['warn', 'Back'], trial: ['violet', 'Trial'], error: ['bad', 'Error'],
+    found: ['info', 'Found'], left: ['dim', 'Left closed'], over: ['dim', 'Over'],
+    test: ['violet', 'Test'], forget: ['dim', 'Forgotten'], attach: ['info', 'Attached']
+  };
+
+  /* A text with a {0} in it is translated before the value goes in: the
+     catalogue holds the pattern, never the sentence with a number in it. */
+  function tr(s) {
+    try { var got = typeof i18nText === 'function' ? i18nText(s) : null; return got || s; } catch (e) { return s; }
+  }
+  function data(kind, cls, text) { return noI18n(el(kind, cls, text)); }
+  function ic(key, size, cls) {
+    var s = el('span', 'hd-ic' + (cls ? ' ' + cls : ''));
+    s.innerHTML = iconMarkup(key, size || 16);
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  }
+  function pill(words, tone, icon, isData) {
+    var c = el('span', 'hd-pill t-' + (tone || 'dim'));
+    if (icon) c.appendChild(ic(icon, 12));
+    c.appendChild((isData ? data : el)('span', '', words));
+    return c;
+  }
+  function when(ts) { return ts ? stamp(ts).slice(0, 16) : '–'; }
+  function mins(s) {
+    s = Math.max(0, Math.round((s || 0) / 60));
+    if (s < 60) return tr('{0} min').replace('{0}', s);
+    var h = Math.floor(s / 60), m = s % 60;
+    return tr('{0} h {1} min').replace('{0}', h).replace('{1}', m);
+  }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function full() { return !!(typeof ME === 'object' && ME && ME.role === 'fulladmin'); }
+  function catOf(id) {
+    var got = ((HD.d && HD.d.categories) || []).filter(function (c) { return c.id === id; })[0];
+    return got || {id: id, title: id, says: '', icon: 'bell'};
+  }
+  function dirty() { return !!(HD.cfg && JSON.stringify(HD.cfg) !== HD.saved); }
+  /* The pane's own save bar: shown while something here is not saved. */
+  function touch() {
+    var bar = $('hd-savebar');
+    if (!bar) return;
+    var d = dirty();
+    bar.classList.toggle('dirty', d);
+    bar.querySelectorAll('button').forEach(function (b) { if (!b.classList.contains('busy')) b.disabled = !d; });
+    var w = bar.querySelector('.hd-save-w');
+    if (w) w.textContent = tr(d ? 'Changes not saved yet' : 'Everything here is saved');
+  }
+  function numBox(v, min, max, set) {
+    var i = el('input', 'hd-num');
+    i.type = 'number';
+    i.min = String(min);
+    i.max = String(max);
+    i.value = String(v === undefined || v === null ? '' : v);
+    i.oninput = function () {
+      var n = Number(i.value);
+      if (i.value !== '' && !isNaN(n)) { set(Math.max(min, Math.min(max, Math.round(n)))); touch(); }
+    };
+    return i;
+  }
+  function textIn(v, ph, set, cls) {
+    var i = wrText(v || '', ph || '', cls || 'hd-in');
+    noI18n(i);
+    i.oninput = function () { set(i.value); touch(); };
+    return i;
+  }
+  function listIn(v, ph, set) {
+    return textIn((v || []).join(', '), ph, function (x) {
+      set(x.split(/[\n,;]+/).map(function (y) { return y.trim(); }).filter(Boolean));
+    });
+  }
+  function sw(on, set) {
+    return wrSwitch(!!on, function (v) { set(!!v); touch(); });
+  }
+  function seg(pairs, value, set, cls) {
+    var s = el('div', 'hd-seg' + (cls ? ' ' + cls : ''));
+    s.setAttribute('role', 'radiogroup');
+    pairs.forEach(function (p) {
+      var b = el('button', 'hd-segb' + (String(p[0]) === String(value) ? ' on' : ''));
+      b.type = 'button';
+      b.dataset.v = p[0];
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(p[0]) === String(value) ? 'true' : 'false');
+      if (p[2]) b.appendChild(ic(p[2], 14));
+      var w = el('span', 'hd-segw');
+      w.appendChild(el('b', '', p[1]));
+      if (p[3]) w.appendChild(el('small', '', p[3]));
+      b.appendChild(w);
+      b.onclick = function () {
+        s.querySelectorAll('.hd-segb').forEach(function (x) {
+          x.classList.toggle('on', x === b);
+          x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+        });
+        set(p[0]);
+        touch();
+      };
+      s.appendChild(b);
+    });
+    return s;
+  }
+  function field(label, input, says, cls) {
+    var f = pushField(label, input, says);
+    f.classList.add('hd-f');
+    if (cls) f.classList.add(cls);
+    return f;
+  }
+  function card(icon, title, says, tone) {
+    var c = el('section', 'hd-card' + (tone ? ' k-' + tone : ''));
+    var h = el('div', 'hd-card-h');
+    h.appendChild(ic(icon, 18, 'hd-card-ic'));
+    var w = el('div', 'hd-card-hw');
+    w.appendChild(el('h3', '', title));
+    if (says) w.appendChild(el('p', 'muted small', says));
+    h.appendChild(w);
+    c.appendChild(h);
+    var b = el('div', 'hd-card-b');
+    c.appendChild(b);
+    c._b = b;
+    return c;
+  }
+  function grid(cls) { return el('div', 'hd-grid' + (cls ? ' ' + cls : '')); }
+  function btn(words, icon, cls, go) {
+    var b = el('button', 'btn cmd' + (cls ? ' ' + cls : ''));
+    b.type = 'button';
+    if (icon) b.appendChild(ic(icon, 15));
+    if (words) b.appendChild(el('span', '', words));
+    b.onclick = function () { go(b); };
+    return b;
+  }
+
+  /* ---- the pane ---------------------------------------------------------------------------- */
+  function drawPane() {
+    var host = $('hd-host');
+    if (!host) return;
+    HD.host = host;
+    if (!full()) {
+      clear(host);
+      host.appendChild(el('p', 'muted', 'Only a full administrator sets the helpdesk.'));
+      return;
+    }
+    if (!host.firstChild) host.appendChild(el('div', 'hd-loading', 'Asking…'));
+    api('helpdesk').then(function (d) {
+      HD.d = d;
+      /* Changes not saved yet are kept over a refresh, as on the other panes. */
+      if (!HD.cfg || !dirty()) {
+        HD.cfg = clone(d.config);
+        HD.saved = JSON.stringify(HD.cfg);
+      }
+      draw();
+    }).catch(function (e) {
+      clear(host);
+      host.appendChild(data('p', 'bad', (e && e.message) || String(e)));
+    });
+  }
+
+  function draw() {
+    var host = HD.host;
+    var keepY = window.scrollY;
+    clear(host);
+    var root = el('div', 'hd');
+    root.appendChild(hero());
+    var tabs = el('div', 'hd-tabs');
+    tabs.setAttribute('role', 'tablist');
+    TABS.forEach(function (t) {
+      var b = el('button', 'hd-tab' + (HD.tab === t[0] ? ' on' : ''));
+      b.type = 'button';
+      b.dataset.tab = t[0];
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', HD.tab === t[0] ? 'true' : 'false');
+      b.appendChild(ic(t[2], 15));
+      b.appendChild(el('span', '', t[1]));
+      if (t[0] === 'overview') {
+        var n = ((HD.d && HD.d.problems) || []).length;
+        if (n) b.appendChild(data('em', 'hd-tab-n', String(n)));
+      }
+      b.onclick = function () { HD.tab = t[0]; draw(); };
+      tabs.appendChild(b);
+    });
+    root.appendChild(tabs);
+    var body = el('div', 'hd-body');
+    body.dataset.tab = HD.tab;
+    ({overview: tabOverview, connection: tabConnection, sent: tabSent, routing: tabRouting,
+      floods: tabFloods, texts: tabTexts, log: tabLog})[HD.tab](body);
+    root.appendChild(body);
+    root.appendChild(saveBar());
+    host.appendChild(root);
+    touch();
+    window.scrollTo(0, keepY);
+  }
+
+  function saveBar() {
+    var bar = el('div', 'hd-savebar');
+    bar.id = 'hd-savebar';
+    bar.appendChild(ic('save', 16));
+    bar.appendChild(el('span', 'hd-save-w', 'Everything here is saved'));
+    bar.appendChild(btn('Put them back', 'undo', 'small', function () {
+      if (HD.saved) HD.cfg = JSON.parse(HD.saved);
+      draw();
+    }));
+    var s = btn('Save', 'save', 'primary', function (b) {
+      busy(b, true);
+      saveNow().then(function () { busy(b, false); touch(); });
+    });
+    s.id = 'hd-save';
+    bar.appendChild(s);
+    return bar;
+  }
+
+  /* ---- the hero ---------------------------------------------------------------------------- */
+  function hero() {
+    var d = HD.d, c = HD.cfg;
+    var mode = !c.on ? 'off' : (c.trial ? 'trial' : 'live');
+    var h = el('section', 'hd-hero m-' + mode);
+    var top = el('div', 'hd-hero-top');
+    var logo = el('div', 'hd-logo');
+    logo.innerHTML = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79c0ff"/><stop offset="1" stop-color="#1f6feb"/></linearGradient></defs><path d="M16 3l5.6 5.6L16 14.2l-5.6-5.6z" fill="url(#hdg)"/><path d="M16 17.8l5.6 5.6L16 29l-5.6-5.6z" fill="url(#hdg)" opacity=".75"/><path d="M8.6 10.4l5.6 5.6-5.6 5.6L3 16z" fill="url(#hdg)" opacity=".9"/><path d="M23.4 10.4L29 16l-5.6 5.6-5.6-5.6z" fill="#388bfd"/></svg>';
+    top.appendChild(logo);
+    var tw = el('div', 'hd-hero-tw');
+    tw.appendChild(el('h2', 'hd-hero-t', 'Jira Service Management'));
+    tw.appendChild(el('p', 'hd-hero-s', mode === 'off' ? 'Switched off - no ticket is raised.' :
+      mode === 'trial' ? 'The trial: it says in the log what it would raise - nothing is sent to Jira.' :
+        'Live: what lasts long enough becomes a ticket in Jira.'));
+    var chips = el('div', 'hd-hero-chips');
+    chips.appendChild(pill(c.variant === 'dc' ? 'Data Center' : 'Cloud', 'info', 'globe'));
+    if (c.url) chips.appendChild(pill(c.url.replace(/^https?:\/\//, ''), 'dim', 'net', true));
+    chips.appendChild(pill(c.how === 'issue' ? (tr('Issue in {0}').replace('{0}', c.project_key || '?')) :
+      tr('Request in service desk {0}').replace('{0}', c.servicedesk_id || '?'), 'dim', 'list', true));
+    if (d.proxy) chips.appendChild(pill('Through the proxy', 'dim', 'globe'));
+    if (d.quiet_now) chips.appendChild(pill('Quiet hours now', 'warn', 'clock'));
+    if (d.maintenance) chips.appendChild(pill('Maintenance - held', 'warn', 'gear'));
+    tw.appendChild(chips);
+    top.appendChild(tw);
+    /* the master switch: the first time it is on, it is the trial */
+    var ms = seg([['off', 'Off', 'power', 'nothing'], ['trial', 'Trial', 'eye', 'only said'],
+                  ['live', 'Live', 'play', 'tickets raised']], mode, function (v) {
+      HD.cfg.on = v !== 'off';
+      HD.cfg.trial = v === 'trial';
+      draw();
+    }, 'hd-master');
+    ms.id = 'hd-mode';
+    top.appendChild(ms);
+    h.appendChild(top);
+    /* the numbers */
+    var tiles = el('div', 'hd-tiles');
+    var probs = d.problems || [];
+    var waits = probs.filter(function (p) { return p.verdict === 'wait' || p.verdict === 'held' || p.verdict === 'quiet'; }).length;
+    [['list', (d.tickets || []).length, 'tickets open', 'info'],
+     ['bell', probs.length, 'problems now', probs.length ? 'warn' : 'ok'],
+     ['clock', waits, 'waiting', waits ? 'warn' : 'ok'],
+     ['up', d.made_hour + (c.per_hour ? ' / ' + c.per_hour : ''), 'raised this hour', 'violet'],
+     ['chart', d.made_day + (c.per_day ? ' / ' + c.per_day : ''), 'raised in 24 h', 'violet']
+    ].forEach(function (s) {
+      var x = el('div', 'hd-tile t-' + s[3]);
+      x.appendChild(ic(s[0], 16, 'hd-tile-ic'));
+      x.appendChild(data('b', 'hd-tile-v', String(s[1])));
+      x.appendChild(el('span', 'hd-tile-l', s[2]));
+      tiles.appendChild(x);
+    });
+    var last = el('div', 'hd-tile hd-tile-last t-' + (d.last_error ? 'bad' : d.last_ok ? 'ok' : 'dim'));
+    last.appendChild(ic(d.last_error ? 'flag' : 'check', 16, 'hd-tile-ic'));
+    last.appendChild(el('b', 'hd-tile-v', d.checked ? ago(d.checked) : '–'));
+    last.appendChild(el('span', 'hd-tile-l', d.last_error ? 'last turn - an error' : 'last turn'));
+    tiles.appendChild(last);
+    h.appendChild(tiles);
+    if (d.last_error) {
+      var e = el('div', 'hd-alert bad');
+      e.appendChild(ic('flag', 16));
+      var ew = el('div', '');
+      ew.appendChild(el('b', '', 'Jira refused or could not be reached'));
+      ew.appendChild(data('span', 'hd-alert-s', d.last_error));
+      if (d.back_until && d.back_until * 1000 > Date.now()) ew.appendChild(el('span', 'muted small', tr('Tried again at {0}.').replace('{0}', when(d.back_until))));
+      e.appendChild(ew);
+      h.appendChild(e);
+    } else if (d.ready && c.on) {
+      var r = el('div', 'hd-alert warn');
+      r.appendChild(ic('info', 16));
+      r.appendChild(el('span', '', d.ready === 'the connection is not set' ? 'The connection is not set yet - see Connection.' : d.ready));
+      h.appendChild(r);
+    }
+    return h;
+  }
+
+  /* ---- Overview ------------------------------------------------------------------------------- */
+  function tabOverview(b) {
+    var d = HD.d;
+    var probs = (d.problems || []).slice();
+    var c1 = card('bell', 'What each problem gets now', 'Everything isemon sees wrong now, and what the helpdesk does with it - as set and saved.', 'info');
+    if (!probs.length) {
+      var e = el('div', 'hd-empty');
+      e.appendChild(ic('check', 28, 'hd-empty-ic'));
+      e.appendChild(el('b', '', 'Nothing is wrong now'));
+      e.appendChild(el('span', 'muted', 'When something is, it is listed here with what happens to it.'));
+      c1._b.appendChild(e);
+    }
+    var list = el('div', 'hd-probs');
+    probs.sort(function (a, z) { return (a.level === 'bad' ? 0 : 1) - (z.level === 'bad' ? 0 : 1) || a.since - z.since; });
+    probs.forEach(function (p) {
+      var row = el('div', 'hd-prob lv-' + p.level);
+      row.dataset.key = p.key;
+      var cat = catOf(p.category);
+      row.appendChild(ic(cat.icon, 17, 'hd-prob-ic'));
+      var w = el('div', 'hd-prob-w');
+      w.appendChild(el('b', 'hd-prob-t', p.title));
+      var meta = el('div', 'hd-prob-m');
+      meta.appendChild(pill(cat.title, 'dim'));
+      meta.appendChild(pill(p.level === 'bad' ? 'fault' : 'warning', p.level === 'bad' ? 'bad' : 'warn'));
+      if (p.node) meta.appendChild(pill(p.node, 'dim', 'ethernet', true));
+      if (p.route) meta.appendChild(pill(tr('rule: {0}').replace('{0}', p.route), 'violet', 'next', true));
+      meta.appendChild(data('code', 'muted small', p.key));
+      meta.appendChild(data('span', 'muted small', tr('seen since {0}').replace('{0}', when(p.since))));
+      w.appendChild(meta);
+      row.appendChild(w);
+      var v = VERDICT[p.verdict] || ['dim', p.verdict];
+      var vw = el('div', 'hd-prob-v');
+      var vp;
+      if (p.verdict === 'ticket' && p.ticket) {
+        vp = el(p.url ? 'a' : 'span', 'hd-pill t-ok hd-tk');
+        if (p.url) { vp.href = p.url; vp.target = '_blank'; vp.rel = 'noopener'; }
+        vp.appendChild(ic('list', 12));
+        vp.appendChild(p.ticket === 'TRIAL' ? el('span', '', 'in the trial') : data('span', '', p.ticket));
+      } else if (p.verdict === 'wait') {
+        vp = pill(tr('Waits {0}').replace('{0}', mins(p.wait_s)), 'warn', 'clock', true);
+      } else {
+        vp = pill(v[1], v[0]);
+      }
+      vw.appendChild(vp);
+      vw.appendChild(el('span', 'muted small hd-why', p.why));
+      row.appendChild(vw);
+      var acts = el('div', 'hd-prob-a');
+      var muted = HD.cfg.muted && (p.key in HD.cfg.muted);
+      if (p.verdict === 'muted' || muted) {
+        acts.appendChild(btn('Unmute', 'undo', 'small', function (bt) { mute(p.key, null, bt); }));
+      } else {
+        acts.appendChild(btn('Mute a day', 'clock', 'small', function (bt) { mute(p.key, Date.now() / 1000 + 86400, bt); }));
+        acts.appendChild(btn('For good', 'ban', 'small ghost', function (bt) { mute(p.key, 0, bt); }));
+      }
+      if (p.verdict === 'ticket') acts.appendChild(btn('Forget', 'forget', 'small ghost', function () { forget(p.key); }));
+      row.appendChild(acts);
+      list.appendChild(row);
+    });
+    c1._b.appendChild(list);
+    b.appendChild(c1);
+    /* the tickets */
+    var tks = d.tickets || [];
+    var c2 = card('list', 'Tickets open', 'One ticket a problem while it lasts; closed when it has been over long enough.', 'ok');
+    if (!tks.length) c2._b.appendChild(el('p', 'muted', 'No ticket is open.'));
+    var tl = el('div', 'hd-tks');
+    tks.forEach(function (t) {
+      var r = el('div', 'hd-tkr' + (t.gone ? ' gone' : ''));
+      var k = el(t.url ? 'a' : 'span', 'hd-tkk');
+      if (t.url) { k.href = t.url; k.target = '_blank'; k.rel = 'noopener'; }
+      k.appendChild(t.ticket === 'TRIAL' ? el('span', '', 'trial') : data('span', '', t.ticket));
+      r.appendChild(k);
+      var w = el('div', 'hd-tkw');
+      w.appendChild(el('b', '', t.title || t.key));
+      var m = el('div', 'hd-prob-m');
+      m.appendChild(pill(catOf(t.category).title, 'dim'));
+      if (t.storm) m.appendChild(pill('storm', 'warn', 'flag'));
+      m.appendChild(data('span', 'muted small', tr('raised {0}').replace('{0}', when(t.made_at))));
+      if (t.gone) m.appendChild(pill('over - closing soon', 'ok', 'check'));
+      if (t.human_closed) m.appendChild(pill('closed in Jira', 'dim'));
+      w.appendChild(m);
+      r.appendChild(w);
+      tl.appendChild(r);
+    });
+    c2._b.appendChild(tl);
+    b.appendChild(c2);
+    /* the actions */
+    var c3 = card('play', 'Now', 'A turn runs by itself every minute while the helpdesk is on.', 'violet');
+    var row = el('div', 'hd-acts');
+    row.appendChild(btn('Run a turn now', 'refresh', '', function (bt) {
+      if (dirty()) { toast('Save the settings first', 'warn'); return; }
+      busy(bt, true);
+      api('helpdesk-run', {}).then(function (x) {
+        var r = x.result || {};
+        toast(r.error ? r.error : tr('done: {0} raised, {1} commented, {2} closed, {3} held').replace('{0}', r.made || 0).replace('{1}', r.commented || 0).replace('{2}', r.closed || 0).replace('{3}', r.held || 0), r.error ? 'bad' : 'good');
+        drawPane();
+      }).catch(oops).then(function () { busy(bt, false); });
+    }));
+    row.appendChild(btn('Raise a test ticket', 'flag', 'ghost', function () {
+      if (dirty()) { toast('Save the settings first', 'warn'); return; }
+      confirmThen(tr('Raise a test ticket'), htmlText(tr('A real ticket is raised in Jira now, saying it is a test from isemon - whatever the trial and the limits. It can be closed at once.')), 'Raise it', function () {
+        api('helpdesk-test', {}).then(function (x) {
+          toast(tr('The test ticket {0} was raised.').replace('{0}', (x.ticket || {}).key || ''), 'good');
+          drawPane();
+        }).catch(oops);
+      }, false);
+    }));
+    c3._b.appendChild(row);
+    b.appendChild(c3);
+  }
+  function mute(key, until, bt) {
+    busy(bt, true);
+    api('helpdesk-mute', {key: key, until: until}).then(function (x) {
+      /* Kept at once by the daemon: the saved copy follows, so that a mute
+         is not a change waiting for Save. */
+      HD.cfg.muted = x.muted || {};
+      var was = JSON.parse(HD.saved);
+      was.muted = x.muted || {};
+      HD.saved = JSON.stringify(was);
+      toast(until === null ? 'unmuted' : 'muted', 'good');
+      drawPane();
+    }).catch(oops).then(function () { busy(bt, false); });
+  }
+  function forget(key) {
+    confirmThen(tr('Forget the ticket'), htmlText(tr('isemon forgets which ticket this problem has - Jira is not touched. The next turn may raise a new one.')), 'Forget it', function () {
+      api('helpdesk-forget', {key: key}).then(function () { toast('forgotten', 'good'); drawPane(); }).catch(oops);
+    });
+  }
+
+  /* ---- Connection ------------------------------------------------------------------------------ */
+  function tabConnection(b) {
+    var c = HD.cfg;
+    var g = grid('two');
+    var c1 = card('globe', 'Jira', 'Where it is and how isemon signs in. The token is kept sealed and never shown again.', 'info');
+    c1._b.appendChild(field('Which Jira', seg([['cloud', 'Cloud', 'globe', 'site.atlassian.net'], ['dc', 'Data Center', 'db', 'Server / on premises']], c.variant, function (v) {
+      c.variant = v;
+      if (v === 'cloud' && c.auth === 'bearer' && !c.user) c.auth = 'basic';
+      draw();
+    })));
+    var url = textIn(c.url, c.variant === 'dc' ? 'https://jira.firm.cz/jira' : 'https://firm.atlassian.net', function (v) { c.url = v.trim(); });
+    url.id = 'hd-url';
+    c1._b.appendChild(field('Address', url, c.variant === 'dc' ? 'With its context path, if it has one.' : 'The site, without /jira or /servicedesk.'));
+    c1._b.appendChild(field('Signing in', seg([['basic', 'User and token', 'person', c.variant === 'dc' ? 'user and password' : 'e-mail and API token'], ['bearer', 'Personal access token', 'key', c.variant === 'dc' ? 'Jira 8.14 and newer' : 'an OAuth / service account token']], c.auth, function (v) { c.auth = v; draw(); })));
+    if (c.auth === 'basic') {
+      var u = textIn(c.user, c.variant === 'dc' ? 'isemon-robot' : 'robot@firm.cz', function (v) { c.user = v.trim(); });
+      u.id = 'hd-user';
+      c1._b.appendChild(field(c.variant === 'dc' ? 'User' : 'E-mail of the account', u));
+    }
+    /* The token never comes back from the daemon: the mask stands for it,
+       and the mask sent back keeps the token there is. */
+    var tok = el('input', 'hd-in');
+    tok.type = 'password';
+    tok.autocomplete = 'new-password';
+    tok.value = c.token || '';
+    tok.placeholder = c.token_set ? '' : tr(c.auth === 'bearer' ? 'the personal access token' : (c.variant === 'dc' ? 'the password' : 'the API token'));
+    tok.id = 'hd-token';
+    noI18n(tok);
+    tok.addEventListener('focus', function () { if (tok.value === c.token && c.token_set) tok.select(); });
+    tok.addEventListener('input', function () { c.token = tok.value; touch(); });
+    c1._b.appendChild(field(c.auth === 'bearer' ? 'Token' : (c.variant === 'dc' ? 'Password or token' : 'API token'), tok,
+      c.variant === 'cloud' ? 'Made at id.atlassian.com → Security → API tokens, for an account that may raise requests in the service desk.' :
+        'Profile → Personal Access Tokens on Jira 8.14 and newer; a password where basic sign-in is allowed.'));
+    var adv = el('details', 'hd-adv');
+    adv.appendChild(el('summary', '', 'TLS, a CA of your own, the timeout'));
+    var ag = el('div', 'hd-adv-b');
+    ag.appendChild(field('Check its certificate', sw(c.verify_tls, function (v) { c.verify_tls = v; }), 'Off only for a test - anyone between could read the token.'));
+    var ca = el('textarea', 'hd-ta mono');
+    ca.rows = 4;
+    ca.placeholder = '-----BEGIN CERTIFICATE-----';
+    ca.value = c.ca_pem || '';
+    noI18n(ca);
+    ca.oninput = function () { c.ca_pem = ca.value; touch(); };
+    ag.appendChild(field('A CA of your own (PEM)', ca, 'For Data Center behind the firm\'s own CA: its root (and intermediates).'));
+    ag.appendChild(field('Timeout (s)', numBox(c.timeout_s, 3, 120, function (v) { c.timeout_s = v; })));
+    ag.appendChild(el('p', 'muted small', HD.d.proxy ? 'Through the proxy of Settings → Proxy: its switch for the helpdesk is on.' : 'Straight, not through a proxy: Settings → Proxy has a switch for the helpdesk.'));
+    adv.appendChild(ag);
+    c1._b.appendChild(adv);
+    var tryRow = el('div', 'hd-acts');
+    var steps = el('div', 'hd-steps');
+    tryRow.appendChild(btn('Try the connection', 'plug', 'primary', function (bt) {
+      busy(bt, true);
+      clear(steps);
+      steps.appendChild(el('div', 'muted small', 'Asking Jira…'));
+      api('helpdesk-try', {config: c}).then(function (x) {
+        clear(steps);
+        (x.steps || []).forEach(function (s) {
+          var r = el('div', 'hd-step ' + (s.ok ? 'ok' : 'bad'));
+          r.appendChild(ic(s.ok ? 'check' : 'close', 14, 'hd-step-ic'));
+          var w = el('div', '');
+          w.appendChild(el('b', '', s.step));
+          w.appendChild(data('span', '', s.words + (s.ms !== undefined ? '  ·  ' + s.ms + ' ms' : '')));
+          r.appendChild(w);
+          steps.appendChild(r);
+        });
+        if (x.info && x.info.servicedesks) HD.lists.servicedesks = x.info.servicedesks;
+        if (x.info && x.info.request_types) HD.lists.request_types = x.info.request_types;
+        if (x.info && x.info.projects) HD.lists.projects = x.info.projects;
+      }).catch(function (e) {
+        clear(steps);
+        steps.appendChild(data('div', 'hd-step bad', (e && e.message) || String(e)));
+      }).then(function () { busy(bt, false); });
+    }));
+    c1._b.appendChild(tryRow);
+    c1._b.appendChild(steps);
+    g.appendChild(c1);
+    /* where tickets go */
+    var c2 = card('list', 'Where tickets go', 'A request of a service desk (customers see it on the portal) or a plain issue of a project.', 'violet');
+    c2._b.appendChild(field('A ticket is', seg([['request', 'Service desk request', 'people', 'servicedeskapi'], ['issue', 'Jira issue', 'list', 'a project\'s issue']], c.how, function (v) { c.how = v; draw(); })));
+    if (c.how === 'request') {
+      c2._b.appendChild(picker('Service desk', 'servicedesks', c.servicedesk_id, function (v) { c.servicedesk_id = v; c.request_type_id = ''; draw(); }, {}, function (x) { return x.name + ' (' + x.key + ')'; }, 'hd-sd'));
+      c2._b.appendChild(picker('Request type', 'request_types', c.request_type_id, function (v) { c.request_type_id = v; }, {servicedesk_id: c.servicedesk_id}, function (x) { return x.name; }, 'hd-rt', !c.servicedesk_id));
+      c2._b.appendChild(field('Raised on behalf of', textIn(c.on_behalf, tr(c.variant === 'cloud' ? 'accountId (empty: the account itself)' : 'username (empty: the account itself)'), function (v) { c.on_behalf = v.trim(); }), 'A customer the request is raised for; empty - the account isemon signs in as.'));
+      c2._b.appendChild(field('Participants', listIn(c.participants, tr(c.variant === 'cloud' ? 'accountIds, comma between' : 'usernames, comma between'), function (v) { c.participants = v; }), 'They see the request and get its mails.'));
+    } else {
+      c2._b.appendChild(picker('Project', 'projects', c.project_key, function (v) { c.project_key = v; draw(); }, {}, function (x) { return x.name + ' (' + x.key + ')'; }, 'hd-pk', false, 'key'));
+      c2._b.appendChild(picker('Issue type', 'issue_types', c.issue_type, function (v) { c.issue_type = v; }, {project_key: c.project_key}, function (x) { return x.name; }, 'hd-it', !c.project_key, 'name'));
+    }
+    c2._b.appendChild(field('Assignee', textIn(c.assignee, tr(c.variant === 'cloud' ? 'accountId (empty: as Jira assigns)' : 'username (empty: as Jira assigns)'), function (v) { c.assignee = v.trim(); })));
+    c2._b.appendChild(field('Labels', listIn(c.labels, 'isemon, security', function (v) { c.labels = v; }), 'On every ticket - without spaces.'));
+    c2._b.appendChild(field('Components', listIn(c.components, 'Network', function (v) { c.components = v; })));
+    var row = el('div', 'hd-row2');
+    row.appendChild(field('A label of the problem', sw(c.key_label, function (v) { c.key_label = v; }), 'isemon-… on each ticket: the same problem is never raised twice, even after the state was lost.'));
+    row.appendChild(field('Set the priority', sw(c.priority_field, function (v) { c.priority_field = v; }), 'Off where the screen has no priority.'));
+    c2._b.appendChild(row);
+    var ef = el('textarea', 'hd-ta mono');
+    ef.rows = 3;
+    ef.placeholder = '{"customfield_10010": {"id": "10200"}}';
+    ef.value = c.extra_fields && Object.keys(c.extra_fields).length ? JSON.stringify(c.extra_fields, null, 1) : '';
+    noI18n(ef);
+    ef.oninput = function () {
+      try { c.extra_fields = ef.value.trim() ? JSON.parse(ef.value) : {}; ef.classList.remove('bad'); } catch (e) { ef.classList.add('bad'); }
+      touch();
+    };
+    c2._b.appendChild(field('Other fields (JSON)', ef, 'Merged into each ticket\'s fields - the ids of custom fields differ on every Jira (Show the fields of the request type).'));
+    if (c.how === 'request' && c.servicedesk_id && c.request_type_id) {
+      var fl = el('div', 'hd-fields');
+      c2._b.appendChild(btn('Show the fields of the request type', 'list', 'small ghost', function (bt) {
+        busy(bt, true);
+        api('helpdesk-lookup', {what: 'fields', config: c, servicedesk_id: c.servicedesk_id, request_type_id: c.request_type_id}).then(function (x) {
+          clear(fl);
+          (x.items || []).forEach(function (f) {
+            var r = el('div', 'hd-fld');
+            r.appendChild(data('code', '', f.id));
+            r.appendChild(data('span', '', f.name));
+            if (f.required) r.appendChild(pill('required', 'warn'));
+            if (f.values && f.values.length) r.appendChild(data('span', 'muted small', f.values.slice(0, 6).map(function (v) { return v.name + '=' + v.id; }).join(', ')));
+            fl.appendChild(r);
+          });
+        }).catch(oops).then(function () { busy(bt, false); });
+      }));
+      c2._b.appendChild(fl);
+    }
+    g.appendChild(c2);
+    b.appendChild(g);
+  }
+  function picker(label, what, value, set, more, words, id, disabled, valKey) {
+    valKey = valKey || 'id';
+    var wrap = el('div', 'hd-pick');
+    var items = HD.lists[what + JSON.stringify(more)] || HD.lists[what] || [];
+    var s;
+    var draw1 = function () {
+      clear(wrap);
+      if (items.length) {
+        var pairs = [['', '- ' + tr('choose') + ' -']].concat(items.map(function (x) { return [x[valKey], words(x)]; }));
+        if (value && !items.some(function (x) { return String(x[valKey]) === String(value); })) pairs.push([value, value]);
+        s = wrSelect(pairs, value || '');
+        noI18n(s);
+        s.onchange = function () { value = s.value; set(s.value); touch(); };
+      } else {
+        s = textIn(value, tr(valKey === 'id' ? 'its number' : 'its name'), function (v) { value = v.trim(); set(value); });
+      }
+      s.id = id;
+      s.disabled = !!disabled;
+      wrap.appendChild(s);
+      var lb = btn('Load from Jira', 'download', 'small ghost', function (bt) {
+        busy(bt, true);
+        api('helpdesk-lookup', Object.assign({what: what, config: HD.cfg}, more)).then(function (x) {
+          items = x.items || [];
+          HD.lists[what + JSON.stringify(more)] = items;
+          if (!items.length) toast('Jira offers none', 'warn');
+          draw1();
+        }).catch(oops).then(function () { busy(bt, false); });
+      });
+      lb.disabled = !!disabled;
+      wrap.appendChild(lb);
+    };
+    draw1();
+    return field(label, wrap);
+  }
+
+  /* ---- What is sent ---------------------------------------------------------------------------- */
+  function tabSent(b) {
+    var c = HD.cfg;
+    b.appendChild(el('p', 'hd-lede', 'Each kind of problem on or off. Only the worst are on as it comes: isemon no longer protecting, an attack on the domain, a disk filling up. A ticket only for what lasts long enough.'));
+    var g = grid('cats');
+    (HD.d.categories || []).forEach(function (cat) {
+      var cc = c.categories[cat.id] || {};
+      var n = (HD.d.counts || {})[cat.id] || 0;
+      var k = el('section', 'hd-cat' + (cc.on ? ' on' : ''));
+      k.dataset.cat = cat.id;
+      var h = el('div', 'hd-cat-h');
+      h.appendChild(ic(cat.icon, 18, 'hd-cat-ic'));
+      var w = el('div', 'hd-cat-hw');
+      w.appendChild(el('b', '', cat.title));
+      if (n) w.appendChild(pill(tr('{0} now').replace('{0}', n), 'warn', null, true));
+      h.appendChild(w);
+      var s = sw(cc.on, function (v) { cc.on = v; k.classList.toggle('on', v); });
+      s.classList.add('hd-cat-sw');
+      h.appendChild(s);
+      k.appendChild(h);
+      k.appendChild(el('p', 'muted small hd-cat-s', cat.says));
+      var f = el('div', 'hd-cat-f');
+      f.appendChild(field('Level', seg([['bad', 'Faults'], ['warn', 'Warnings too']], cc.level, function (v) { cc.level = v; }, 'mini')));
+      var two = el('div', 'hd-row2');
+      two.appendChild(field('Lasts at least (min)', numBox(cc.delay_min, 0, 43200, function (v) { cc.delay_min = v; })));
+      var pr = wrSelect([['', '- ' + tr('none') + ' -']].concat((HD.d.priorities || []).map(function (p) { return [p, p]; })), cc.priority || '');
+      pr.onchange = function () { cc.priority = pr.value; touch(); };
+      two.appendChild(field('Priority', pr));
+      f.appendChild(two);
+      var three = el('div', 'hd-row2');
+      three.appendChild(field('Comment every (h)', numBox(cc.repeat_h, 0, 8760, function (v) { cc.repeat_h = v; }), '0: as in Floods.'));
+      three.appendChild(field('Close when over', sw(cc.resolve !== false, function (v) { cc.resolve = v; })));
+      f.appendChild(three);
+      f.appendChild(field('Its own labels', listIn(cc.labels, 'domain', function (v) { cc.labels = v; })));
+      k.appendChild(f);
+      g.appendChild(k);
+    });
+    b.appendChild(g);
+    var c2 = card('ban', 'Never sent', 'A problem whose key, title or words hold one of these is never raised. Muted problems are listed below.', 'warn');
+    var ex = el('textarea', 'hd-ta');
+    ex.rows = 3;
+    ex.placeholder = tr('one a line, e.g. /mnt/backup or lab-');
+    ex.value = (c.exclude || []).join('\n');
+    noI18n(ex);
+    ex.oninput = function () { c.exclude = ex.value.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); touch(); };
+    c2._b.appendChild(field('Words left out', ex));
+    var mt = el('div', 'hd-muted');
+    var keys = Object.keys(c.muted || {});
+    if (!keys.length) mt.appendChild(el('span', 'muted small', 'Nothing is muted. Mute a problem on the Overview.'));
+    keys.forEach(function (k) {
+      var u = c.muted[k];
+      var r = el('div', 'hd-mutedr');
+      r.appendChild(data('code', '', k));
+      r.appendChild(data('span', 'muted small', Number(u) ? tr('until {0}').replace('{0}', when(u)) : tr('for good')));
+      r.appendChild(btn('Unmute', 'undo', 'small ghost', function (bt) { mute(k, null, bt); }));
+      mt.appendChild(r);
+    });
+    c2._b.appendChild(field('Muted', mt));
+    b.appendChild(c2);
+  }
+
+  /* ---- Routing --------------------------------------------------------------------------------- */
+  function tabRouting(b) {
+    var c = HD.cfg;
+    c.routes = c.routes || [];
+    b.appendChild(el('p', 'hd-lede', 'Rules looked at in order - the first that matches decides: another service desk or request type, project, priority, assignee, labels - or leave the problem out. A problem no rule matches goes as set in Connection.'));
+    var list = el('div', 'hd-routes');
+    if (!c.routes.length) {
+      var e = el('div', 'hd-empty');
+      e.appendChild(ic('next', 26, 'hd-empty-ic'));
+      e.appendChild(el('b', '', 'No rule yet'));
+      e.appendChild(el('span', 'muted', 'Every ticket goes where Connection says. Add a rule to send the domain\'s attacks to the security team\'s desk, or to leave a lab out.'));
+      list.appendChild(e);
+    }
+    c.routes.forEach(function (r, i) {
+      var k = el('section', 'hd-route' + (r.on === false ? ' off' : '') + (r.skip ? ' skip' : ''));
+      var h = el('div', 'hd-route-h');
+      h.appendChild(data('span', 'hd-route-n', String(i + 1)));
+      h.appendChild(textIn(r.name, tr('Rule {0}').replace('{0}', i + 1), function (v) { r.name = v; }, 'hd-in hd-route-name'));
+      h.appendChild(sw(r.on !== false, function (v) { r.on = v; k.classList.toggle('off', !v); }));
+      var up = btn('', 'up', 'small ghost icon', function () { if (i) { c.routes.splice(i - 1, 0, c.routes.splice(i, 1)[0]); draw(); } });
+      up.title = tr('Earlier');
+      up.disabled = i === 0;
+      var dn = btn('', 'down', 'small ghost icon', function () { if (i < c.routes.length - 1) { c.routes.splice(i + 1, 0, c.routes.splice(i, 1)[0]); draw(); } });
+      dn.title = tr('Later');
+      dn.disabled = i === c.routes.length - 1;
+      var del = btn('', 'trash', 'small ghost icon danger', function () { c.routes.splice(i, 1); draw(); });
+      del.title = tr('Delete the rule');
+      h.appendChild(up);
+      h.appendChild(dn);
+      h.appendChild(del);
+      k.appendChild(h);
+      var cols = el('div', 'hd-route-c');
+      var m = el('div', 'hd-route-m');
+      m.appendChild(el('h4', '', 'When'));
+      var cats = el('div', 'hd-chips');
+      (HD.d.categories || []).forEach(function (cat) {
+        var on = (r.categories || []).indexOf(cat.id) >= 0;
+        var ch = el('button', 'hd-chip' + (on ? ' on' : ''));
+        ch.type = 'button';
+        ch.appendChild(ic(cat.icon, 12));
+        ch.appendChild(el('span', '', cat.title));
+        ch.onclick = function () {
+          r.categories = r.categories || [];
+          var at = r.categories.indexOf(cat.id);
+          if (at >= 0) r.categories.splice(at, 1); else r.categories.push(cat.id);
+          ch.classList.toggle('on', at < 0);
+          touch();
+        };
+        cats.appendChild(ch);
+      });
+      m.appendChild(field('Categories', cats, 'None chosen: every one.'));
+      var two = el('div', 'hd-row2');
+      var lv = wrSelect([['', tr('any')], ['bad', tr('faults')], ['warn', tr('warnings')]], r.level || '');
+      lv.onchange = function () { r.level = lv.value; touch(); };
+      two.appendChild(field('Level', lv));
+      two.appendChild(field('Words in it', textIn(r.words, 'dc1', function (v) { r.words = v; })));
+      m.appendChild(two);
+      cols.appendChild(m);
+      var a = el('div', 'hd-route-m');
+      a.appendChild(el('h4', '', 'Then'));
+      a.appendChild(field('Leave it out', sw(r.skip, function (v) { r.skip = v; draw(); }), 'No ticket at all for what this rule matches.'));
+      if (!r.skip) {
+        var g2 = el('div', 'hd-row2');
+        if (c.how === 'request') {
+          g2.appendChild(field('Service desk', textIn(r.servicedesk_id, c.servicedesk_id || tr('as set'), function (v) { r.servicedesk_id = v.trim(); })));
+          g2.appendChild(field('Request type', textIn(r.request_type_id, c.request_type_id || tr('as set'), function (v) { r.request_type_id = v.trim(); })));
+        } else {
+          g2.appendChild(field('Project', textIn(r.project_key, c.project_key || tr('as set'), function (v) { r.project_key = v.trim().toUpperCase(); })));
+          g2.appendChild(field('Issue type', textIn(r.issue_type, c.issue_type || tr('as set'), function (v) { r.issue_type = v.trim(); })));
+        }
+        a.appendChild(g2);
+        var g3 = el('div', 'hd-row2');
+        var pr = wrSelect([['', tr('as the category')]].concat((HD.d.priorities || []).map(function (p) { return [p, p]; })), r.priority || '');
+        pr.onchange = function () { r.priority = pr.value; touch(); };
+        g3.appendChild(field('Priority', pr));
+        g3.appendChild(field('Assignee', textIn(r.assignee, tr('as set'), function (v) { r.assignee = v.trim(); })));
+        a.appendChild(g3);
+        var g4 = el('div', 'hd-row2');
+        g4.appendChild(field('Labels', listIn(r.labels, 'security', function (v) { r.labels = v; })));
+        g4.appendChild(field('Components', listIn(r.components, tr('as set'), function (v) { r.components = v; })));
+        a.appendChild(g4);
+      }
+      cols.appendChild(a);
+      k.appendChild(cols);
+      list.appendChild(k);
+    });
+    b.appendChild(list);
+    var add = el('div', 'hd-acts');
+    add.appendChild(btn('Add a rule', 'add', 'primary', function () {
+      c.routes.push({name: '', on: true, categories: [], level: '', words: '', skip: false, labels: [], components: []});
+      draw();
+    }));
+    b.appendChild(add);
+  }
+
+  /* ---- Floods ---------------------------------------------------------------------------------- */
+  function tabFloods(b) {
+    var c = HD.cfg;
+    c.quiet = c.quiet || {};
+    b.appendChild(el('p', 'hd-lede', 'What keeps the helpdesk from being flooded - and from false alarms.'));
+    var g = grid('two');
+    var c1 = card('chart', 'Limits', 'New tickets at most - the rest wait, the faults first, the oldest first. Comments and closing are not counted.', 'violet');
+    var r1 = el('div', 'hd-row2');
+    r1.appendChild(field('An hour', numBox(c.per_hour, 0, 1000, function (v) { c.per_hour = v; }), '0: no limit.'));
+    r1.appendChild(field('A day', numBox(c.per_day, 0, 10000, function (v) { c.per_day = v; })));
+    c1._b.appendChild(r1);
+    c1._b.appendChild(meter(HD.d.made_hour, c.per_hour, 'this hour'));
+    c1._b.appendChild(meter(HD.d.made_day, c.per_day, 'in 24 h'));
+    g.appendChild(c1);
+    var c2 = card('flag', 'A storm', 'More problems beginning together than this - one cause, most often: one ticket that lists them all, closed when every one is over.', 'warn');
+    var r2 = el('div', 'hd-row2');
+    r2.appendChild(field('More than', numBox(c.storm, 0, 1000, function (v) { c.storm = v; }), '0: never one ticket for many.'));
+    r2.appendChild(field('Within (min)', numBox(c.storm_window_min, 1, 240, function (v) { c.storm_window_min = v; })));
+    c2._b.appendChild(r2);
+    g.appendChild(c2);
+    var c3 = card('clock', 'Quiet hours', 'No new ticket then - it waits for the morning. Faults may still go.', 'info');
+    c3._b.appendChild(field('Quiet hours', sw(c.quiet.on, function (v) { c.quiet.on = v; })));
+    var r3 = el('div', 'hd-row2');
+    r3.appendChild(field('From', hourBox(c.quiet.from, function (v) { c.quiet.from = v; })));
+    r3.appendChild(field('To', hourBox(c.quiet.to, function (v) { c.quiet.to = v; })));
+    c3._b.appendChild(r3);
+    var r3b = el('div', 'hd-row2');
+    r3b.appendChild(field('The whole weekend', sw(c.quiet.weekend, function (v) { c.quiet.weekend = v; })));
+    r3b.appendChild(field('Faults go through', sw(c.quiet.bad_through !== false, function (v) { c.quiet.bad_through = v; })));
+    c3._b.appendChild(r3b);
+    c3._b.appendChild(field('Held in maintenance', sw(c.respect_maintenance !== false, function (v) { c.respect_maintenance = v; }), 'While isemon is in maintenance (Upgrades), nothing new is raised.'));
+    g.appendChild(c3);
+    var c4 = card('refresh', 'While it lasts', 'One ticket a problem. A comment now and then that it is still there.', 'ok');
+    c4._b.appendChild(field('Comment every (h)', numBox(c.repeat_h, 0, 8760, function (v) { c.repeat_h = v; }), '0: never - the ticket says it once.'));
+    c4._b.appendChild(field('Comments are', seg([['internal', 'Internal', 'lock'], ['public', 'Public', 'people']], c.comment_public, function (v) { c.comment_public = v; }, 'mini')));
+    c4._b.appendChild(field('A ticket closed in Jira', sw(c.leave_human_closed !== false, function (v) { c.leave_human_closed = v; }), 'Closed by a person while the problem lasts: left closed - no comments, not raised again until it is over and back.'));
+    c4._b.appendChild(field('Look for it first', sw(c.dedupe !== false, function (v) { c.dedupe = v; }), 'Before a new ticket, Jira is asked for an open one with the problem\'s label.'));
+    g.appendChild(c4);
+    var c5 = card('check', 'When it is over', 'Not at once: a problem that comes and goes would close and open tickets all day.', 'ok');
+    c5._b.appendChild(field('Over for at least (min)', numBox(c.resolve_after_min, 0, 10080, function (v) { c.resolve_after_min = v; })));
+    c5._b.appendChild(field('Then', seg([['comment_transition', 'Comment and move', 'check'], ['comment', 'Comment', 'edit'], ['nothing', 'Nothing', 'close']], c.on_resolve, function (v) { c.on_resolve = v; draw(); }, 'mini')));
+    if (c.on_resolve === 'comment_transition') {
+      var r5 = el('div', 'hd-row2');
+      r5.appendChild(field('Transition', textIn(c.resolve_transition, 'Resolve', function (v) { c.resolve_transition = v; }), 'Its name, the status it goes to, or its number.'));
+      r5.appendChild(field('Resolution', textIn(c.resolution, 'Done', function (v) { c.resolution = v; }), 'Empty: as the screen says.'));
+      c5._b.appendChild(r5);
+    }
+    g.appendChild(c5);
+    var c6 = card('undo', 'Back again', 'The same problem back soon is the same ticket - commented, and moved back as set.', 'warn');
+    c6._b.appendChild(field('Within (h)', numBox(c.reopen_h, 0, 8760, function (v) { c.reopen_h = v; }), '0: always a new ticket.'));
+    c6._b.appendChild(field('Transition back', textIn(c.reopen_transition, 'Reopen', function (v) { c.reopen_transition = v; }), 'Empty: only commented.'));
+    g.appendChild(c6);
+    b.appendChild(g);
+  }
+  function meter(n, of, words) {
+    var m = el('div', 'hd-meter');
+    var bar = el('div', 'hd-meter-b');
+    var fill = el('span', '');
+    var pct = of ? Math.min(100, Math.round(100 * n / of)) : 0;
+    fill.style.width = pct + '%';
+    fill.className = pct >= 100 ? 'bad' : pct >= 70 ? 'warn' : 'ok';
+    bar.appendChild(fill);
+    m.appendChild(bar);
+    m.appendChild(data('span', 'muted small', (of ? n + ' / ' + of : n) + ' ' + tr(words)));
+    return m;
+  }
+  function hourBox(v, set) {
+    var pairs = [];
+    for (var i = 0; i < 24; i++) pairs.push([i, (i < 10 ? '0' : '') + i + ':00']);
+    var s = wrSelect(pairs, v === undefined ? 0 : v);
+    noI18n(s);
+    s.onchange = function () { set(Number(s.value)); touch(); };
+    return s;
+  }
+
+  /* ---- Texts ----------------------------------------------------------------------------------- */
+  var PH = [
+    ['title', 'The problem in one line'], ['said', 'What isemon says of it'],
+    ['howto', 'What to do - a hint for its kind'],
+    ['facts', 'The problem: category, level, node, since, how long, site, version, key'],
+    ['details', 'What isemon knows of it: who, the domain, the disk, the days left, the last error'],
+    ['link', 'Open in isemon: and the address'], ['url', 'The address only'],
+    ['category', 'Its category'], ['level', 'Fault or warning'], ['node', 'The node'],
+    ['since', 'Since when'], ['duration', 'How long it lasts'],
+    ['site', 'This installation'], ['version', 'isemon\'s version'], ['key', 'The problem\'s key'],
+    ['route', 'The rule that sent it']];
+  var PRESETS = [
+    ['detailed', 'Detailed', 'everything that helps to put it right', '[isemon] {title}',
+     '{said}\n\n{howto}\n\n{facts}\n\n{details}\n\n{link}'],
+    ['short', 'Short', 'the problem and the link', '[isemon] {title}', '{said}\n\n{link}'],
+    ['agent', 'For the helpdesk', 'what to do first, the facts after', '[isemon] {category}: {title}',
+     '{howto}\n\n{said}\n\n{details}\n\n{facts}\n\n{link}']];
+  var refresh = function () {};
+  function tabTexts(b) {
+    var c = HD.cfg;
+    HD.tpl = HD.tpl || (c.lang === 'cs' ? 'cs' : 'en');
+    var g = grid('texts');
+    var left = el('div', 'hd-col');
+    var c0 = card('globe', 'Language and form', 'In which language the tickets are written - or in both, Czech first - and whether Jira shows them formatted.', 'info');
+    var lang = seg([['en', 'English', null], ['cs', 'Čeština', null], ['both', 'Both', 'globe', 'cs + en']], c.lang || 'en', function (v) {
+      c.lang = v;
+      if (v === 'en' || v === 'cs') HD.tpl = v;
+      draw();
+    }, 'mini');
+    /* The names of the languages in their own language, whatever the page's. */
+    lang.querySelectorAll('.hd-segb[data-v="cs"] b, .hd-segb[data-v="en"] b').forEach(function (x) { noI18n(x); });
+    c0._b.appendChild(field('Language', lang));
+    if (c.lang === 'both') {
+      c0._b.appendChild(field('The summary of both', seg([['first', 'Czech only'], ['both', 'Czech / English']], c.summary_both || 'first', function (v) { c.summary_both = v; refresh(); }, 'mini'), 'The description has both, Czech first, a line between.'));
+    }
+    c0._b.appendChild(field('Form', seg([['plain', 'Plain text', 'edit', 'as written'], ['wiki', 'Jira wiki markup', 'list', 'headings and tables']], c.format || 'plain', function (v) { c.format = v; refresh(); }, 'mini')));
+    left.appendChild(c0);
+    var c1 = card('edit', 'The words of a ticket', 'Each language has its own words; what is between braces is put in, in the ticket\'s language.', 'violet');
+    var lt = el('div', 'hd-ltabs');
+    [['cs', 'Čeština'], ['en', 'English']].forEach(function (x) {
+      var used = c.lang === 'both' || c.lang === x[0];
+      var t = el('button', 'hd-ltab' + (HD.tpl === x[0] ? ' on' : '') + (used ? '' : ' unused'));
+      t.type = 'button';
+      noI18n(t);
+      t.textContent = x[1];
+      if (!used) t.title = tr('Not used with the language chosen');
+      t.onclick = function () { HD.tpl = x[0]; draw(); };
+      lt.appendChild(t);
+    });
+    c1._b.appendChild(lt);
+    var sk = HD.tpl === 'cs' ? 'summary_cs' : 'summary', dk = HD.tpl === 'cs' ? 'description_cs' : 'description';
+    var cnt = function (box, most, out) { out.textContent = box.value.length + ' / ' + most; out.classList.toggle('over', box.value.length > most); };
+    var sc = data('span', 'hd-count', '');
+    var sum = textIn(c[sk], '[isemon] {title}', function (v) { c[sk] = v; cnt(sum, 250, sc); refresh(); });
+    sum.id = 'hd-summary';
+    var sw1 = el('div', 'hd-withcount');
+    sw1.appendChild(sum);
+    sw1.appendChild(sc);
+    cnt(sum, 250, sc);
+    c1._b.appendChild(field('Summary', sw1));
+    var desc = el('textarea', 'hd-ta mono hd-desc');
+    desc.id = 'hd-desc';
+    desc.rows = 10;
+    desc.value = c[dk] || '';
+    noI18n(desc);
+    var dc = data('span', 'hd-count', '');
+    desc.oninput = function () { c[dk] = desc.value; cnt(desc, 8000, dc); touch(); refresh(); };
+    var sw2 = el('div', 'hd-withcount');
+    sw2.appendChild(desc);
+    sw2.appendChild(dc);
+    cnt(desc, 8000, dc);
+    c1._b.appendChild(field('Description', sw2));
+    var last = desc;
+    sum.addEventListener('focus', function () { last = sum; });
+    desc.addEventListener('focus', function () { last = desc; });
+    var pre = el('div', 'hd-presets');
+    PRESETS.forEach(function (x) {
+      var pb = el('button', 'hd-preset');
+      pb.type = 'button';
+      pb.dataset.preset = x[0];
+      pb.appendChild(el('b', '', x[1]));
+      pb.appendChild(el('span', '', x[2]));
+      pb.onclick = function () { c[sk] = x[3]; c[dk] = x[4]; draw(); };
+      pre.appendChild(pb);
+    });
+    c1._b.appendChild(field('Start from', pre));
+    var ph = el('div', 'hd-phs');
+    PH.forEach(function (x) {
+      var ch = el('button', 'hd-ph');
+      ch.type = 'button';
+      ch.title = tr(x[1]);
+      ch.appendChild(data('code', '', '{' + x[0] + '}'));
+      ch.appendChild(el('span', '', x[1]));
+      ch.onclick = function () {
+        var at = last.selectionStart === undefined ? last.value.length : last.selectionStart;
+        last.value = last.value.slice(0, at) + '{' + x[0] + '}' + last.value.slice(last.selectionEnd || at);
+        last.dispatchEvent(new Event('input'));
+        last.focus();
+      };
+      ph.appendChild(ch);
+    });
+    c1._b.appendChild(field('Put in - click one', ph));
+    c1._b.appendChild(field('Site tag', textIn(c.site_tag, 'prague', function (v) { c.site_tag = v.trim(); }), 'In the problem\'s label - two installations raising into one Jira never take each other\'s tickets.'));
+    left.appendChild(c1);
+    var c2 = card('archive', 'What goes with it', 'As much as helps to put it right - never a password, a token or a private key.', 'ok');
+    var r1 = el('div', 'hd-row2');
+    r1.appendChild(field('What isemon knows of it', sw(c.details !== false, function (v) { c.details = v; refresh(); }), '{details}: who, the domain, the disk, the days left, the last error.'));
+    r1.appendChild(field('The log at most (kB)', numBox(c.attach_max_kb || 512, 16, 10240, function (v) { c.attach_max_kb = v; })));
+    c2._b.appendChild(r1);
+    var r2 = el('div', 'hd-row2');
+    r2.appendChild(field('Attach the log', sw(c.attach_log !== false, function (v) { c.attach_log = v; refresh(); }), 'A text file on each new ticket: what it says, what is known, and the warnings and faults of the last day.'));
+    r2.appendChild(field('With the comments too', sw(c.attach_comments, function (v) { c.attach_comments = v; }), 'A fresh log with each "still there".'));
+    c2._b.appendChild(r2);
+    left.appendChild(c2);
+    g.appendChild(left);
+    /* the preview */
+    var c3 = card('eye', 'A ticket as it would be', 'Of a problem there is now, or an example of each kind - as set here, saved or not.', 'violet');
+    c3.classList.add('hd-sticky');
+    var pick = el('select', 'hd-pickp');
+    pick.id = 'hd-sample-key';
+    noI18n(pick);
+    var pv = el('div', 'hd-ticket');
+    var att = el('div', 'hd-att');
+    var ms = seg([['shown', 'As Jira shows it', 'eye'], ['raw', 'As sent', 'edit']], HD.pvMode || 'shown', function (v) { HD.pvMode = v; paint(); }, 'mini');
+    var head = el('div', 'hd-pvbar');
+    head.appendChild(pick);
+    head.appendChild(ms);
+    c3._b.appendChild(head);
+    c3._b.appendChild(pv);
+    c3._b.appendChild(att);
+    var got = null;
+    var paint = function () {
+      if (!got) return;
+      var t = got.ticket || {};
+      clear(pv);
+      var hd = el('div', 'hd-ticket-h');
+      hd.appendChild(ic('list', 16));
+      hd.appendChild(data('span', 'hd-ticket-k', t.how === 'issue' ? (t.project || '?') + '-123' : 'HD-123'));
+      if (t.priority) hd.appendChild(pill(t.priority, /High/.test(t.priority) ? 'bad' : 'warn', 'up', true));
+      pv.appendChild(hd);
+      pv.appendChild(data('h4', 'hd-ticket-t', t.summary || ''));
+      var lbs = el('div', 'hd-chips');
+      (t.labels || []).forEach(function (l) { lbs.appendChild(pill(l, 'dim', null, true)); });
+      pv.appendChild(lbs);
+      if ((HD.pvMode || 'shown') === 'shown') pv.appendChild(rendered(t.description || '', HD.cfg.format === 'wiki'));
+      else pv.appendChild(data('pre', 'hd-ticket-d', t.description || ''));
+      pv.appendChild(data('div', 'muted small', (t.how === 'issue' ? tr('Issue of project {0}, type {1}').replace('{0}', t.project || '?').replace('{1}', t.issue_type || '?') :
+        tr('Request in service desk {0}, request type {1}').replace('{0}', t.sd || '?').replace('{1}', t.rt || '?')) + (t.route ? ' · ' + tr('rule: {0}').replace('{0}', t.route) : '')));
+      clear(att);
+      var a = got.attachment || {};
+      if (a.on) {
+        var box = el('details', 'hd-attbox');
+        var sm = el('summary', '');
+        sm.appendChild(ic('archive', 15));
+        sm.appendChild(data('b', '', a.name));
+        sm.appendChild(data('span', 'muted small', Math.max(1, Math.round(a.size / 1024)) + ' kB'));
+        sm.appendChild(el('span', 'hd-att-l', 'attached'));
+        box.appendChild(sm);
+        box.appendChild(data('pre', 'hd-att-t', a.text));
+        att.appendChild(box);
+      }
+    };
+    var go = function () {
+      api('helpdesk-sample', {settings: c, key: HD.sampleKey || ''}).then(function (x) {
+        got = x;
+        HD.sampleKey = x.key;
+        clear(pick);
+        (x.choices || []).forEach(function (ch) {
+          var o = el('option', '');
+          o.value = ch.key;
+          o.textContent = (ch.real ? '● ' : '○ ') + ch.title;
+          pick.appendChild(o);
+        });
+        pick.value = x.key;
+        paint();
+      }).catch(function (e) { clear(pv); pv.appendChild(data('p', 'bad', (e && e.message) || String(e))); });
+    };
+    pick.onchange = function () { HD.sampleKey = pick.value; go(); };
+    var timer = null;
+    refresh = function () { touch(); clearTimeout(timer); timer = setTimeout(go, 600); };
+    c3._b.appendChild(el('p', 'muted small', '● a problem there is now · ○ an example'));
+    go();
+    g.appendChild(c3);
+    b.appendChild(g);
+  }
+  /* Jira wiki markup as Jira shows it, the parts isemon writes: h4. headings,
+     ||tables||, ----, links. Plain text is shown with its "Label:" lines as
+     headings, as a reader takes them. */
+  function rendered(text, wiki) {
+    var box = el('div', 'hd-ticket-r');
+    var lines = String(text || '').split('\n');
+    var i = 0, para = [];
+    var flush = function () {
+      if (!para.length) return;
+      var p = el('p', '');
+      para.forEach(function (l, k) {
+        if (k) p.appendChild(document.createElement('br'));
+        linkify(p, l);
+      });
+      box.appendChild(p);
+      para = [];
+    };
+    while (i < lines.length) {
+      var l = lines[i];
+      if (wiki && /^h[1-6]\.\s/.test(l)) { flush(); box.appendChild(el('h5', 'hd-r-h', l.replace(/^h[1-6]\.\s*/, ''))); i++; continue; }
+      if (/^----\s*$/.test(l)) { flush(); box.appendChild(el('hr', 'hd-r-hr')); i++; continue; }
+      if (wiki && /^\|\|/.test(l)) {
+        flush();
+        var tb = el('table', 'hd-r-t');
+        while (i < lines.length && /^\|\|/.test(lines[i])) {
+          var m = lines[i].replace(/^\|\|/, '').replace(/\|\s*$/, '');
+          var at = m.indexOf('|');
+          var row = el('tr', '');
+          row.appendChild(el('th', '', at >= 0 ? m.slice(0, at) : m));
+          var td = el('td', '');
+          linkify(td, at >= 0 ? m.slice(at + 1) : '');
+          row.appendChild(td);
+          tb.appendChild(row);
+          i++;
+        }
+        box.appendChild(tb);
+        continue;
+      }
+      if (!wiki && /^[^\s].{0,30}:$/.test(l) && i + 1 < lines.length && lines[i + 1].trim()) { flush(); box.appendChild(el('h5', 'hd-r-h', l.replace(/:$/, ''))); i++; continue; }
+      if (!l.trim()) { flush(); i++; continue; }
+      para.push(l);
+      i++;
+    }
+    flush();
+    /* The ticket's own words, in the ticket's language: never put into the
+       page's. */
+    box.querySelectorAll('*').forEach(function (x) { noI18n(x); });
+    return noI18n(box);
+  }
+  function linkify(node, text) {
+    String(text).split(/(https?:\/\/\S+)/).forEach(function (bit) {
+      if (/^https?:\/\//.test(bit)) {
+        var a = el('a', '');
+        a.href = bit;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = bit;
+        node.appendChild(a);
+      } else if (bit) node.appendChild(document.createTextNode(bit));
+    });
+  }
+
+  /* ---- Log ------------------------------------------------------------------------------------- */
+  function tabLog(b) {
+    var c1 = card('log', 'What it did', 'The last actions - raised, commented, closed, found, errors and, in the trial, what it would do.', 'info');
+    var rows = (HD.d.log || []);
+    if (!rows.length) c1._b.appendChild(el('p', 'muted', 'Nothing yet.'));
+    var t = el('div', 'hd-log');
+    rows.forEach(function (r) {
+      var a = ACTION[r.action] || ['dim', r.action];
+      var row = el('div', 'hd-logr');
+      row.appendChild(data('span', 'hd-log-t mono', when(r.ts)));
+      row.appendChild(pill(a[1], a[0]));
+      var k = el(r.url ? 'a' : 'span', 'hd-log-k mono');
+      if (r.url) { k.href = r.url; k.target = '_blank'; k.rel = 'noopener'; }
+      noI18n(k);
+      k.textContent = r.ticket || '';
+      row.appendChild(k);
+      var w = el('div', 'hd-log-w');
+      w.appendChild(data('span', '', r.words));
+      if (r.key) w.appendChild(data('code', 'muted small', r.key));
+      row.appendChild(w);
+      t.appendChild(row);
+    });
+    c1._b.appendChild(t);
+    b.appendChild(c1);
+  }
+
+  /* ---- Save ------------------------------------------------------------------------------------- */
+  function saveNow() {
+    var out = clone(HD.cfg);
+    delete out.token_set;
+    delete out.ca_set;
+    return api('helpdesk-save', {settings: out}).then(function (x) {
+      HD.cfg = clone(x.config);
+      HD.saved = JSON.stringify(HD.cfg);
+      toast('saved', 'good');
+      setTimeout(drawPane, 0);
+      return true;
+    }).catch(function (e) { oops(e); return false; });
+  }
+
+  window.loadHelpdesk = drawPane;
+})();
+setTimeout(function () { if (paneLive('helpdesk')) loadHelpdesk(); }, 0);
 
 /* ==========================================================================
    Settings → Certificates and TLS → Trusted roots of the system (1.10.319)

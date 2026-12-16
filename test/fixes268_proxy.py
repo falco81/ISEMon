@@ -354,7 +354,7 @@ try:
         isemon.DEFAULTS['proxy_no']), (0, '', '', 'localhost, 127.0.0.1, ::1'))
     ok('...a switch for every use, every one off',
        {u: isemon.DEFAULTS['proxy_' + u] for u in isemon.PROXY_USES},
-       {u: 0 for u in ('upgrade', 'os', 'acme', 'acme_dns', 'lists', 'geo', 'mac')})
+       {u: 0 for u in ('upgrade', 'os', 'acme', 'acme_dns', 'lists', 'geo', 'mac', 'helpdesk')})
     ok('...the password one of the secrets', 'proxy_password' in isemon.SECRET_KEYS)
     ok('proxy_on, proxy_full: nothing', (isemon.proxy_on(), isemon.proxy_full(),
                                          isemon.proxy_on('os')), (False, '', False))
@@ -523,7 +523,7 @@ try:
     src = (ROOT / 'isemon.py').read_text()
     ok('every request to the web names its use',
        sorted(re.findall(r"url_open\(req, '([a-z_]+)'", src)),
-       ['acme', 'geo', 'lists', 'mac', 'upgrade'])  # a CRL: cl_http_get (1.10.347)
+       ['acme', 'geo', 'helpdesk', 'lists', 'mac', 'upgrade'])  # a CRL: cl_http_get (1.10.347)
     ok('...urllib\'s own urlopen only for the command line\'s road to the daemon',
        src.count('urllib.request.urlopen('), 1)
     try:

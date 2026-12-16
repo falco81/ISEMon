@@ -25,6 +25,7 @@ isemon`). The use switches are greyed while the proxy is off.
 | `proxy_lists` | The public lists through it | the blocklists of *Public lists*, by hand and by *Automatic updates* |
 | `proxy_geo` | The country database (GeoIP) through it | db-ip.com's monthly file |
 | `proxy_mac` | The register of network cards through it | the IEEE's registers of MAC prefixes (standards-oui.ieee.org) |
+| `proxy_helpdesk` | The helpdesk (Jira) through it | *Helpdesk (Jira)*: the tickets raised, commented and closed, Try it, Load from Jira |
 
 Every use switch is 0 (off) by default.
 
@@ -43,6 +44,7 @@ what goes straight, whether the system updates use it - never the password.
 | the public lists (FireHOL, Spamhaus, DShield...) | `Daemon._feed_fetch` | `proxy_lists` |
 | the country database (db-ip) | `Daemon.geo_fetch` | `proxy_geo` |
 | the IEEE registers of network cards | `Daemon.mac_fetch` | `proxy_mac` |
+| Jira of the helpdesk: requests, issues, comments, transitions, attachments | `HdJira.call` / `HdJira.upload` | `proxy_helpdesk` |
 
 Each request is asked again against `proxy_no` - a redirect too: a redirect
 to an address reached straight goes there straight, without the password.

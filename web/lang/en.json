@@ -12,9 +12,17 @@
    "source": "0 0 auto",
    "text": "0 0 auto"
   },
+  "s.0-always-a-new-ticket.c3b500de": {
+   "source": "0: always a new ticket.",
+   "text": "0: always a new ticket."
+  },
   "s.0-any-needs-pam-pwhistory.9c4876b1": {
    "source": "0: any; needs pam_pwhistory",
    "text": "0: any; needs pam_pwhistory"
+  },
+  "s.0-as-in-floods.942fbf2f": {
+   "source": "0: as in Floods.",
+   "text": "0: as in Floods."
   },
   "s.0-as-many-as-wanted.df48e8b7": {
    "source": "0: as many as wanted",
@@ -28,9 +36,21 @@
    "source": "0: never locked; root never",
    "text": "0: never locked; root never"
   },
+  "s.0-never-one-ticket-for-many.2564de01": {
+   "source": "0: never one ticket for many.",
+   "text": "0: never one ticket for many."
+  },
+  "s.0-never-the-ticket-says-it.d5444045": {
+   "source": "0: never - the ticket says it once.",
+   "text": "0: never - the ticket says it once."
+  },
   "s.0-no-country-chosen.9a926ac7": {
    "source": "0 — no country chosen",
    "text": "0 — no country chosen"
+  },
+  "s.0-no-limit.e2bb045f": {
+   "source": "0: no limit.",
+   "text": "0: no limit."
   },
   "s.0-until-unlocked-by-root-faillock.468ebdad": {
    "source": "0: until unlocked by root (faillock --reset)",
@@ -452,6 +472,10 @@
    "source": "a button under the form",
    "text": "a button under the form"
   },
+  "s.a-ca-of-your-own-pem.1cc0acda": {
+   "source": "A CA of your own (PEM)",
+   "text": "A CA of your own (PEM)"
+  },
   "s.a-certificate-a-name-a-serial.4d80abf7": {
    "source": "a certificate, a name, a serial, a target…",
    "text": "a certificate, a name, a serial, a target…"
@@ -640,6 +664,10 @@
    "source": "A CRL Distribution Point in the directory is read too, with the directory’s connection above, when no http one answers.",
    "text": "A CRL Distribution Point in the directory is read too, with the directory’s connection above, when no http one answers."
   },
+  "s.a-customer-the-request-is-raised.756c5ef7": {
+   "source": "A customer the request is raised for; empty - the account isemon signs in as.",
+   "text": "A customer the request is raised for; empty - the account isemon signs in as."
+  },
   "s.a-database-from-somewhere-else-one.b0ca9d05": {
    "source": "A database from somewhere else — one downloaded from here, or a file copied off the backups folder. It replaces everything: every record, every ban, every setting and every account. Nothing happens until it has been read, checked and shown to you.",
    "text": "A database from somewhere else — one downloaded from here, or a file copied off the backups folder. It replaces everything: every record, every ban, every setting and every account. Nothing happens until it has been read, checked and shown to you."
@@ -651,6 +679,10 @@
   "s.a-day-a-week-or-a.eadd3eed": {
    "source": "A day, a week or a month.",
    "text": "A day, a week or a month."
+  },
+  "s.a-day.4286c1f8": {
+   "source": "A day",
+   "text": "A day"
   },
   "s.a-day.6744c157": {
    "source": "a day",
@@ -807,6 +839,10 @@
   "s.a-fresh-key-and-certificate-are.11613399": {
    "source": "A fresh key and certificate are made here, for",
    "text": "A fresh key and certificate are made here, for"
+  },
+  "s.a-fresh-log-with-each-still.70f94817": {
+   "source": "A fresh log with each \"still there\".",
+   "text": "A fresh log with each \"still there\"."
   },
   "s.a-fresh-pair-is-made-here.5855a676": {
    "source": "A fresh pair is made here. Its",
@@ -975,6 +1011,10 @@
   "s.a-knock-on-this-door-which.aca13bb2": {
    "source": "a knock on this door — which is why one failure is enough. Switched on and off with",
    "text": "a knock on this door — which is why one failure is enough. Switched on and off with"
+  },
+  "s.a-label-of-the-problem.968a9e66": {
+   "source": "A label of the problem",
+   "text": "A label of the problem"
   },
   "s.a-label.f1a7d938": {
    "source": "A label",
@@ -1480,6 +1520,14 @@
    "source": "a privileged service was called",
    "text": "a privileged service was called"
   },
+  "s.a-problem-there-is-now-an.dee76ba8": {
+   "source": "● a problem there is now · ○ an example",
+   "text": "● a problem there is now · ○ an example"
+  },
+  "s.a-problem-whose-key-title-or.e211160d": {
+   "source": "A problem whose key, title or words hold one of these is never raised. Muted problems are listed below.",
+   "text": "A problem whose key, title or words hold one of these is never raised. Muted problems are listed below."
+  },
   "s.a-program-ended.59f92af1": {
    "source": "a program ended",
    "text": "a program ended"
@@ -1491,6 +1539,10 @@
   "s.a-program-was-started.303aeaaa": {
    "source": "a program was started",
    "text": "a program was started"
+  },
+  "s.a-project-s-issue.ab5048f3": {
+   "source": "a project's issue",
+   "text": "a project's issue"
   },
   "s.a-prompt-sitting-quiet-this-long.3eba34de": {
    "source": "A prompt sitting quiet this long is a new sitting (min)",
@@ -1532,6 +1584,10 @@
    "source": "A ready-made ladder, or \"Something else\" to build one step at a time underneath. Picking one here rewrites the steps.",
    "text": "A ready-made ladder, or \"Something else\" to build one step at a time underneath. Picking one here rewrites the steps."
   },
+  "s.a-real-ticket-is-raised-in.2d49a5b2": {
+   "source": "A real ticket is raised in Jira now, saying it is a test from isemon - whatever the trial and the limits. It can be closed at once.",
+   "text": "A real ticket is raised in Jira now, saying it is a test from isemon - whatever the trial and the limits. It can be closed at once."
+  },
   "s.a-recent-opnsense-can-sign-in.16181609": {
    "source": "A recent OPNsense can sign in when it fetches a URL alias: the alias has an",
    "text": "A recent OPNsense can sign in when it fetches a URL alias: the alias has an"
@@ -1563,6 +1619,10 @@
   "s.a-renewal-takes.8ec98536": {
    "source": "A renewal takes",
    "text": "A renewal takes"
+  },
+  "s.a-request-of-a-service-desk.5534f2b5": {
+   "source": "A request of a service desk (customers see it on the portal) or a plain issue of a project.",
+   "text": "A request of a service desk (customers see it on the portal) or a plain issue of a project."
   },
   "s.a-request-waits-for-its-certificate.936ac366": {
    "source": "a request waits for its certificate",
@@ -1808,6 +1868,10 @@
    "source": "a step out of time",
    "text": "a step out of time"
   },
+  "s.a-storm.193df87e": {
+   "source": "A storm",
+   "text": "A storm"
+  },
   "s.a-subnet-is-only-made-where.367c35c9": {
    "source": "A subnet is only made where",
    "text": "A subnet is only made where"
@@ -1828,6 +1892,14 @@
    "source": "a test by an administrator",
    "text": "a test by an administrator"
   },
+  "s.a-text-file-on-each-new.3e6555cb": {
+   "source": "A text file on each new ticket: what it says, what is known, and the warnings and faults of the last day.",
+   "text": "A text file on each new ticket: what it says, what is known, and the warnings and faults of the last day."
+  },
+  "s.a-ticket-as-it-would-be.a33ca591": {
+   "source": "A ticket as it would be",
+   "text": "A ticket as it would be"
+  },
   "s.a-ticket-asked-for-in-rc4.5856a11c": {
    "source": "A ticket asked for in RC4 is kerberoasting against one of these and an old application against anything else.",
    "text": "A ticket asked for in RC4 is kerberoasting against one of these and an old application against anything else."
@@ -1836,9 +1908,21 @@
    "source": "A ticket asked for without pre-authentication is ordinary against one of these and is somebody trying every account in turn against the rest.",
    "text": "A ticket asked for without pre-authentication is ordinary against one of these and is somebody trying every account in turn against the rest."
   },
+  "s.a-ticket-closed-in-jira.e26835ed": {
+   "source": "A ticket closed in Jira",
+   "text": "A ticket closed in Jira"
+  },
   "s.a-ticket-handed-over-with-no.9166335b": {
    "source": "A ticket handed over with no pre-authentication",
    "text": "A ticket handed over with no pre-authentication"
+  },
+  "s.a-ticket-is-open-for-it.7f5ec479": {
+   "source": "a ticket is open for it",
+   "text": "a ticket is open for it"
+  },
+  "s.a-ticket-is.dc9c2310": {
+   "source": "A ticket is",
+   "text": "A ticket is"
   },
   "s.a-tls-handshake-completed.846bd84e": {
    "source": "a TLS handshake completed",
@@ -1883,6 +1967,10 @@
   "s.a-tunnel-through-the-proxy.4cf878f7": {
    "source": "a tunnel through the proxy",
    "text": "a tunnel through the proxy"
+  },
+  "s.a-turn-runs-by-itself-every.8c2d9ddb": {
+   "source": "A turn runs by itself every minute while the helpdesk is on.",
+   "text": "A turn runs by itself every minute while the helpdesk is on."
   },
   "s.a-url-and-a-mail-are.28eec608": {
    "source": "a URL and a mail are plain ASCII",
@@ -2135,6 +2223,18 @@
   "s.account.ca20728d": {
    "source": "account",
    "text": "account"
+  },
+  "s.accountid-empty-as-jira-assigns.5b436e54": {
+   "source": "accountId (empty: as Jira assigns)",
+   "text": "accountId (empty: as Jira assigns)"
+  },
+  "s.accountid-empty-the-account-itself.cf51f010": {
+   "source": "accountId (empty: the account itself)",
+   "text": "accountId (empty: the account itself)"
+  },
+  "s.accountids-comma-between.26770f73": {
+   "source": "accountIds, comma between",
+   "text": "accountIds, comma between"
   },
   "s.accounting-files.8308c8cd": {
    "source": "accounting files",
@@ -3328,6 +3428,10 @@
    "source": "An FTD writes one figure for both ways; its sessions are counted under out.",
    "text": "An FTD writes one figure for both ways; its sessions are counted under out."
   },
+  "s.an-hour.1e1c72c2": {
+   "source": "An hour",
+   "text": "An hour"
+  },
   "s.an-hour.90335b64": {
    "source": "an hour",
    "text": "an hour"
@@ -3383,6 +3487,10 @@
   "s.an-ntlm-or-kerberos-sasl-bind.7c2a5fcd": {
    "source": "An NTLM or Kerberos (SASL) bind on 389 without signing is refused.",
    "text": "An NTLM or Kerberos (SASL) bind on 389 without signing is refused."
+  },
+  "s.an-oauth-service-account-token.ab957717": {
+   "source": "an OAuth / service account token",
+   "text": "an OAuth / service account token"
   },
   "s.an-object-was-accessed.1fd6b198": {
    "source": "an object was accessed",
@@ -3816,6 +3924,10 @@
    "source": "api-ssl with no certificate, open to this machine alone:",
    "text": "api-ssl with no certificate, open to this machine alone:"
   },
+  "s.api-token.bc020b98": {
+   "source": "API token",
+   "text": "API token"
+  },
   "s.app.7d104347": {
    "source": "app",
    "text": "app"
@@ -3980,17 +4092,37 @@
    "source": "As it is saved",
    "text": "As it is saved"
   },
+  "s.as-jira-shows-it.9654a066": {
+   "source": "As Jira shows it",
+   "text": "As Jira shows it"
+  },
   "s.as-long-as-its-logrotate-file.408bbf19": {
    "source": "- as long as its logrotate file means them to be kept - and packs the rest older than three days. What isemon read of them stays in the database. It cannot be undone.",
    "text": "- as long as its logrotate file means them to be kept - and packs the rest older than three days. What isemon read of them stays in the database. It cannot be undone."
+  },
+  "s.as-much-as-helps-to-put.da3344ae": {
+   "source": "As much as helps to put it right - never a password, a token or a private key.",
+   "text": "As much as helps to put it right - never a password, a token or a private key."
   },
   "s.as-nginx-has-it.0bd9b744": {
    "source": "as nginx has it",
    "text": "as nginx has it"
   },
+  "s.as-sent.a1718747": {
+   "source": "As sent",
+   "text": "As sent"
+  },
   "s.as-set-here.eb3b3149": {
    "source": "as set here",
    "text": "as set here"
+  },
+  "s.as-set.ca32e426": {
+   "source": "as set",
+   "text": "as set"
+  },
+  "s.as-the-category.4f187985": {
+   "source": "as the category",
+   "text": "as the category"
   },
   "s.as-the-dashboard.6c35b880": {
    "source": "As the dashboard",
@@ -4063,6 +4195,10 @@
   "s.as-written-down-at-your-last.2ccbbbf3": {
    "source": "As written down at your last sign-in.",
    "text": "As written down at your last sign-in."
+  },
+  "s.as-written.ee13bb0c": {
+   "source": "as written",
+   "text": "as written"
   },
   "s.as.21f79c4b": {
    "source": ", as",
@@ -4272,6 +4408,10 @@
    "source": "asker",
    "text": "asker"
   },
+  "s.asking-jira.147abdff": {
+   "source": "Asking Jira…",
+   "text": "Asking Jira…"
+  },
   "s.asking-the-daemon.0d679dc3": {
    "source": "Asking the daemon…",
    "text": "Asking the daemon…"
@@ -4303,6 +4443,10 @@
   "s.asks-this-browser-for-its-ticket.dae696a7": {
    "source": "Asks this browser for its ticket and says who it would sign in and as what - nobody is signed in",
    "text": "Asks this browser for its ticket and says who it would sign in and as what - nobody is signed in"
+  },
+  "s.assignee.049e3ce5": {
+   "source": "Assignee",
+   "text": "Assignee"
   },
   "s.assignip.71fc5d89": {
    "source": "assignip",
@@ -4395,6 +4539,18 @@
   "s.at.27e90dfa": {
    "source": "at",
    "text": "at"
+  },
+  "s.attach-the-log.34ed291f": {
+   "source": "Attach the log",
+   "text": "Attach the log"
+  },
+  "s.attached.20988a5c": {
+   "source": "attached",
+   "text": "attached"
+  },
+  "s.attached.8e632cec": {
+   "source": "Attached",
+   "text": "Attached"
   },
   "s.attacks-arrive-from-whole-streets-folding.8ed56d17": {
    "source": "Attacks arrive from whole streets. Folding turns a dozen banned addresses in one /24 into one line here and one rule on the router — and every folding can be undone on its own afterwards.",
@@ -4587,6 +4743,10 @@
   "s.azerbaijan.213598a7": {
    "source": "Azerbaijan",
    "text": "Azerbaijan"
+  },
+  "s.back-again.87b9ae89": {
+   "source": "Back again",
+   "text": "Back again"
   },
   "s.back-in-order.7904de50": {
    "source": "back in order",
@@ -4932,6 +5092,14 @@
    "source": "BC-FC-E7",
    "text": "BC-FC-E7"
   },
+  "s.bearer.ddb2c93e": {
+   "source": "bearer",
+   "text": "bearer"
+  },
+  "s.before-a-new-ticket-jira-is.78baf46d": {
+   "source": "Before a new ticket, Jira is asked for an open one with the problem's label.",
+   "text": "Before a new ticket, Jira is asked for an open one with the problem's label."
+  },
   "s.before-windows-server-2025.ec4b6a34": {
    "source": "Before Windows Server 2025",
    "text": "Before Windows Server 2025"
@@ -5064,6 +5232,10 @@
    "source": "Belize",
    "text": "Belize"
   },
+  "s.bell.04bf886e": {
+   "source": "bell",
+   "text": "bell"
+  },
   "s.below-and-put-its-public-half.93ed31c0": {
    "source": "below and put its public half into",
    "text": "below and put its public half into"
@@ -5123,6 +5295,10 @@
   "s.blacklist.2325d201": {
    "source": "blacklist",
    "text": "blacklist"
+  },
+  "s.blank.096b8560": {
+   "source": "_blank",
+   "text": "_blank"
   },
   "s.block-it-in-the-access-control.9b14d4d8": {
    "source": "Block it in the access control policy",
@@ -5632,6 +5808,10 @@
    "source": "catdesc",
    "text": "catdesc"
   },
+  "s.categories.6ccb6007": {
+   "source": "Categories",
+   "text": "Categories"
+  },
   "s.category.5ccbf9c9": {
    "source": "category",
    "text": "category"
@@ -5639,6 +5819,10 @@
   "s.category.a3c686e7": {
    "source": "Category",
    "text": "Category"
+  },
+  "s.cats.8ebf601f": {
+   "source": "cats",
+   "text": "cats"
   },
   "s.caught-by-the-counting.cb246b92": {
    "source": "Caught by the counting",
@@ -5900,6 +6084,10 @@
    "source": "changed",
    "text": "changed"
   },
+  "s.changes-not-saved-yet.25b87e72": {
+   "source": "Changes not saved yet",
+   "text": "Changes not saved yet"
+  },
   "s.changes.49a04ba4": {
    "source": "changes",
    "text": "changes"
@@ -6131,6 +6319,10 @@
   "s.choose-the-json-file-rather-than.61cc5555": {
    "source": "Choose the JSON file rather than opening it and pasting it. Nothing is sent until you press Load it.",
    "text": "Choose the JSON file rather than opening it and pasting it. Nothing is sent until you press Load it."
+  },
+  "s.choose.9477fdc8": {
+   "source": "choose",
+   "text": "choose"
   },
   "s.chosen-above-it-is-refused-choose.d5af986a": {
    "source": "chosen above it is refused. Choose",
@@ -6396,6 +6588,10 @@
    "source": "clock",
    "text": "clock"
   },
+  "s.close-when-over.f59c1993": {
+   "source": "Close when over",
+   "text": "Close when over"
+  },
   "s.close.bbfa773e": {
    "source": "Close",
    "text": "Close"
@@ -6403,6 +6599,26 @@
   "s.close.da38860c": {
    "source": "close",
    "text": "close"
+  },
+  "s.closed-by-a-person-while-the.6f537796": {
+   "source": "Closed by a person while the problem lasts: left closed - no comments, not raised again until it is over and back.",
+   "text": "Closed by a person while the problem lasts: left closed - no comments, not raised again until it is over and back."
+  },
+  "s.closed-in-jira.c9dfd033": {
+   "source": "closed in Jira",
+   "text": "closed in Jira"
+  },
+  "s.closed.88d86b77": {
+   "source": "Closed",
+   "text": "Closed"
+  },
+  "s.cloud.000e793d": {
+   "source": "cloud",
+   "text": "cloud"
+  },
+  "s.cloud.b2efeaa1": {
+   "source": "Cloud",
+   "text": "Cloud"
   },
   "s.cloudflare-with-an-api-token.209b3566": {
    "source": "Cloudflare, with an API token",
@@ -6496,9 +6712,29 @@
    "source": "Commands",
    "text": "Commands"
   },
+  "s.comment-and-move.fc5f9714": {
+   "source": "Comment and move",
+   "text": "Comment and move"
+  },
+  "s.comment-every-h.cf4bf4cf": {
+   "source": "Comment every (h)",
+   "text": "Comment every (h)"
+  },
+  "s.comment.118a9989": {
+   "source": "comment",
+   "text": "comment"
+  },
   "s.comment.153d7a58": {
    "source": "Comment",
    "text": "Comment"
+  },
+  "s.commented.61af0616": {
+   "source": "Commented",
+   "text": "Commented"
+  },
+  "s.comments-are.732db22b": {
+   "source": "Comments are",
+   "text": "Comments are"
   },
   "s.common-name-from-the-account-s.cbfc2843": {
    "source": "Common name - from the account’s cn",
@@ -6531,6 +6767,10 @@
   "s.complexity.f564777a": {
    "source": "Complexity",
    "text": "Complexity"
+  },
+  "s.components.9289473e": {
+   "source": "Components",
+   "text": "Components"
   },
   "s.compress.89d6bb15": {
    "source": "compress",
@@ -6679,6 +6919,10 @@
   "s.connection.6512ee15": {
    "source": "Connection",
    "text": "Connection"
+  },
+  "s.connection.814605c6": {
+   "source": "connection",
+   "text": "connection"
   },
   "s.connectionmark.c6ef130d": {
    "source": "connectionmark",
@@ -7052,6 +7296,14 @@
    "source": "crscore",
    "text": "crscore"
   },
+  "s.cs-en.028705f2": {
+   "source": "cs + en",
+   "text": "cs + en"
+  },
+  "s.cs.67f99453": {
+   "source": "cs",
+   "text": "cs"
+  },
   "s.csr.4fe486f2": {
    "source": "csr",
    "text": "csr"
@@ -7096,6 +7348,10 @@
    "source": "custom",
    "text": "custom"
   },
+  "s.customfield-10010-id-10200.0d09d069": {
+   "source": "{\"customfield_10010\": {\"id\": \"10200\"}}",
+   "text": "{\"customfield_10010\": {\"id\": \"10200\"}}"
+  },
   "s.cut.06e45e38": {
    "source": "cut",
    "text": "cut"
@@ -7127,6 +7383,14 @@
   "s.cz.1abd7618": {
    "source": "CZ",
    "text": "CZ"
+  },
+  "s.czech-english.7ee727b4": {
+   "source": "Czech / English",
+   "text": "Czech / English"
+  },
+  "s.czech-only.f07dd534": {
+   "source": "Czech only",
+   "text": "Czech only"
   },
   "s.czechia.045e2f1d": {
    "source": "Czechia",
@@ -7175,6 +7439,10 @@
   "s.dashboard.f90453ec": {
    "source": "dashboard",
    "text": "dashboard"
+  },
+  "s.data-center.ba20ad26": {
+   "source": "Data Center",
+   "text": "Data Center"
   },
   "s.data.a17c9aaa": {
    "source": "data",
@@ -7240,9 +7508,17 @@
    "source": "DC=other,DC=int",
    "text": "DC=other,DC=int"
   },
+  "s.dc.13211ef6": {
+   "source": "dc",
+   "text": "dc"
+  },
   "s.dc01.68c46f00": {
    "source": "dc01",
    "text": "dc01"
+  },
+  "s.dc1.32d22ac3": {
+   "source": "dc1",
+   "text": "dc1"
   },
   "s.dcc.3eef7cd9": {
    "source": "dcc",
@@ -7299,6 +7575,10 @@
   "s.delete-the-private-key-from-this.f7881edf": {
    "source": "Delete the private key from this machine. Unless the router is set to take a password instead, nothing here will reach it until a new key is made and put on it.",
    "text": "Delete the private key from this machine. Unless the router is set to take a password instead, nothing here will reach it until a new key is made and put on it."
+  },
+  "s.delete-the-rule.542050b0": {
+   "source": "Delete the rule",
+   "text": "Delete the rule"
   },
   "s.delete-the-second-firewall-s-private.44d3829a": {
    "source": "Delete the second firewall’s private key from this machine. Unless it is set to take a password instead, nothing here will reach it until a new key is made and put on it — and the pair will drift apart, because the first will go on being written to and this one will not.",
@@ -7444,6 +7724,14 @@
    "source": "descending",
    "text": "descending"
   },
+  "s.description.55f8ebc8": {
+   "source": "Description",
+   "text": "Description"
+  },
+  "s.description.cb329146": {
+   "source": "description",
+   "text": "description"
+  },
   "s.desec-io-free-with-an-api.0e8d8689": {
    "source": "deSEC.io (free), with an API token - a CNAME in your DNS",
    "text": "deSEC.io (free), with an API token - a CNAME in your DNS"
@@ -7479,6 +7767,26 @@
   "s.detail.b7f90d4c": {
    "source": "detail",
    "text": "detail"
+  },
+  "s.detailed.9c8f9b23": {
+   "source": "detailed",
+   "text": "detailed"
+  },
+  "s.detailed.c9d88a87": {
+   "source": "Detailed",
+   "text": "Detailed"
+  },
+  "s.details-who-the-domain-the-disk.7c4dde44": {
+   "source": "{details}: who, the domain, the disk, the days left, the last error.",
+   "text": "{details}: who, the domain, the disk, the days left, the last error."
+  },
+  "s.details.7300875c": {
+   "source": "{details}",
+   "text": "{details}"
+  },
+  "s.details.e9711657": {
+   "source": "details",
+   "text": "details"
   },
   "s.dev.34c6fcec": {
    "source": "dev",
@@ -7699,6 +8007,10 @@
   "s.distinguished-name-dn.107be321": {
    "source": "distinguished_name = dn",
    "text": "distinguished_name = dn"
+  },
+  "s.div.26021f1f": {
+   "source": "div",
+   "text": "div"
   },
   "s.djibouti.60a8b0c6": {
    "source": "Djibouti",
@@ -8136,6 +8448,14 @@
    "source": "du",
    "text": "du"
   },
+  "s.due-now.ffec2f4a": {
+   "source": "Due now",
+   "text": "Due now"
+  },
+  "s.due.30cdf73e": {
+   "source": "due",
+   "text": "due"
+  },
   "s.duid.df7d908d": {
    "source": "DUID",
    "text": "DUID"
@@ -8212,6 +8532,18 @@
    "source": "e.g. jnovak",
    "text": "e.g. jnovak"
   },
+  "s.e-mail-and-api-token.fa1de99e": {
+   "source": "e-mail and API token",
+   "text": "e-mail and API token"
+  },
+  "s.e-mail-of-the-account.46b45d9c": {
+   "source": "E-mail of the account",
+   "text": "E-mail of the account"
+  },
+  "s.e-tina.a56cf3ae": {
+   "source": "Čeština",
+   "text": "Čeština"
+  },
   "s.ea-sports-fc-matches.a878bfaa": {
    "source": "EA SPORTS FC matches",
    "text": "EA SPORTS FC matches"
@@ -8256,9 +8588,17 @@
    "source": "Each disk",
    "text": "Each disk"
   },
+  "s.each-kind-of-problem-on-or.19e4e074": {
+   "source": "Each kind of problem on or off. Only the worst are on as it comes: isemon no longer protecting, an attack on the domain, a disk filling up. A ticket only for what lasts long enough.",
+   "text": "Each kind of problem on or off. Only the worst are on as it comes: isemon no longer protecting, an attack on the domain, a disk filling up. A ticket only for what lasts long enough."
+  },
   "s.each-kind-of-trouble-is-written.8bbaaec6": {
    "source": "Each kind of trouble is written in one log of the controllers. The Security log is sent already; the rest only once NXLog sends them and the controllers write them.",
    "text": "Each kind of trouble is written in one log of the controllers. The Security log is sent already; the rest only once NXLog sends them and the controllers write them."
+  },
+  "s.each-language-has-its-own-words.bfdbc5ab": {
+   "source": "Each language has its own words; what is between braces is put in, in the ticket's language.",
+   "text": "Each language has its own words; what is between braces is put in, in the ticket's language."
   },
   "s.each-name-a-ca-had-proved.1753ec71": {
    "source": "Each name a CA had proved: by which module (a DNS provider, the HTTP-01 module), how often it was accepted, and how long the CA took to see the proof.",
@@ -8484,6 +8824,10 @@
    "source": "elsewhere",
    "text": "elsewhere"
   },
+  "s.em.93470662": {
+   "source": "em",
+   "text": "em"
+  },
   "s.emerging-threats-block.74d774a2": {
    "source": "Emerging Threats: block",
    "text": "Emerging Threats: block"
@@ -8503,6 +8847,10 @@
   "s.empty-as-far-back-as-there.76cf1cdc": {
    "source": "Empty: as far back as there is.",
    "text": "Empty: as far back as there is."
+  },
+  "s.empty-as-the-screen-says.b789d5c0": {
+   "source": "Empty: as the screen says.",
+   "text": "Empty: as the screen says."
   },
   "s.empty-as-the-server-finds-it.0d722904": {
    "source": ". Empty: as the server finds it.",
@@ -8535,6 +8883,10 @@
   "s.empty-one-is-made-and-kept.6dd43bf4": {
    "source": "empty: one is made and kept",
    "text": "empty: one is made and kept"
+  },
+  "s.empty-only-commented.9fa85abd": {
+   "source": "Empty: only commented.",
+   "text": "Empty: only commented."
   },
   "s.empty-the-country-list-on-the.5b2f12f1": {
    "source": "Empty the country list on the router",
@@ -8755,6 +9107,10 @@
   "s.error.11f9578d": {
    "source": "error",
    "text": "error"
+  },
+  "s.error.7f2f6a15": {
+   "source": "Error",
+   "text": "Error"
   },
   "s.errors-drops.52e53132": {
    "source": "Errors / drops",
@@ -9612,6 +9968,10 @@
    "source": "Every table you have laid out goes back as it comes: the widths and the order of the columns, on every page. Nobody else’s tables change.",
    "text": "Every table you have laid out goes back as it comes: the widths and the order of the columns, on every page. Nobody else’s tables change."
   },
+  "s.every-ticket-goes-where-connection-says.3ae8cadb": {
+   "source": "Every ticket goes where Connection says. Add a rule to send the domain's attacks to the security team's desk, or to leave a lab out.",
+   "text": "Every ticket goes where Connection says. Add a rule to send the domain's attacks to the security team's desk, or to leave a lab out."
+  },
   "s.every-token-server.6f9e7a43": {
    "source": "every token server",
    "text": "every token server"
@@ -9784,6 +10144,10 @@
    "source": "Everything here can be got again — read from the logs a second time, fetched from the internet, or worked out afresh — which is what makes it erasable. Choose what goes; nothing is erased that you have not ticked.",
    "text": "Everything here can be got again — read from the logs a second time, fetched from the internet, or worked out afresh — which is what makes it erasable. Choose what goes; nothing is erased that you have not ticked."
   },
+  "s.everything-here-is-saved.035b795a": {
+   "source": "Everything here is saved",
+   "text": "Everything here is saved"
+  },
   "s.everything-in-the-daemon-s-log.f0f88eff": {
    "source": "Everything, in the daemon’s log: every decision, every command sent to the router, every read of the logs, every request the dashboard makes, and every statement put to the database with how long it took. It is loud - thousands of lines a minute on a busy machine - so it is for finding one thing and then switching off again. Whatever this says, a statement that failed and a statement that took more than two seconds are always written down. What it writes is chosen by the five switches under it, so a machine being chased for one thing need not carry the other four.",
    "text": "Everything, in the daemon’s log: every decision, every command sent to the router, every read of the logs, every request the dashboard makes, and every statement put to the database with how long it took. It is loud - thousands of lines a minute on a busy machine - so it is for finding one thing and then switching off again. Whatever this says, a statement that failed and a statement that took more than two seconds are always written down. What it writes is chosen by the five switches under it, so a machine being chased for one thing need not carry the other four."
@@ -9807,6 +10171,10 @@
   "s.everything-isemon-knows-it-needs-is.5f79ff32": {
    "source": "Everything isemon knows it needs is in place - what was refused is something its module does not cover yet. \"Put in what isemon needs\" changes nothing for it: download the report (top right) and send it, so that the module learns it.",
    "text": "Everything isemon knows it needs is in place - what was refused is something its module does not cover yet. \"Put in what isemon needs\" changes nothing for it: download the report (top right) and send it, so that the module learns it."
+  },
+  "s.everything-isemon-sees-wrong-now-and.6b66c370": {
+   "source": "Everything isemon sees wrong now, and what the helpdesk does with it - as set and saved.",
+   "text": "Everything isemon sees wrong now, and what the helpdesk does with it - as set and saved."
   },
   "s.everything-it-has-failed-at.10c94aa0": {
    "source": "Everything it has failed at",
@@ -9843,6 +10211,10 @@
   "s.everything-that-did-get-in-from.c0aab13a": {
    "source": "Everything that did get in from it",
    "text": "Everything that did get in from it"
+  },
+  "s.everything-that-helps-to-put-it.549f77a9": {
+   "source": "everything that helps to put it right",
+   "text": "everything that helps to put it right"
   },
   "s.everything-that-is-none-of-those.fdd92b41": {
    "source": "Everything that is none of those: records ISE wrote about its own packet handling, the changes of authorisation it sends to switches, and anything whose door it did not say. Nobody is signing in to anything in here.",
@@ -10104,6 +10476,14 @@
    "source": "fact wide",
    "text": "fact wide"
   },
+  "s.facts.75001a67": {
+   "source": "{facts}",
+   "text": "{facts}"
+  },
+  "s.facts.f6d1842e": {
+   "source": "facts",
+   "text": "facts"
+  },
   "s.fail-a-login-here-goes-on.ddfd8638": {
    "source": "fail a login here goes on the list for good. Start with FireHOL level 1, which is chosen to have no false positives.",
    "text": "fail a login here goes on the list for good. Start with FireHOL level 1, which is chosen to have no false positives."
@@ -10291,6 +10671,26 @@
   "s.faroe-islands.1082f891": {
    "source": "Faroe Islands",
    "text": "Faroe Islands"
+  },
+  "s.fault-or-warning.c243ba05": {
+   "source": "Fault or warning",
+   "text": "Fault or warning"
+  },
+  "s.fault.586cbf6a": {
+   "source": "fault",
+   "text": "fault"
+  },
+  "s.faults-go-through.894edfa0": {
+   "source": "Faults go through",
+   "text": "Faults go through"
+  },
+  "s.faults.5b753cf9": {
+   "source": "Faults",
+   "text": "Faults"
+  },
+  "s.faults.fd4a0191": {
+   "source": "faults",
+   "text": "faults"
   },
   "s.fdm.e8cf0953": {
    "source": "FDM",
@@ -10511,6 +10911,10 @@
   "s.fields-or-type-a-word-to.6a0ec057": {
    "source": "Fields — or type a word to find it anywhere",
    "text": "Fields — or type a word to find it anywhere"
+  },
+  "s.fields.70f132fe": {
+   "source": "fields",
+   "text": "fields"
   },
   "s.fields.e8b68527": {
    "source": "Fields",
@@ -10820,6 +11224,14 @@
    "source": "flex",
    "text": "flex"
   },
+  "s.floods.682b67f2": {
+   "source": "floods",
+   "text": "floods"
+  },
+  "s.floods.e6090e5d": {
+   "source": "Floods",
+   "text": "Floods"
+  },
   "s.fmc.2348434b": {
    "source": "FMC",
    "text": "FMC"
@@ -10952,6 +11364,10 @@
    "source": "for an hour",
    "text": "for an hour"
   },
+  "s.for-data-center-behind-the-firm.9a61d3ca": {
+   "source": "For Data Center behind the firm's own CA: its root (and intermediates).",
+   "text": "For Data Center behind the firm's own CA: its root (and intermediates)."
+  },
   "s.for-each-of-those-so-that.79d10b64": {
    "source": "for each of those, so that several at once fit beside everything else",
    "text": "for each of those, so that several at once fit beside everything else"
@@ -11003,6 +11419,10 @@
   "s.for-the-ftds-using-that-policy.5d07a43a": {
    "source": "for the FTDs using that policy. From then on the FMC updates the list by itself and pushes it without another deployment.",
    "text": "for the FTDs using that policy. From then on the FMC updates the list by itself and pushes it without another deployment."
+  },
+  "s.for-the-helpdesk.719f8cc8": {
+   "source": "For the helpdesk",
+   "text": "For the helpdesk"
   },
   "s.for-the-rest-of-what-acme.523f5c32": {
    "source": "for the rest of what acme does as well, and",
@@ -11084,6 +11504,10 @@
    "source": "Forget the package",
    "text": "Forget the package"
   },
+  "s.forget-the-ticket.3567186e": {
+   "source": "Forget the ticket",
+   "text": "Forget the ticket"
+  },
   "s.forget-them.630c4150": {
    "source": "Forget them",
    "text": "Forget them"
@@ -11095,6 +11519,10 @@
   "s.forget-who-has-fetched-the-list.82155358": {
    "source": "Forget who has fetched the list and the refusals: the lines under Fetched by start again from nothing. The list, its URL and every firewall's access stay exactly as they are - the next fetch is simply written down as the first.",
    "text": "Forget who has fetched the list and the refusals: the lines under Fetched by start again from nothing. The list, its URL and every firewall's access stay exactly as they are - the next fetch is simply written down as the first."
+  },
+  "s.forget.03d5d801": {
+   "source": "Forget",
+   "text": "Forget"
   },
   "s.forget.b96cfac5": {
    "source": "forget",
@@ -11115,6 +11543,14 @@
   "s.forgotten.b70686c5": {
    "source": "forgotten",
    "text": "forgotten"
+  },
+  "s.forgotten.c35b3bb5": {
+   "source": "Forgotten",
+   "text": "Forgotten"
+  },
+  "s.form.80446347": {
+   "source": "Form",
+   "text": "Form"
   },
   "s.format-default.c6836951": {
    "source": "format default",
@@ -11179,6 +11615,10 @@
   "s.found.2739bb26": {
    "source": "found",
    "text": "found"
+  },
+  "s.found.bbba8413": {
+   "source": "Found",
+   "text": "Found"
   },
   "s.four-quick-questions-at-the-start.efcf57e5": {
    "source": "Four quick questions at the start: synchronised in seconds, not minutes.",
@@ -11584,6 +12024,10 @@
    "source": "Ghana",
    "text": "Ghana"
   },
+  "s.ghost.c4745785": {
+   "source": "ghost",
+   "text": "ghost"
+  },
   "s.gibraltar.e5133589": {
    "source": "Gibraltar",
    "text": "Gibraltar"
@@ -11968,9 +12412,29 @@
    "source": "Has ever got in",
    "text": "Has ever got in"
   },
+  "s.hd-123.99224952": {
+   "source": "HD-123",
+   "text": "HD-123"
+  },
+  "s.hd-in-hd-route-name.46fe8080": {
+   "source": "hd-in hd-route-name",
+   "text": "hd-in hd-route-name"
+  },
+  "s.hd-log-t-mono.fb82c777": {
+   "source": "hd-log-t mono",
+   "text": "hd-log-t mono"
+  },
+  "s.hd-step-bad.60900c82": {
+   "source": "hd-step bad",
+   "text": "hd-step bad"
+  },
   "s.hdd.754a22f5": {
    "source": "hdd",
    "text": "hdd"
+  },
+  "s.headings-and-tables.d060fd59": {
+   "source": "headings and tables",
+   "text": "headings and tables"
   },
   "s.health.834b34f1": {
    "source": "health",
@@ -11988,9 +12452,29 @@
    "source": "heaviest",
    "text": "heaviest"
   },
+  "s.held-in-maintenance.843a24be": {
+   "source": "Held in maintenance",
+   "text": "Held in maintenance"
+  },
+  "s.held-quiet.e6653254": {
+   "source": "Held - quiet",
+   "text": "Held - quiet"
+  },
+  "s.held-the-limit.201f18eb": {
+   "source": "Held - the limit",
+   "text": "Held - the limit"
+  },
+  "s.helpdesk-jira.1bbd6f37": {
+   "source": "Helpdesk (Jira)",
+   "text": "Helpdesk (Jira)"
+  },
   "s.helpdesk.191815bf": {
    "source": "Helpdesk",
    "text": "Helpdesk"
+  },
+  "s.helpdesk.875a8f2f": {
+   "source": "helpdesk",
+   "text": "helpdesk"
   },
   "s.here-it-has.e5dfaaa6": {
    "source": "Here it has",
@@ -12363,6 +12847,10 @@
   "s.how-long-it-is-good.a2b83009": {
    "source": "How long it is good",
    "text": "How long it is good"
+  },
+  "s.how-long-it-lasts.d0e49cf0": {
+   "source": "How long it lasts",
+   "text": "How long it lasts"
   },
   "s.how-long-it-waits.cfec72c0": {
    "source": "How long it waits.",
@@ -12952,6 +13440,18 @@
    "source": "- however the syslog server files them: all in one file, or a file per message id (",
    "text": "- however the syslog server files them: all in one file, or a file per message id ("
   },
+  "s.howto-said-details-facts-link.bbaae11a": {
+   "source": "{howto} {said} {details} {facts} {link}",
+   "text": "{howto} {said} {details} {facts} {link}"
+  },
+  "s.howto.96a26200": {
+   "source": "howto",
+   "text": "howto"
+  },
+  "s.howto.9e7a1cec": {
+   "source": "{howto}",
+   "text": "{howto}"
+  },
   "s.hq.95efe33d": {
    "source": "hq",
    "text": "hq"
@@ -13336,9 +13836,21 @@
    "source": "in the live database with what is in that file. A copy of what is being replaced is made first and kept with the others, so this can be undone — but everything recorded since that file was made will only be in that copy.",
    "text": "in the live database with what is in that file. A copy of what is being replaced is made first and kept with the others, so this can be undone — but everything recorded since that file was made will only be in that copy."
   },
+  "s.in-the-problem-s-label-two.657ef16a": {
+   "source": "In the problem's label - two installations raising into one Jira never take each other's tickets.",
+   "text": "In the problem's label - two installations raising into one Jira never take each other's tickets."
+  },
   "s.in-the-settings.6acd327b": {
    "source": "in the settings.",
    "text": "in the settings."
+  },
+  "s.in-the-storm-ticket.f05541d2": {
+   "source": "in the storm ticket",
+   "text": "in the storm ticket"
+  },
+  "s.in-the-trial.d44d4736": {
+   "source": "in the trial",
+   "text": "in the trial"
   },
   "s.in-this-machine-s-own-time.011485f2": {
    "source": "in this machine’s own time zone.",
@@ -13363,6 +13875,10 @@
   "s.in-use.20716e92": {
    "source": "In use",
    "text": "In use"
+  },
+  "s.in-which-language-the-tickets-are.656c0283": {
+   "source": "In which language the tickets are written - or in both, Czech first - and whether Jira shows them formatted.",
+   "text": "In which language the tickets are written - or in both, Czech first - and whether Jira shows them formatted."
   },
   "s.in-years.149ebba3": {
    "source": "in years",
@@ -13519,6 +14035,10 @@
   "s.internal.9f33a7c7": {
    "source": "internal",
    "text": "internal"
+  },
+  "s.internal.fc9225a1": {
+   "source": "Internal",
+   "text": "Internal"
   },
   "s.interrupted.50be3afc": {
    "source": "Interrupted",
@@ -14080,6 +14600,10 @@
    "source": "isemon --failed",
    "text": "isemon --failed"
   },
+  "s.isemon-forgets-which-ticket-this-problem.e233cdbe": {
+   "source": "isemon forgets which ticket this problem has - Jira is not touched. The next turn may raise a new one.",
+   "text": "isemon forgets which ticket this problem has - Jira is not touched. The next turn may raise a new one."
+  },
   "s.isemon-has-added-none-this-server.008e0802": {
    "source": "isemon has added none - this server trusts its system's own list alone.",
    "text": "isemon has added none - this server trusts its system's own list alone."
@@ -14107,6 +14631,10 @@
   "s.isemon-is-being-upgraded.c5a41b8a": {
    "source": "isemon is being upgraded",
    "text": "isemon is being upgraded"
+  },
+  "s.isemon-is-in-maintenance-held.2eb09c2f": {
+   "source": "isemon is in maintenance - held",
+   "text": "isemon is in maintenance - held"
   },
   "s.isemon-is-restarting-asking-again.54c6b5c9": {
    "source": "isemon is restarting - asking again…",
@@ -14147,6 +14675,10 @@
   "s.isemon-no-longer-looks-after-tls.abc5de95": {
    "source": "isemon no longer looks after TLS; nginx keeps the certificate it has",
    "text": "isemon no longer looks after TLS; nginx keeps the certificate it has"
+  },
+  "s.isemon-on-each-ticket-the-same.5fe31ccb": {
+   "source": "isemon-… on each ticket: the same problem is never raised twice, even after the state was lost.",
+   "text": "isemon-… on each ticket: the same problem is never raised twice, even after the state was lost."
   },
   "s.isemon-passwd-name.4410ece3": {
    "source": "isemon --passwd name",
@@ -14260,6 +14792,14 @@
    "source": "isemon’s own rotation, no longer wanted",
    "text": "isemon’s own rotation, no longer wanted"
   },
+  "s.isemon-s-version.dbc16ac6": {
+   "source": "isemon's version",
+   "text": "isemon's version"
+  },
+  "s.isemon-security.e38dc8cb": {
+   "source": "isemon, security",
+   "text": "isemon, security"
+  },
   "s.isemon-service-and-these-pages-restart.c1df82c2": {
    "source": "isemon.service and these pages restart once - the logs are read again from where they were left. This page follows it and loads the new version by itself.",
    "text": "isemon.service and these pages restart once - the logs are read again from where they were left. This page follows it and loads the new version by itself."
@@ -14315,6 +14855,14 @@
   "s.israel.4c197dfd": {
    "source": "Israel",
    "text": "Israel"
+  },
+  "s.issue-type.399f7a6b": {
+   "source": "Issue type",
+   "text": "Issue type"
+  },
+  "s.issue.00819c0e": {
+   "source": "issue",
+   "text": "issue"
   },
   "s.issued-and-renewed.f55389b6": {
    "source": "Issued and renewed",
@@ -14636,6 +15184,14 @@
    "source": "Its API port",
    "text": "Its API port"
   },
+  "s.its-category-is-switched-off.f3e9592a": {
+   "source": "its category is switched off",
+   "text": "its category is switched off"
+  },
+  "s.its-category.adfbe8dc": {
+   "source": "Its category",
+   "text": "Its category"
+  },
   "s.its-certificate-authority.c8a8323b": {
    "source": "Its certificate authority",
    "text": "Its certificate authority"
@@ -14760,6 +15316,14 @@
    "source": "Its name or address.",
    "text": "Its name or address."
   },
+  "s.its-name-the-status-it-goes.06862523": {
+   "source": "Its name, the status it goes to, or its number.",
+   "text": "Its name, the status it goes to, or its number."
+  },
+  "s.its-name.041bea76": {
+   "source": "its name",
+   "text": "its name"
+  },
   "s.its-name.d43ff9f3": {
    "source": "Its name…",
    "text": "Its name…"
@@ -14771,6 +15335,10 @@
   "s.its-next-update-has-passed-asked.370ce1e9": {
    "source": "its next update has passed: asked again at the next sign-in",
    "text": "its next update has passed: asked again at the next sign-in"
+  },
+  "s.its-number.73a06c9f": {
+   "source": "its number",
+   "text": "its number"
   },
   "s.its-operating-system.65a6b2ab": {
    "source": "its operating system",
@@ -14803,6 +15371,10 @@
   "s.its-own-health.9c95cd74": {
    "source": "its own health",
    "text": "its own health"
+  },
+  "s.its-own-labels.72d8c9f4": {
+   "source": "Its own labels",
+   "text": "Its own labels"
   },
   "s.its-own-lines-by-what-they.bf0963d4": {
    "source": "Its own lines by what they are: sign-ins, tunnels, its health, its settings changed, its connectors and its automation.",
@@ -14979,6 +15551,34 @@
   "s.jersey.ff4636d0": {
    "source": "Jersey",
    "text": "Jersey"
+  },
+  "s.jira-8-14-and-newer.321edd42": {
+   "source": "Jira 8.14 and newer",
+   "text": "Jira 8.14 and newer"
+  },
+  "s.jira-issue.70dcabac": {
+   "source": "Jira issue",
+   "text": "Jira issue"
+  },
+  "s.jira-offers-none.48397590": {
+   "source": "Jira offers none",
+   "text": "Jira offers none"
+  },
+  "s.jira-refused-or-could-not-be.ce4ec20d": {
+   "source": "Jira refused or could not be reached",
+   "text": "Jira refused or could not be reached"
+  },
+  "s.jira-service-management.071f90bb": {
+   "source": "Jira Service Management",
+   "text": "Jira Service Management"
+  },
+  "s.jira-wiki-markup.2b0c2185": {
+   "source": "Jira wiki markup",
+   "text": "Jira wiki markup"
+  },
+  "s.jira.23d3c1a4": {
+   "source": "Jira",
+   "text": "Jira"
   },
   "s.jnovak-domain-jnovak-jnovak-example-cz.79197b46": {
    "source": "jnovak, DOMAIN\\jnovak, jnovak@example.cz or their mail",
@@ -15472,6 +16072,10 @@
    "source": "label",
    "text": "label"
   },
+  "s.labels.22289854": {
+   "source": "Labels",
+   "text": "Labels"
+  },
   "s.lan-or-wi-fi.3b70236b": {
    "source": "LAN or Wi-Fi",
    "text": "LAN or Wi-Fi"
@@ -15483,6 +16087,10 @@
   "s.land.ec626aba": {
    "source": "Åland",
    "text": "Åland"
+  },
+  "s.language-and-form.a3a3e608": {
+   "source": "Language and form",
+   "text": "Language and form"
   },
   "s.language.89b86ab0": {
    "source": "Language",
@@ -15660,6 +16268,14 @@
    "source": "Last tried",
    "text": "Last tried"
   },
+  "s.last-turn-an-error.5a25a129": {
+   "source": "last turn - an error",
+   "text": "last turn - an error"
+  },
+  "s.last-turn.133d3dbf": {
+   "source": "last turn",
+   "text": "last turn"
+  },
   "s.last-up.9f288146": {
    "source": "Last up",
    "text": "Last up"
@@ -15703,6 +16319,10 @@
   "s.lasted.9de28c0f": {
    "source": "lasted",
    "text": "lasted"
+  },
+  "s.lasts-at-least-min.00e4488f": {
+   "source": "Lasts at least (min)",
+   "text": "Lasts at least (min)"
   },
   "s.late.5d6200f8": {
    "source": "late",
@@ -15792,6 +16412,10 @@
    "source": "Leave it alone",
    "text": "Leave it alone"
   },
+  "s.leave-it-out.775a4e3c": {
+   "source": "Leave it out",
+   "text": "Leave it out"
+  },
   "s.leave-out.145a9fc8": {
    "source": "Leave out",
    "text": "Leave out"
@@ -15811,6 +16435,10 @@
   "s.left-closed.31233c6e": {
    "source": "left closed",
    "text": "left closed"
+  },
+  "s.left-closed.55e7e5fa": {
+   "source": "Left closed",
+   "text": "Left closed"
   },
   "s.left-forgetting-old-records-under.7ce5dfa7": {
    "source": "left. Forgetting old records, under",
@@ -16092,6 +16720,10 @@
    "source": "limit",
    "text": "limit"
   },
+  "s.limits.61a0ae3b": {
+   "source": "Limits",
+   "text": "Limits"
+  },
   "s.line-s-are-yours-out-of.79129dec": {
    "source": "line(s) are yours, out of Settings → Reaching the firewall. Everything above them is made afresh here every time this is asked for.",
    "text": "line(s) are yours, out of Settings → Reaching the firewall. Everything above them is made afresh here every time this is asked for."
@@ -16164,6 +16796,10 @@
    "source": "Link downs",
    "text": "Link downs"
   },
+  "s.link.15c3c9e1": {
+   "source": "{link}",
+   "text": "{link}"
+  },
   "s.link.4f0aa52d": {
    "source": "link",
    "text": "link"
@@ -16196,6 +16832,10 @@
    "source": "live files",
    "text": "live files"
   },
+  "s.live-what-lasts-long-enough-becomes.cd10ce72": {
+   "source": "Live: what lasts long enough becomes a ticket in Jira.",
+   "text": "Live: what lasts long enough becomes a ticket in Jira."
+  },
   "s.live.65c821a5": {
    "source": "Live",
    "text": "Live"
@@ -16215,6 +16855,10 @@
   "s.load-a-file-made-by-either.2e825dd8": {
    "source": "Load a file made by either of the buttons beside this one. Every setting in it is checked exactly as if it had been typed here, and one bad value stops the whole thing rather than leaving half of it applied. Afterwards you are told what the file carried and, just as importantly, what it could not.",
    "text": "Load a file made by either of the buttons beside this one. Every setting in it is checked exactly as if it had been typed here, and one bad value stops the whole thing rather than leaving half of it applied. Afterwards you are told what the file carried and, just as importantly, what it could not."
+  },
+  "s.load-from-jira.7a4ce618": {
+   "source": "Load from Jira",
+   "text": "Load from Jira"
   },
   "s.load-it-again.92b39fb1": {
    "source": "Load it again",
@@ -16487,6 +17131,10 @@
   "s.look-for-a-new-version-every.8c240090": {
    "source": "Look for a new version every day",
    "text": "Look for a new version every day"
+  },
+  "s.look-for-it-first.7e03630d": {
+   "source": "Look for it first",
+   "text": "Look for it first"
   },
   "s.look-for-updates-every-day.0bdc384e": {
    "source": "Look for updates every day",
@@ -16796,6 +17444,10 @@
    "source": "Madagascar",
    "text": "Madagascar"
   },
+  "s.made-at-id-atlassian-com-security.c10990a9": {
+   "source": "Made at id.atlassian.com → Security → API tokens, for an account that may raise requests in the service desk.",
+   "text": "Made at id.atlassian.com → Security → API tokens, for an account that may raise requests in the service desk."
+  },
   "s.made-by-this-program-it-holds.5b6cd2f6": {
    "source": "made by this program. It holds",
    "text": "made by this program. It holds"
@@ -16891,6 +17543,10 @@
   "s.main.b28b7af6": {
    "source": "main",
    "text": "main"
+  },
+  "s.maintenance-held.d2bfa16d": {
+   "source": "Maintenance - held",
+   "text": "Maintenance - held"
   },
   "s.maintenance.5b30e2c5": {
    "source": "maintenance",
@@ -17360,6 +18016,10 @@
    "source": "menuitem",
    "text": "menuitem"
   },
+  "s.merged-into-each-ticket-s-fields.87e9cf47": {
+   "source": "Merged into each ticket's fields - the ids of custom fields differ on every Jira (Show the fields of the request type).",
+   "text": "Merged into each ticket's fields - the ids of custom fields differ on every Jira (Show the fields of the request type)."
+  },
   "s.message.68f4145f": {
    "source": "Message",
    "text": "Message"
@@ -17431,6 +18091,10 @@
   "s.minecraft.f1416844": {
    "source": "Minecraft",
    "text": "Minecraft"
+  },
+  "s.mini.677e9084": {
+   "source": "mini",
+   "text": "mini"
   },
   "s.minlen.d3c14ca9": {
    "source": "minlen",
@@ -17544,6 +18208,10 @@
    "source": "more precisely",
    "text": "more precisely"
   },
+  "s.more-problems-beginning-together-than-this.0cb14981": {
+   "source": "More problems beginning together than this - one cause, most often: one ticket that lists them all, closed when every one is over.",
+   "text": "More problems beginning together than this - one cause, most often: one ticket that lists them all, closed when every one is over."
+  },
   "s.more-than-10-mb.85af6359": {
    "source": "more than 10 MB",
    "text": "more than 10 MB"
@@ -17559,6 +18227,10 @@
   "s.more-than-the-router-is-asked.763920e2": {
    "source": "More than the router is asked for at a time, so not read.",
    "text": "More than the router is asked for at a time, so not read."
+  },
+  "s.more-than.20c3834e": {
+   "source": "More than",
+   "text": "More than"
   },
   "s.more-than.f9c07b5f": {
    "source": "more than",
@@ -17656,6 +18328,10 @@
    "source": "must log the sign-ins:",
    "text": "must log the sign-ins:"
   },
+  "s.mute-a-day.b579d5fa": {
+   "source": "Mute a day",
+   "text": "Mute a day"
+  },
   "s.mute.c38ad78f": {
    "source": "mute",
    "text": "mute"
@@ -17663,6 +18339,10 @@
   "s.muted-small.98921c40": {
    "source": "muted small",
    "text": "muted small"
+  },
+  "s.muted.b9e78ced": {
+   "source": "Muted",
+   "text": "Muted"
   },
   "s.muted.e4b074a0": {
    "source": "muted",
@@ -18092,6 +18772,10 @@
    "source": "never run",
    "text": "never run"
   },
+  "s.never-sent.8f1090b9": {
+   "source": "Never sent",
+   "text": "Never sent"
+  },
   "s.never-taken.7a119325": {
    "source": "never taken",
    "text": "never taken"
@@ -18131,6 +18815,10 @@
   "s.new-settings.c132673f": {
    "source": "New settings",
    "text": "New settings"
+  },
+  "s.new-tickets-at-most-the-rest.5612c325": {
+   "source": "New tickets at most - the rest wait, the faults first, the oldest first. Comments and closing are not counted.",
+   "text": "New tickets at most - the rest wait, the faults first, the oldest first. Comments and closing are not counted."
   },
   "s.new-zealand.a2238e91": {
    "source": "New Zealand",
@@ -18504,6 +19192,10 @@
    "source": "(no name)",
    "text": "(no name)"
   },
+  "s.no-new-ticket-then-it-waits.2f7371c9": {
+   "source": "No new ticket then - it waits for the morning. Faults may still go.",
+   "text": "No new ticket then - it waits for the morning. Faults may still go."
+  },
   "s.no-node-has-said-its-name.2f61c2d5": {
    "source": "No node has said its name yet.",
    "text": "No node has said its name yet."
@@ -18612,6 +19304,10 @@
    "source": "No router is set up. Give it an address, a user and a list name under Settings, and everything banned here starts being dropped there.",
    "text": "No router is set up. Give it an address, a user and a list name under Settings, and everything banned here starts being dropped there."
   },
+  "s.no-rule-yet.99d6d865": {
+   "source": "No rule yet",
+   "text": "No rule yet"
+  },
   "s.no-session-from-that-address-in.6df45d2e": {
    "source": "No session from that address in the lines kept.",
    "text": "No session from that address in the lines kept."
@@ -18703,6 +19399,14 @@
   "s.no-temperature-this-machine-has-no.9d4e097f": {
    "source": "No temperature: this machine has no sensors the kernel reads (a virtual machine has none).",
    "text": "No temperature: this machine has no sensors the kernel reads (a virtual machine has none)."
+  },
+  "s.no-ticket-at-all-for-what.53fc107d": {
+   "source": "No ticket at all for what this rule matches.",
+   "text": "No ticket at all for what this rule matches."
+  },
+  "s.no-ticket-is-open.a06071e4": {
+   "source": "No ticket is open.",
+   "text": "No ticket is open."
   },
   "s.no-tls-driver-yet-rsyslog-gnutls.4291d599": {
    "source": "no TLS driver yet - rsyslog-gnutls is installed with the first setup",
@@ -18896,6 +19600,10 @@
    "source": "none are there",
    "text": "none are there"
   },
+  "s.none-chosen-every-one.9c096155": {
+   "source": "None chosen: every one.",
+   "text": "None chosen: every one."
+  },
   "s.none-chosen.91749373": {
    "source": "none chosen",
    "text": "none chosen"
@@ -19036,6 +19744,10 @@
    "source": "none",
    "text": "none"
   },
+  "s.noopener.387a214e": {
+   "source": "noopener",
+   "text": "noopener"
+  },
   "s.nopicture.0922eace": {
    "source": "nopicture",
    "text": "nopicture"
@@ -19111,6 +19823,10 @@
   "s.not-arriving-see-below-how-to.595665c9": {
    "source": "not arriving - see below how to send it",
    "text": "not arriving - see below how to send it"
+  },
+  "s.not-at-once-a-problem-that.f0072206": {
+   "source": "Not at once: a problem that comes and goes would close and open tickets all day.",
+   "text": "Not at once: a problem that comes and goes would close and open tickets all day."
   },
   "s.not-banned.1009b692": {
    "source": "not banned",
@@ -19476,6 +20192,10 @@
    "source": "not seen",
    "text": "not seen"
   },
+  "s.not-sent.587c501e": {
+   "source": "Not sent",
+   "text": "Not sent"
+  },
   "s.not-set-up-means-the-switch.c529ca7b": {
    "source": "Not set up means the switch is on but there is no address yet; not saved yet, that what is typed here has not been saved. Connected means the session is open and being read. Trouble means the last time this tried to reach it, it could not - the words beside it are what the router or the network said.",
    "text": "Not set up means the switch is on but there is no address yet; not saved yet, that what is typed here has not been saved. Connected means the session is open and being read. Trouble means the last time this tried to reach it, it could not - the words beside it are what the router or the network said."
@@ -19547,6 +20267,10 @@
   "s.not-used-at-all.09eebcbd": {
    "source": "not used at all",
    "text": "not used at all"
+  },
+  "s.not-used-with-the-language-chosen.66016b65": {
+   "source": "Not used with the language chosen",
+   "text": "Not used with the language chosen"
   },
   "s.not-used-yet.fc053921": {
    "source": "not used yet",
@@ -19872,6 +20596,10 @@
    "source": "Nothing is imported, so the server’s certificate has to be signed by an authority this machine already trusts.",
    "text": "Nothing is imported, so the server’s certificate has to be signed by an authority this machine already trusts."
   },
+  "s.nothing-is-muted-mute-a-problem.4fe3a8eb": {
+   "source": "Nothing is muted. Mute a problem on the Overview.",
+   "text": "Nothing is muted. Mute a problem on the Overview."
+  },
   "s.nothing-is-published.96a9c532": {
    "source": "nothing is published.",
    "text": "nothing is published."
@@ -19903,6 +20631,10 @@
   "s.nothing-is-whitelisted-yet.fd1bd59f": {
    "source": "Nothing is whitelisted yet",
    "text": "Nothing is whitelisted yet"
+  },
+  "s.nothing-is-wrong-now.94fed3be": {
+   "source": "Nothing is wrong now",
+   "text": "Nothing is wrong now"
   },
   "s.nothing-isemon-is-pointed-at-what.f565766e": {
    "source": "nothing - isemon is pointed at what is there",
@@ -20155,6 +20887,10 @@
   "s.nothing.1b3f141a": {
    "source": "Nothing.",
    "text": "Nothing."
+  },
+  "s.nothing.44819483": {
+   "source": "Nothing",
+   "text": "Nothing"
   },
   "s.noticed-by.9d955edd": {
    "source": "Noticed by",
@@ -20416,6 +21152,10 @@
    "source": "ODBC (Legacy)",
    "text": "ODBC (Legacy)"
   },
+  "s.of-a-problem-there-is-now.b1bd4f58": {
+   "source": "Of a problem there is now, or an example of each kind - as set here, saved or not.",
+   "text": "Of a problem there is now, or an example of each kind - as set here, saved or not."
+  },
   "s.of-ip-addresses-and-every-policy.e6cbdf19": {
    "source": "of IP addresses, and every policy that names the feed follows it without anything being installed again.",
    "text": "of IP addresses, and every policy that names the feed follows it without anything being installed again."
@@ -20508,6 +21248,10 @@
    "source": "Off - nothing is counted",
    "text": "Off - nothing is counted"
   },
+  "s.off-only-for-a-test-anyone.dc7088ca": {
+   "source": "Off only for a test - anyone between could read the token.",
+   "text": "Off only for a test - anyone between could read the token."
+  },
   "s.off-or-give-the-opnsense-a.11882dd7": {
    "source": "off — or give the OPNsense a certificate this machine trusts and leave it on.",
    "text": "off — or give the OPNsense a certificate this machine trusts and leave it on."
@@ -20535,6 +21279,10 @@
   "s.off-the-time-servers.8c299c7c": {
    "source": "off the time servers",
    "text": "off the time servers"
+  },
+  "s.off-where-the-screen-has-no.65728e38": {
+   "source": "Off where the screen has no priority.",
+   "text": "Off where the screen has no priority."
   },
   "s.off.da7a6873": {
    "source": "off",
@@ -20683,6 +21431,10 @@
   "s.on-every-ban-is-in-the.2c922dd3": {
    "source": "On, every ban is in the list, including the ten minutes of a first offender - fine for a firewall that fetches every five minutes. Off, only the addresses kept out for good, which is right for one that fetches once an hour or less.",
    "text": "On, every ban is in the list, including the ten minutes of a first offender - fine for a firewall that fetches every five minutes. Off, only the addresses kept out for good, which is right for one that fetches once an hour or less."
+  },
+  "s.on-every-ticket-without-spaces.8f49367b": {
+   "source": "On every ticket - without spaces.",
+   "text": "On every ticket - without spaces."
   },
   "s.on-is-true-or-false.010b1d1a": {
    "source": "on is true or false",
@@ -20988,6 +21740,10 @@
    "source": "once the encrypted receiving below is set up), and",
    "text": "once the encrypted receiving below is set up), and"
   },
+  "s.one-a-line-e-g-mnt.ee60b351": {
+   "source": "one a line, e.g. /mnt/backup or lab-",
+   "text": "one a line, e.g. /mnt/backup or lab-"
+  },
   "s.one-a-range-or-several-by.3aa5bc46": {
    "source": "One, a range, or several by commas. Empty: every port.",
    "text": "One, a range, or several by commas. Empty: every port."
@@ -21292,6 +22048,14 @@
    "source": "one this machine holds",
    "text": "one this machine holds"
   },
+  "s.one-ticket-a-problem-a-comment.b4e7693e": {
+   "source": "One ticket a problem. A comment now and then that it is still there.",
+   "text": "One ticket a problem. A comment now and then that it is still there."
+  },
+  "s.one-ticket-a-problem-while-it.70eef4fc": {
+   "source": "One ticket a problem while it lasts; closed when it has been over long enough.",
+   "text": "One ticket a problem while it lasts; closed when it has been over long enough."
+  },
   "s.one-time-password.f84eaf17": {
    "source": "one-time password",
    "text": "one-time password"
@@ -21392,6 +22156,10 @@
    "source": "Only a full administrator sees and changes the backups: they hold the key of every password kept here.",
    "text": "Only a full administrator sees and changes the backups: they hold the key of every password kept here."
   },
+  "s.only-a-full-administrator-sets-the.f56087e2": {
+   "source": "Only a full administrator sets the helpdesk.",
+   "text": "Only a full administrator sets the helpdesk."
+  },
   "s.only-a-machine-authenticates-at-a.c858fc04": {
    "source": "Only a machine authenticates at a socket or on the wireless with 802.1X or MAB, and this name has been seen at nothing else. Nothing in a log says which a name is — the door it came through is the sign.",
    "text": "Only a machine authenticates at a socket or on the wireless with 802.1X or MAB, and this name has been seen at nothing else. Nothing in a log says which a name is — the door it came through is the sign."
@@ -21467,6 +22235,10 @@
   "s.only-ever-shown-never-judged-a.1cdff718": {
    "source": "Only ever shown, never judged: a country is not something an address chooses, and a scanner in Rotterdam looks exactly like an employee in Rotterdam. The router's country list, under Settings, is the place to act on one.",
    "text": "Only ever shown, never judged: a country is not something an address chooses, and a scanner in Rotterdam looks exactly like an employee in Rotterdam. The router's country list, under Settings, is the place to act on one."
+  },
+  "s.only-faults-of-this-category-make.2c92c132": {
+   "source": "only faults of this category make a ticket - this is a warning",
+   "text": "only faults of this category make a ticket - this is a warning"
   },
   "s.only-fetch-it.e0eadea6": {
    "source": "Only fetch it",
@@ -21619,6 +22391,10 @@
   "s.only-said-info.a74e710b": {
    "source": "Only said (info)",
    "text": "Only said (info)"
+  },
+  "s.only-said.6ab651b3": {
+   "source": "only said",
+   "text": "only said"
   },
   "s.only-show-logins-from-these-devices.bc782244": {
    "source": "Only show logins from these devices",
@@ -21839,6 +22615,10 @@
   "s.opcache.b9aca39f": {
    "source": "OPcache",
    "text": "OPcache"
+  },
+  "s.open-in-isemon-and-the-address.ce8ad6b7": {
+   "source": "Open in isemon: and the address",
+   "text": "Open in isemon: and the address"
   },
   "s.open-in-its-table-at-the.3121b239": {
    "source": "Open: in its table at the last look. Ended: gone from it since, written as sessions with their bytes.",
@@ -22180,6 +22960,10 @@
    "source": "Other domains it trusts",
    "text": "Other domains it trusts"
   },
+  "s.other-fields-json.85fc566f": {
+   "source": "Other fields (JSON)",
+   "text": "Other fields (JSON)"
+  },
   "s.other-name-principal-name-1-3.4083cd4d": {
    "source": "Other name: Principal name (1.3.6.1.4.1.311.20.2.3)",
    "text": "Other name: Principal name (1.3.6.1.4.1.311.20.2.3)"
@@ -22304,9 +23088,17 @@
    "source": ", over all of time, and lights the row.",
    "text": ", over all of time, and lights the row."
   },
+  "s.over-closing-soon.786db942": {
+   "source": "over - closing soon",
+   "text": "over - closing soon"
+  },
   "s.over-every-address-on-these-pages.bcab85cf": {
    "source": "— over every address on these pages, in the popup about one, and in the box at the top, where a machine can then be found by the name people actually call it.",
    "text": "— over every address on these pages, in the popup about one, and in the box at the top, where a machine can then be found by the name people actually call it."
+  },
+  "s.over-for-at-least-min.b9b46b40": {
+   "source": "Over for at least (min)",
+   "text": "Over for at least (min)"
   },
   "s.over-how-long.006f4133": {
    "source": "over how long",
@@ -22347,6 +23139,10 @@
   "s.over-the-network.1eae5569": {
    "source": "over the network",
    "text": "over the network"
+  },
+  "s.over.18a63f55": {
+   "source": "Over",
+   "text": "Over"
   },
   "s.over.f0fed7e4": {
    "source": "over",
@@ -22488,6 +23284,10 @@
    "source": "part of one",
    "text": "part of one"
   },
+  "s.participants.cd56e083": {
+   "source": "Participants",
+   "text": "Participants"
+  },
   "s.partly-forwarded.e70f34de": {
    "source": "partly forwarded",
    "text": "partly forwarded"
@@ -22607,6 +23407,10 @@
   "s.password-of-the-pfx.cd9e6e91": {
    "source": "Password of the PFX",
    "text": "Password of the PFX"
+  },
+  "s.password-or-token.e281dff1": {
+   "source": "Password or token",
+   "text": "Password or token"
   },
   "s.password-policies-for-some-accounts.a5116177": {
    "source": "Password policies for SOME accounts",
@@ -22804,6 +23608,10 @@
    "source": "person",
    "text": "person"
   },
+  "s.personal-access-token.318e3c8e": {
+   "source": "Personal access token",
+   "text": "Personal access token"
+  },
   "s.peru.36c57243": {
    "source": "Peru",
    "text": "Peru"
@@ -22995,6 +23803,10 @@
   "s.plain-receiving.a3e9a0ab": {
    "source": "Plain receiving",
    "text": "Plain receiving"
+  },
+  "s.plain-text.9580fcbc": {
+   "source": "Plain text",
+   "text": "Plain text"
   },
   "s.plain.68c46e84": {
    "source": "plain",
@@ -23204,9 +24016,17 @@
    "source": "poweroff",
    "text": "poweroff"
   },
+  "s.prague.3a710b46": {
+   "source": "prague",
+   "text": "prague"
+  },
   "s.pre-authentication-off.d4962f61": {
    "source": "Pre-authentication off",
    "text": "Pre-authentication off"
+  },
+  "s.pre.65aafbc6": {
+   "source": "pre",
+   "text": "pre"
   },
   "s.preferred.8a7b8bf6": {
    "source": "preferred",
@@ -23280,6 +24100,10 @@
    "source": "Principal",
    "text": "Principal"
   },
+  "s.priority.886cbff9": {
+   "source": "Priority",
+   "text": "Priority"
+  },
   "s.private-key.4e23b8a4": {
    "source": "PRIVATE KEY",
    "text": "PRIVATE KEY"
@@ -23312,6 +24136,10 @@
    "source": "probe",
    "text": "probe"
   },
+  "s.problems-now.49861a17": {
+   "source": "problems now",
+   "text": "problems now"
+  },
   "s.process.c2e2d662": {
    "source": "process",
    "text": "process"
@@ -23323,6 +24151,10 @@
   "s.processors.2aee1b9d": {
    "source": "Processors",
    "text": "Processors"
+  },
+  "s.profile-personal-access-tokens-on-jira.b391d029": {
+   "source": "Profile → Personal Access Tokens on Jira 8.14 and newer; a password where basic sign-in is allowed.",
+   "text": "Profile → Personal Access Tokens on Jira 8.14 and newer; a password where basic sign-in is allowed."
   },
   "s.profile.5d45a009": {
    "source": "profile",
@@ -23339,6 +24171,14 @@
   "s.program.9d68007b": {
    "source": "Program",
    "text": "Program"
+  },
+  "s.project.f6f4da8d": {
+   "source": "Project",
+   "text": "Project"
+  },
+  "s.projects.b37b5674": {
+   "source": "projects",
+   "text": "projects"
   },
   "s.prompt-no.23643b57": {
    "source": "prompt = no",
@@ -23464,6 +24304,10 @@
    "source": "public",
    "text": "public"
   },
+  "s.public.dc5eb704": {
+   "source": "Public",
+   "text": "Public"
+  },
   "s.publish-the-ban-list-at-a.5f351cdc": {
    "source": "Publish the ban list at a URL",
    "text": "Publish the ban list at a URL"
@@ -23579,6 +24423,10 @@
   "s.put-in-another-keytab.48fcfd93": {
    "source": "Put in another keytab…",
    "text": "Put in another keytab…"
+  },
+  "s.put-in-click-one.3f684da0": {
+   "source": "Put in - click one",
+   "text": "Put in - click one"
   },
   "s.put-in-save-to-keep-it.32310d40": {
    "source": "put in — save to keep it",
@@ -23816,6 +24664,14 @@
    "source": "Quick:",
    "text": "Quick:"
   },
+  "s.quiet-hours-now.9785429e": {
+   "source": "Quiet hours now",
+   "text": "Quiet hours now"
+  },
+  "s.quiet-hours.706b24d0": {
+   "source": "Quiet hours",
+   "text": "Quiet hours"
+  },
   "s.quiet.58bdb05d": {
    "source": "quiet",
    "text": "quiet"
@@ -23835,6 +24691,10 @@
   "s.radio.d432c352": {
    "source": "radio",
    "text": "radio"
+  },
+  "s.radiogroup.a4b33ab4": {
+   "source": "radiogroup",
+   "text": "radiogroup"
   },
   "s.radius-log.ad7f79bf": {
    "source": "radius.log",
@@ -23859,6 +24719,30 @@
   "s.radvpn.00bc291e": {
    "source": "radvpn",
    "text": "radvpn"
+  },
+  "s.raise-a-test-ticket.5e16e311": {
+   "source": "Raise a test ticket",
+   "text": "Raise a test ticket"
+  },
+  "s.raise-it.df876fbb": {
+   "source": "Raise it",
+   "text": "Raise it"
+  },
+  "s.raised-in-24-h.ac7c67d8": {
+   "source": "raised in 24 h",
+   "text": "raised in 24 h"
+  },
+  "s.raised-on-behalf-of.5705604c": {
+   "source": "Raised on behalf of",
+   "text": "Raised on behalf of"
+  },
+  "s.raised-this-hour.cc92bdb4": {
+   "source": "raised this hour",
+   "text": "raised this hour"
+  },
+  "s.raised.2745a2a7": {
+   "source": "Raised",
+   "text": "Raised"
   },
   "s.ram.77c7960e": {
    "source": "ram",
@@ -24672,6 +25556,10 @@
    "source": "Renews",
    "text": "Renews"
   },
+  "s.reopen.61e05da2": {
+   "source": "Reopen",
+   "text": "Reopen"
+  },
   "s.replace-separately-banned-addresses-with-the.d8d0de58": {
    "source": "Replace separately banned addresses with the subnet that holds them. A scanner renting a /24 and working through it is forty rules doing the work of one, and the fortieth address is banned an hour after the first.",
    "text": "Replace separately banned addresses with the subnet that holds them. A scanner renting a /24 and working through it is forty rules doing the work of one, and the fortieth address is banned an hour after the first."
@@ -24716,6 +25604,10 @@
    "source": "request.inf - certreq -new request.inf request.req",
    "text": "request.inf - certreq -new request.inf request.req"
   },
+  "s.request-type.b6933e01": {
+   "source": "Request type",
+   "text": "Request type"
+  },
   "s.request.088e29b0": {
    "source": "request",
    "text": "request"
@@ -24751,6 +25643,14 @@
   "s.reset.91ef0c16": {
    "source": "reset",
    "text": "reset"
+  },
+  "s.resolution.516aae52": {
+   "source": "Resolution",
+   "text": "Resolution"
+  },
+  "s.resolve.ac7f958c": {
+   "source": "Resolve",
+   "text": "Resolve"
   },
   "s.resource-limits-reached.3d40623b": {
    "source": "Resource limits reached",
@@ -25008,6 +25908,10 @@
    "source": "rm /etc/my.cnf.d/zz-isemon-tuning.cnf",
    "text": "rm /etc/my.cnf.d/zz-isemon-tuning.cnf"
   },
+  "s.robot-firm-cz.44c4018d": {
+   "source": "robot@firm.cz",
+   "text": "robot@firm.cz"
+  },
   "s.role-here.359faac5": {
    "source": "Role here",
    "text": "Role here"
@@ -25212,6 +26116,14 @@
    "source": "Routes",
    "text": "Routes"
   },
+  "s.routing.7d15dd1b": {
+   "source": "Routing",
+   "text": "Routing"
+  },
+  "s.routing.ecf60a07": {
+   "source": "routing",
+   "text": "routing"
+  },
   "s.routingmark.e46bc0fe": {
    "source": "routingmark",
    "text": "routingmark"
@@ -25336,6 +26248,10 @@
    "source": "Rule",
    "text": "Rule"
   },
+  "s.rules-looked-at-in-order-the.16b56344": {
+   "source": "Rules looked at in order - the first that matches decides: another service desk or request type, project, priority, assignee, labels - or leave the problem out. A problem no rule matches goes as set in Connection.",
+   "text": "Rules looked at in order - the first that matches decides: another service desk or request type, project, priority, assignee, labels - or leave the problem out. A problem no rule matches goes as set in Connection."
+  },
   "s.rules-of-your-own.4119cb92": {
    "source": "Rules of your own",
    "text": "Rules of your own"
@@ -25347,6 +26263,10 @@
   "s.rules.bb11a8e3": {
    "source": "Rules",
    "text": "Rules"
+  },
+  "s.run-a-turn-now.61e97b19": {
+   "source": "Run a turn now",
+   "text": "Run a turn now"
   },
   "s.run-as-administrator-on-each-controller.b2c1bb83": {
    "source": "Run as administrator on each controller - pasted whole into a PowerShell window, or saved as a .ps1; it changes nothing. It checks the audit policy, the LDAP logging, the SMB1 and NTLM audit, the sizes of the logs, what each log wrote in the last seven days, and NXLog - its service, its configuration and its errors. Every line says OK, WARN or FAIL. A log with events of its own that the card above still says nothing came from is a log NXLog does not send.",
@@ -25476,6 +26396,14 @@
    "source": "said good",
    "text": "said good"
   },
+  "s.said-howto-facts-details-link.af00d2f0": {
+   "source": "{said} {howto} {facts} {details} {link}",
+   "text": "{said} {howto} {facts} {details} {link}"
+  },
+  "s.said-link.945c6cbc": {
+   "source": "{said} {link}",
+   "text": "{said} {link}"
+  },
   "s.said-only.321e479c": {
    "source": "said only",
    "text": "said only"
@@ -25483,6 +26411,10 @@
   "s.said-why-on-the-page-nothing.9438e721": {
    "source": "said why on the page; nothing else tried by itself",
    "text": "said why on the page; nothing else tried by itself"
+  },
+  "s.said.60f7f9fe": {
+   "source": "{said}",
+   "text": "{said}"
   },
   "s.said.abc1350f": {
    "source": "said",
@@ -25603,6 +26535,10 @@
   "s.save-the-settings-and-the-url.03ad7500": {
    "source": "Save the settings, and the URL appears here.",
    "text": "Save the settings, and the URL appears here."
+  },
+  "s.save-the-settings-first.8ef973bb": {
+   "source": "Save the settings first",
+   "text": "Save the settings first"
   },
   "s.save-the-whole-database-to-the.469284f7": {
    "source": "Save the whole database to the machine you are sitting at, as one file. It is made as you ask for it, so it is whole and consistent even while the daemon is writing to it, and it is sent straight through without being kept on the server. It is a portable SQLite file whichever engine this installation runs on, so a copy taken off MariaDB or PostgreSQL goes back into either of those or into the file. This is the copy to keep somewhere this machine is not: a backup that lives only on the machine it is a backup of is not a backup. The file it gives you can be opened with any SQLite tool, and put back here with the box below.",
@@ -26032,6 +26968,10 @@
    "source": "server of the site's own answers the switches, the wireless or the VPN - MAB and 802.1X on the LAN and on Wi-Fi, and the VPN - this reads its",
    "text": "server of the site's own answers the switches, the wireless or the VPN - MAB and 802.1X on the LAN and on Wi-Fi, and the VPN - this reads its"
   },
+  "s.server-on-premises.ffe8ad6e": {
+   "source": "Server / on premises",
+   "text": "Server / on premises"
+  },
   "s.server.3de4f901": {
    "source": "server",
    "text": "server"
@@ -26064,6 +27004,14 @@
    "source": "Serves it",
    "text": "Serves it"
   },
+  "s.service-desk-request.b4bd68a6": {
+   "source": "Service desk request",
+   "text": "Service desk request"
+  },
+  "s.service-desk.c0c17061": {
+   "source": "Service desk",
+   "text": "Service desk"
+  },
   "s.service-tickets-asked-for-in-rc4.a63e2dc7": {
    "source": "Service tickets asked for in RC4",
    "text": "Service tickets asked for in RC4"
@@ -26075,6 +27023,14 @@
   "s.service.4cf5bc59": {
    "source": "service",
    "text": "service"
+  },
+  "s.servicedeskapi.15e1e8de": {
+   "source": "servicedeskapi",
+   "text": "servicedeskapi"
+  },
+  "s.servicedesks.f7c6a044": {
+   "source": "servicedesks",
+   "text": "servicedesks"
   },
   "s.services.5cbd5840": {
    "source": "Services",
@@ -26244,6 +27200,10 @@
    "source": "Set the password",
    "text": "Set the password"
   },
+  "s.set-the-priority.9fb2e08e": {
+   "source": "Set the priority",
+   "text": "Set the priority"
+  },
   "s.set-type-address.117ffb0c": {
    "source": "set type address",
    "text": "set type address"
@@ -26315,6 +27275,10 @@
   "s.settings-firewall.803c0b4c": {
    "source": "Settings → Firewall",
    "text": "Settings → Firewall"
+  },
+  "s.settings-helpdesk-jira-the-tickets-raised.e3dc1238": {
+   "source": "Settings → Helpdesk (Jira): the tickets raised, commented and closed in Jira, and its Try it and Load from Jira.",
+   "text": "Settings → Helpdesk (Jira): the tickets raised, commented and closed in Jira, and its Try it and Load from Jira."
   },
   "s.settings-isemon.2afe1171": {
    "source": "Settings → isemon",
@@ -26448,6 +27412,10 @@
    "source": "Short-tempered — 1 day, then for good",
    "text": "Short-tempered — 1 day, then for good"
   },
+  "s.short.0fe7d82f": {
+   "source": "Short",
+   "text": "Short"
+  },
   "s.short.a0f4ea7d": {
    "source": "short",
    "text": "short"
@@ -26467,6 +27435,10 @@
   "s.show-only-the-rows-from-one.b3b60bf1": {
    "source": "Show only the rows from one country. Search it by name or by its two letters;",
    "text": "Show only the rows from one country. Search it by name or by its two letters;"
+  },
+  "s.show-the-fields-of-the-request.e724e23d": {
+   "source": "Show the fields of the request type",
+   "text": "Show the fields of the request type"
   },
   "s.show-these-certificates-only.2464260e": {
    "source": "Show these certificates only",
@@ -26495,6 +27467,10 @@
   "s.shown-to-you-now.c8c54901": {
    "source": "Shown to you now:",
    "text": "Shown to you now:"
+  },
+  "s.shown.552a9a57": {
+   "source": "shown",
+   "text": "shown"
   },
   "s.shows-the-card-going-back-to.4065fd27": {
    "source": "Shows the card Going back to an older version below, and lets it be done - here, with isemon --downgrade and in the console. Only as far back as can still run on the database as it is; the database is never copied or put back. Off, nothing goes back but by hand.",
@@ -26772,6 +27748,10 @@
    "source": "since the machine started",
    "text": "since the machine started"
   },
+  "s.since-when.a9ea0f9a": {
+   "source": "Since when",
+   "text": "Since when"
+  },
   "s.since.22a4ed66": {
    "source": "Since",
    "text": "Since"
@@ -26808,6 +27788,14 @@
    "source": "SIPS",
    "text": "SIPS"
   },
+  "s.site-atlassian-net.ea957c2c": {
+   "source": "site.atlassian.net",
+   "text": "site.atlassian.net"
+  },
+  "s.site-tag.161a4c15": {
+   "source": "Site tag",
+   "text": "Site tag"
+  },
   "s.site-to-site-peers.1c491270": {
    "source": "Site-to-site peers",
    "text": "Site-to-site peers"
@@ -26823,6 +27811,10 @@
   "s.site-to-site-vpn.f2b9741b": {
    "source": "Site-to-site VPN",
    "text": "Site-to-site VPN"
+  },
+  "s.site.c099a42a": {
+   "source": "site",
+   "text": "site"
   },
   "s.sites-and-the-addresses-that-belong.08cae93c": {
    "source": "Sites, and the addresses that belong to them",
@@ -26868,6 +27860,18 @@
    "source": "Slovenia",
    "text": "Slovenia"
   },
+  "s.small-ghost-icon-danger.43ceb48a": {
+   "source": "small ghost icon danger",
+   "text": "small ghost icon danger"
+  },
+  "s.small-ghost-icon.90b3a22e": {
+   "source": "small ghost icon",
+   "text": "small ghost icon"
+  },
+  "s.small-ghost.0b4dc480": {
+   "source": "small ghost",
+   "text": "small ghost"
+  },
   "s.small-letters-capitals-digits-the-others.8f9e3969": {
    "source": "small letters, capitals, digits, the others",
    "text": "small letters, capitals, digits, the others"
@@ -26875,6 +27879,10 @@
   "s.small-letters-digits-and-32-at.5c3c215c": {
    "source": "Small letters, digits, _ . and -; 32 at most, starting with a letter.",
    "text": "Small letters, digits, _ . and -; 32 at most, starting with a letter."
+  },
+  "s.small.89f6229a": {
+   "source": "small",
+   "text": "small"
   },
   "s.smart-card-logon.a147ea6e": {
    "source": "Smart Card Logon",
@@ -27452,6 +28460,10 @@
    "source": "Start chronyd",
    "text": "Start chronyd"
   },
+  "s.start-from.62a53f0b": {
+   "source": "Start from",
+   "text": "Start from"
+  },
   "s.start-it.8962ca4a": {
    "source": "Start it",
    "text": "Start it"
@@ -27720,6 +28732,14 @@
    "source": "stored, but could not be read",
    "text": "stored, but could not be read"
   },
+  "s.storm.6ad3a947": {
+   "source": "storm",
+   "text": "storm"
+  },
+  "s.straight-not-through-a-proxy-settings.ea7cbd99": {
+   "source": "Straight, not through a proxy: Settings → Proxy has a switch for the helpdesk.",
+   "text": "Straight, not through a proxy: Settings → Proxy has a switch for the helpdesk."
+  },
   "s.straight-not-through-the-proxy.ee2c160f": {
    "source": "Straight, not through the proxy",
    "text": "Straight, not through the proxy"
@@ -27815,6 +28835,14 @@
   "s.sum.e9dff355": {
    "source": "sum",
    "text": "sum"
+  },
+  "s.summary.05535ecf": {
+   "source": "summary",
+   "text": "summary"
+  },
+  "s.summary.12b71c3e": {
+   "source": "Summary",
+   "text": "Summary"
   },
   "s.surely.e058f812": {
    "source": "surely",
@@ -27975,6 +29003,10 @@
   "s.switched-off-in-ad.52c1d39e": {
    "source": "switched off in AD",
    "text": "switched off in AD"
+  },
+  "s.switched-off-no-ticket-is-raised.fd5a34a5": {
+   "source": "Switched off - no ticket is raised.",
+   "text": "Switched off - no ticket is raised."
   },
   "s.switched-off-not-one-file-is.f106a681": {
    "source": "Switched off, not one file is opened and nothing anywhere behaves differently.",
@@ -28227,6 +29259,10 @@
   "s.tables-written-all-day-looked-at.448a4d4d": {
    "source": "tables written all day looked at every quarter of a minute",
    "text": "tables written all day looked at every quarter of a minute"
+  },
+  "s.tablist.d161740a": {
+   "source": "tablist",
+   "text": "tablist"
   },
   "s.tac-plus.7862782e": {
    "source": "TAC_Plus",
@@ -28643,6 +29679,14 @@
   "s.text.372ea08c": {
    "source": "text",
    "text": "text"
+  },
+  "s.texts.045962c8": {
+   "source": "Texts",
+   "text": "Texts"
+  },
+  "s.texts.e876495d": {
+   "source": "texts",
+   "text": "texts"
   },
   "s.thailand.a2b7c120": {
    "source": "Thailand",
@@ -29152,6 +30196,10 @@
    "source": "the address on that server",
    "text": "the address on that server"
   },
+  "s.the-address-only.4bc59ad3": {
+   "source": "The address only",
+   "text": "The address only"
+  },
   "s.the-address-or-the-range.1554e3d1": {
    "source": "the address, or the range",
    "text": "the address, or the range"
@@ -29295,6 +30343,10 @@
   "s.the-api-token-is-missing-or.809ca2b2": {
    "source": "the API token is missing or wrong",
    "text": "the API token is missing or wrong"
+  },
+  "s.the-api-token.a351bf65": {
+   "source": "the API token",
+   "text": "the API token"
   },
   "s.the-api.15fd0430": {
    "source": "The API",
@@ -29840,9 +30892,17 @@
    "source": "The configuration says permissive and every file is labelled at the next start of the machine; isemon's module goes in. Nothing is refused while permissive - SELinux only writes down what it would refuse. The machine is not restarted now: restart it when it suits (Settings → Restart and power off).",
    "text": "The configuration says permissive and every file is labelled at the next start of the machine; isemon's module goes in. Nothing is refused while permissive - SELinux only writes down what it would refuse. The machine is not restarted now: restart it when it suits (Settings → Restart and power off)."
   },
+  "s.the-connection-is-not-set-yet.916088d4": {
+   "source": "The connection is not set yet - see Connection.",
+   "text": "The connection is not set yet - see Connection."
+  },
   "s.the-connection-mark-mikrotik.3b9beec3": {
    "source": "the connection mark (MikroTik)",
    "text": "the connection mark (MikroTik)"
+  },
+  "s.the-connection-to-jira-tried-step.6eadad0d": {
+   "source": "the connection to Jira tried, step by step - nothing is raised",
+   "text": "the connection to Jira tried, step by step - nothing is raised"
   },
   "s.the-connection-was-closed-without-an.18e32a3e": {
    "source": "the connection was closed without an answer",
@@ -30199,6 +31259,10 @@
   "s.the-deployments-target-by-target.86e56b6d": {
    "source": "The deployments, target by target.",
    "text": "The deployments, target by target."
+  },
+  "s.the-description-has-both-czech-first.2d1b4df7": {
+   "source": "The description has both, Czech first, a line between.",
+   "text": "The description has both, Czech first, a line between."
   },
   "s.the-description-written-on-the-group.efc40611": {
    "source": "The description written on the group in the directory itself.",
@@ -31080,6 +32144,14 @@
    "source": "The health check",
    "text": "The health check"
   },
+  "s.the-helpdesk-jira-on-or-not.10cf84a9": {
+   "source": "the helpdesk (Jira): on or not, where tickets go, the limits used, what each problem gets now (Settings -> Helpdesk (Jira))",
+   "text": "the helpdesk (Jira): on or not, where tickets go, the limits used, what each problem gets now (Settings -> Helpdesk (Jira))"
+  },
+  "s.the-helpdesk-jira-through-it.2e828524": {
+   "source": "The helpdesk (Jira) through it",
+   "text": "The helpdesk (Jira) through it"
+  },
   "s.the-history-was-erased.ee74c719": {
    "source": "the history was erased",
    "text": "the history was erased"
@@ -31416,6 +32488,10 @@
    "source": "the last 7 day(s)",
    "text": "the last 7 day(s)"
   },
+  "s.the-last-actions-raised-commented-closed.b551864b": {
+   "source": "The last actions - raised, commented, closed, found, errors and, in the trial, what it would do.",
+   "text": "The last actions - raised, commented, closed, found, errors and, in the trial, what it would do."
+  },
   "s.the-last-attempt-did-not-work.32ab400f": {
    "source": "The last attempt did not work, and what went wrong is written beside this. Nothing has been lost — whatever could not be done is still to be done and will be tried again — but until this clears, what is on the router is not what is on this page.",
    "text": "The last attempt did not work, and what went wrong is written beside this. Nothing has been lost — whatever could not be done is still to be done and will be tried again — but until this clears, what is on the router is not what is on this page."
@@ -31500,6 +32576,10 @@
    "source": "the length of the packet",
    "text": "the length of the packet"
   },
+  "s.the-limit-of-new-tickets-is.b00d3344": {
+   "source": "the limit of new tickets is reached - it waits",
+   "text": "the limit of new tickets is reached - it waits"
+  },
   "s.the-lines-kept-do-not-name.ecd5775e": {
    "source": "The lines kept do not name its networks: FTD writes them when the tunnel is negotiated (750001), not at a rekey. A route-based tunnel (VTI) asks for every address, and its routes decide what goes through it.",
    "text": "The lines kept do not name its networks: FTD writes them when the tunnel is negotiated (750001), not at a rekey. A route-based tunnel (VTI) asks for every address, and its routes decide what goes through it."
@@ -31551,6 +32631,10 @@
   "s.the-lock-itself-says-only-that.14cb465a": {
    "source": "The lock itself says only that it happened. What everybody actually asks — which machine, which program, which password — is in the refusals in the half hour before it, so they are here too, and so is who unlocked it. Press one for the whole story.",
    "text": "The lock itself says only that it happened. What everybody actually asks — which machine, which program, which password — is in the refusals in the half hour before it, so they are here too, and so is who unlocked it. Press one for the whole story."
+  },
+  "s.the-log-at-most-kb.b722232d": {
+   "source": "The log at most (kB)",
+   "text": "The log at most (kB)"
   },
   "s.the-log-file-on-disk-both.ca021f17": {
    "source": "The log file on disk. Both nodes are read all the time, because which one is authenticating changes without warning.",
@@ -32120,6 +33204,10 @@
    "source": "the node that wrote it",
    "text": "the node that wrote it"
   },
+  "s.the-node.dbd58079": {
+   "source": "The node",
+   "text": "The node"
+  },
   "s.the-nodes.a8415f91": {
    "source": "The nodes",
    "text": "The nodes"
@@ -32452,6 +33540,10 @@
    "source": "The password",
    "text": "The password"
   },
+  "s.the-password.bd96d2d5": {
+   "source": "the password",
+   "text": "the password"
+  },
   "s.the-peer-asks-for.1292ec07": {
    "source": "The peer asks for",
    "text": "The peer asks for"
@@ -32475,6 +33567,10 @@
   "s.the-person.445d263c": {
    "source": "the person",
    "text": "the person"
+  },
+  "s.the-personal-access-token.960e7b80": {
+   "source": "the personal access token",
+   "text": "the personal access token"
   },
   "s.the-pfsense-appears-under.78b99272": {
    "source": "The pfSense appears under",
@@ -32612,6 +33708,22 @@
    "source": "The private key",
    "text": "The private key"
   },
+  "s.the-problem-and-the-link.18a46bf7": {
+   "source": "the problem and the link",
+   "text": "the problem and the link"
+  },
+  "s.the-problem-category-level-node-since.aa3d4ed5": {
+   "source": "The problem: category, level, node, since, how long, site, version, key",
+   "text": "The problem: category, level, node, since, how long, site, version, key"
+  },
+  "s.the-problem-in-one-line.4c9515d2": {
+   "source": "The problem in one line",
+   "text": "The problem in one line"
+  },
+  "s.the-problem-s-key.b62a797f": {
+   "source": "The problem's key",
+   "text": "The problem's key"
+  },
   "s.the-processor-busy-over-the-last.20b829c4": {
    "source": "The processor, busy over the last 3 s, all 8 core(s) together",
    "text": "The processor, busy over the last 3 s, all 8 core(s) together"
@@ -32703,6 +33815,10 @@
   "s.the-published-ban-list.6df3e7d6": {
    "source": "The published ban list",
    "text": "The published ban list"
+  },
+  "s.the-quiet-hours-it-waits.210dec8b": {
+   "source": "the quiet hours - it waits",
+   "text": "the quiet hours - it waits"
   },
   "s.the-radius-clients-switches-access-points.37588ef2": {
    "source": "The RADIUS clients - switches, access points, controllers - by how many refusals of machines that never got on.",
@@ -33024,6 +34140,10 @@
    "source": "the rule that matched (the access-control entry’s hash)",
    "text": "the rule that matched (the access-control entry’s hash)"
   },
+  "s.the-rule-that-sent-it.384ca615": {
+   "source": "The rule that sent it",
+   "text": "The rule that sent it"
+  },
   "s.the-rules-are-copied.23b54f5b": {
    "source": "the rules are copied",
    "text": "the rules are copied"
@@ -33103,6 +34223,10 @@
   "s.the-same-ntlm-as-above-said.a6ccd7e8": {
    "source": "The same NTLM as above, said by the NTLM audit (NTLM/Operational 8004) with the server it was for - nothing extra breaks.",
    "text": "The same NTLM as above, said by the NTLM audit (NTLM/Operational 8004) with the server it was for - nothing extra breaks."
+  },
+  "s.the-same-problem-back-soon-is.931d58b3": {
+   "source": "The same problem back soon is the same ticket - commented, and moved back as set.",
+   "text": "The same problem back soon is the same ticket - commented, and moved back as set."
   },
   "s.the-same-session-in-other-lines.33df4372": {
    "source": "The same session, in other lines",
@@ -33384,6 +34508,10 @@
    "source": "The site’s own TACACS+ daemon let this one through — not ISE, which has nothing to do with this door. What is drawn here is what tac_plus wrote down: a sitting at a switch prompt, and every command run during it. None of it is ever judged.",
    "text": "The site’s own TACACS+ daemon let this one through — not ISE, which has nothing to do with this door. What is drawn here is what tac_plus wrote down: a sitting at a switch prompt, and every command run during it. None of it is ever judged."
   },
+  "s.the-site-without-jira-or-servicedesk.6f7fc6fb": {
+   "source": "The site, without /jira or /servicedesk.",
+   "text": "The site, without /jira or /servicedesk."
+  },
   "s.the-sites-themselves.75a6edbc": {
    "source": "The sites themselves",
    "text": "The sites themselves"
@@ -33471,6 +34599,10 @@
   "s.the-successful-logins.455b69cd": {
    "source": "the successful logins",
    "text": "the successful logins"
+  },
+  "s.the-summary-of-both.68c119d2": {
+   "source": "The summary of both",
+   "text": "The summary of both"
   },
   "s.the-switch-port.7ba7f375": {
    "source": "the switch port",
@@ -33679,6 +34811,10 @@
   "s.the-topics-it-was-logged-under.a72f5324": {
    "source": "the topics it was logged under (MikroTik)",
    "text": "the topics it was logged under (MikroTik)"
+  },
+  "s.the-trial-it-says-in-the.edbaf9de": {
+   "source": "The trial: it says in the log what it would raise - nothing is sent to Jira.",
+   "text": "The trial: it says in the log what it would raise - nothing is sent to Jira."
   },
   "s.the-trustpoint.5c863201": {
    "source": "the trustpoint",
@@ -34124,6 +35260,10 @@
    "source": "The whole story of this lockout: what was tried, from where, through what, why — and who unlocked it.",
    "text": "The whole story of this lockout: what was tried, from where, through what, why — and who unlocked it."
   },
+  "s.the-whole-weekend.11686539": {
+   "source": "The whole weekend",
+   "text": "The whole weekend"
+  },
   "s.the-widest-subnet-a-fold-may.bd1bad1d": {
    "source": "The widest subnet a fold may make (/n)",
    "text": "The widest subnet a fold may make (/n)"
@@ -34167,6 +35307,10 @@
   "s.the-wireless-network.2e7e21ca": {
    "source": "the wireless network",
    "text": "the wireless network"
+  },
+  "s.the-words-of-a-ticket.9965931c": {
+   "source": "The words of a ticket",
+   "text": "The words of a ticket"
   },
   "s.the-xauth-group.029c0d29": {
    "source": "the XAuth group",
@@ -34267,6 +35411,10 @@
   "s.then.6f8f8e9f": {
    "source": "then",
    "text": "then"
+  },
+  "s.then.b7d93209": {
+   "source": "Then",
+   "text": "Then"
   },
   "s.then.e1890493": {
    "source": ", then",
@@ -34439,6 +35587,10 @@
   "s.they-replace-yours-your-password-and.9d31d916": {
    "source": "They replace yours. Your password and your account are not touched.",
    "text": "They replace yours. Your password and your account are not touched."
+  },
+  "s.they-see-the-request-and-get.2019cf8e": {
+   "source": "They see the request and get its mails.",
+   "text": "They see the request and get its mails."
   },
   "s.they-share-the-list-names-and.8e750fac": {
    "source": "They share the list names and every rule on this page — it is one blacklist on two machines, not two blacklists. What they do not share is how they are reached: its own address, its own account, its own port and its own key. One of them refusing does not stop the other being written to, and the Firewall page says which one is behind.",
@@ -34703,6 +35855,10 @@
   "s.this-has-never-been-downloaded-so.e27dc566": {
    "source": "This has never been downloaded, so there is nothing to work from yet.",
    "text": "This has never been downloaded, so there is nothing to work from yet."
+  },
+  "s.this-hour.b8a4b57c": {
+   "source": "this hour",
+   "text": "this hour"
   },
   "s.this-installation.3f53ac73": {
    "source": "This installation",
@@ -35116,6 +36272,14 @@
    "source": "Through — the program",
    "text": "Through — the program"
   },
+  "s.through-the-proxy-of-settings-proxy.d9eb91b7": {
+   "source": "Through the proxy of Settings → Proxy: its switch for the helpdesk is on.",
+   "text": "Through the proxy of Settings → Proxy: its switch for the helpdesk is on."
+  },
+  "s.through-the-proxy.538b1b00": {
+   "source": "Through the proxy",
+   "text": "Through the proxy"
+  },
   "s.through-the-proxy.94195a1d": {
    "source": "through the proxy",
    "text": "through the proxy"
@@ -35180,6 +36344,22 @@
    "source": "ticked. A request and its answer are two lines, and they are read together: the answer says yes or no and why, and only the request says which socket, which radio and which MAC. The switches' own \"is the server there\" probes are recognised and left out.",
    "text": "ticked. A request and its answer are two lines, and they are read together: the answer says yes or no and why, and only the request says which socket, which radio and which MAC. The switches' own \"is the server there\" probes are recognised and left out."
   },
+  "s.ticket.a7677e84": {
+   "source": "Ticket",
+   "text": "Ticket"
+  },
+  "s.tickets-open.160a6ed1": {
+   "source": "Tickets open",
+   "text": "Tickets open"
+  },
+  "s.tickets-open.17bcf62a": {
+   "source": "tickets open",
+   "text": "tickets open"
+  },
+  "s.tickets-raised.922ca64f": {
+   "source": "tickets raised",
+   "text": "tickets raised"
+  },
   "s.tidied-without-locking-it-as-the.03fefc6b": {
    "source": "Tidied without locking it (as the postgres user):",
    "text": "Tidied without locking it (as the postgres user):"
@@ -35224,6 +36404,10 @@
    "source": "time",
    "text": "time"
   },
+  "s.timeout-s.5584627c": {
+   "source": "Timeout (s)",
+   "text": "Timeout (s)"
+  },
   "s.timeout.56d3c949": {
    "source": "timeout",
    "text": "timeout"
@@ -35267,6 +36451,10 @@
   "s.tls-1-3-only.c4acdaba": {
    "source": "TLS 1.3 only",
    "text": "TLS 1.3 only"
+  },
+  "s.tls-a-ca-of-your-own.6e14c4c4": {
+   "source": "TLS, a CA of your own, the timeout",
+   "text": "TLS, a CA of your own, the timeout"
   },
   "s.tls-its-certificate-checked-by-an.e3174b1d": {
    "source": "TLS, its certificate checked by an authority (api-ssl, 8729)",
@@ -35416,6 +36604,10 @@
    "source": "Token server",
    "text": "Token server"
   },
+  "s.token.a1141eb9": {
+   "source": "Token",
+   "text": "Token"
+  },
   "s.token.ee977806": {
    "source": "token",
    "text": "token"
@@ -35500,6 +36692,14 @@
    "source": "transip",
    "text": "transip"
   },
+  "s.transition-back.f3b3c1dc": {
+   "source": "Transition back",
+   "text": "Transition back"
+  },
+  "s.transition.4ead496f": {
+   "source": "Transition",
+   "text": "Transition"
+  },
   "s.translated-on-the-way-out-most.2200751a": {
    "source": "Translated on the way out most:",
    "text": "Translated on the way out most:"
@@ -35551,6 +36751,10 @@
   "s.trial.069fd3a4": {
    "source": "trial",
    "text": "trial"
+  },
+  "s.trial.5f7537cf": {
+   "source": "Trial",
+   "text": "Trial"
   },
   "s.tried-by-itself-when-the-page.9839b444": {
    "source": "tried by itself when the page opens",
@@ -35655,6 +36859,10 @@
   "s.try-the-backups.6ad4529d": {
    "source": "Try the backups",
    "text": "Try the backups"
+  },
+  "s.try-the-connection.f591ccd8": {
+   "source": "Try the connection",
+   "text": "Try the connection"
   },
   "s.try-the-newest.2f623e6e": {
    "source": "Try the newest",
@@ -35807,6 +37015,10 @@
   "s.two-shapes-of-the-same-file.8c6bfca6": {
    "source": "Two shapes of the same file: one safe to mail, one that carries the secrets too.",
    "text": "Two shapes of the same file: one safe to mail, one that carries the secrets too."
+  },
+  "s.two.ad782ecd": {
+   "source": "two",
+   "text": "two"
   },
   "s.txt.7475c2bd": {
    "source": "TXT",
@@ -36004,6 +37216,14 @@
    "source": "unlocking the screen",
    "text": "unlocking the screen"
   },
+  "s.unmute.7044c310": {
+   "source": "Unmute",
+   "text": "Unmute"
+  },
+  "s.unmuted.68f9b071": {
+   "source": "unmuted",
+   "text": "unmuted"
+  },
   "s.unnamed.867b9a00": {
    "source": "unnamed",
    "text": "unnamed"
@@ -36031,6 +37251,10 @@
   "s.untick-des-in-the-policy-network.0a1daff0": {
    "source": "Untick DES in the policy \"Network security: Configure encryption types allowed for Kerberos\" (AES128, AES256 and, until RC4 is gone, RC4); on an account, msDS-SupportedEncryptionTypes without the DES bits (0x1C or 0x18).",
    "text": "Untick DES in the policy \"Network security: Configure encryption types allowed for Kerberos\" (AES128, AES256 and, until RC4 is gone, RC4); on an account, msDS-SupportedEncryptionTypes without the DES bits (0x1C or 0x18)."
+  },
+  "s.until-is-a-time-0-for.c5fc4bec": {
+   "source": "until is a time (0: for good)",
+   "text": "until is a time (0: for good)"
   },
   "s.until-it-is-done-and-proved.2d3b6003": {
    "source": "Until it is done and proved, the cards here are worked out from the events themselves each time, which is slower on a big domain; the page switches over by itself.",
@@ -36300,6 +37524,14 @@
    "source": "Used",
    "text": "Used"
   },
+  "s.user-and-password.27fb904e": {
+   "source": "user and password",
+   "text": "user and password"
+  },
+  "s.user-and-token.8ac632a5": {
+   "source": "User and token",
+   "text": "User and token"
+  },
   "s.user-name-and-password-fortigate.2cbe0c9b": {
    "source": "User name and password (FortiGate)",
    "text": "User name and password (FortiGate)"
@@ -36340,6 +37572,14 @@
    "source": "usercheck",
    "text": "usercheck"
   },
+  "s.username-empty-as-jira-assigns.41e057e5": {
+   "source": "username (empty: as Jira assigns)",
+   "text": "username (empty: as Jira assigns)"
+  },
+  "s.username-empty-the-account-itself.a486fb54": {
+   "source": "username (empty: the account itself)",
+   "text": "username (empty: the account itself)"
+  },
   "s.username.249ba360": {
    "source": "username",
    "text": "username"
@@ -36351,6 +37591,10 @@
   "s.username.e90ed7a9": {
    "source": "UserName",
    "text": "UserName"
+  },
+  "s.usernames-comma-between.48646fc2": {
+   "source": "usernames, comma between",
+   "text": "usernames, comma between"
   },
   "s.userprincipalname.5de41706": {
    "source": "userPrincipalName",
@@ -36696,6 +37940,10 @@
    "source": "waits to begin",
    "text": "waits to begin"
   },
+  "s.waits.fb041ecc": {
+   "source": "Waits",
+   "text": "Waits"
+  },
   "s.wall.eb7ada76": {
    "source": "wall",
    "text": "wall"
@@ -36728,13 +37976,25 @@
    "source": "Warned so many days before",
    "text": "Warned so many days before"
   },
+  "s.warning.383fd7bf": {
+   "source": "warning",
+   "text": "warning"
+  },
   "s.warnings-and-worse.528cae40": {
    "source": "warnings and worse",
    "text": "warnings and worse"
   },
+  "s.warnings-too.302a7445": {
+   "source": "Warnings too",
+   "text": "Warnings too"
+  },
   "s.warnings.1430f976": {
    "source": "Warnings",
    "text": "Warnings"
+  },
+  "s.warnings.bd207fab": {
+   "source": "warnings",
+   "text": "warnings"
   },
   "s.was-it-ever-here-who-made.2d06d23e": {
    "source": "Was it ever here? Who made it and who deleted it",
@@ -36940,6 +38200,10 @@
    "source": "What each firewall is actually carrying, read from it, beside what this machine says it should be.",
    "text": "What each firewall is actually carrying, read from it, beside what this machine says it should be."
   },
+  "s.what-each-problem-gets-now.1e63e0c4": {
+   "source": "What each problem gets now",
+   "text": "What each problem gets now"
+  },
   "s.what-each-source-each-place-it.9c61eeec": {
    "source": "What each source, each place it went and each service carried between the last two looks at its connection table, as rates. Press one for its sessions.",
    "text": "What each source, each place it went and each service carried between the last two looks at its connection table, as rates. Press one for its sessions."
@@ -36995,6 +38259,10 @@
   "s.what-freeradius-said-to-the-machines.df6c5e69": {
    "source": "What FreeRADIUS said to the machines that were refused and did NOT get on afterwards.",
    "text": "What FreeRADIUS said to the machines that were refused and did NOT get on afterwards."
+  },
+  "s.what-goes-with-it.00032c6f": {
+   "source": "What goes with it",
+   "text": "What goes with it"
   },
   "s.what-goes.2082eb13": {
    "source": "What goes",
@@ -37076,6 +38344,10 @@
    "source": "What is running, and what it is doing right now.",
    "text": "What is running, and what it is doing right now."
   },
+  "s.what-is-sent.b280fbae": {
+   "source": "What is sent",
+   "text": "What is sent"
+  },
   "s.what-is-there-now-is-kept.a2749bef": {
    "source": "What is there now is kept, and Put back as it was goes back to it.",
    "text": "What is there now is kept, and Put back as it was goes back to it."
@@ -37112,6 +38384,14 @@
    "source": "{ \"_what\": \"isemon configuration\", … }",
    "text": "{ \"_what\": \"isemon configuration\", … }"
   },
+  "s.what-isemon-knows-of-it-who.55f553cc": {
+   "source": "What isemon knows of it: who, the domain, the disk, the days left, the last error",
+   "text": "What isemon knows of it: who, the domain, the disk, the days left, the last error"
+  },
+  "s.what-isemon-knows-of-it.b2400991": {
+   "source": "What isemon knows of it",
+   "text": "What isemon knows of it"
+  },
   "s.what-isemon-lets-in-by-itself.a824e1d1": {
    "source": "What isemon lets in by itself",
    "text": "What isemon lets in by itself"
@@ -37119,6 +38399,18 @@
   "s.what-isemon-needs.33302cd0": {
    "source": "what isemon needs",
    "text": "what isemon needs"
+  },
+  "s.what-isemon-says-of-it.b9202d88": {
+   "source": "What isemon says of it",
+   "text": "What isemon says of it"
+  },
+  "s.what-isemon-sees-wrong-raised-as.815305e1": {
+   "source": "What isemon sees wrong raised as tickets in Jira Service Management, Cloud or Data Center - only the worst kinds unless more are switched on; off until it is switched on, and then a trial that sends nothing.",
+   "text": "What isemon sees wrong raised as tickets in Jira Service Management, Cloud or Data Center - only the worst kinds unless more are switched on; off until it is switched on, and then a trial that sends nothing."
+  },
+  "s.what-isemon-sees-wrong-with-itself.27a20ca9": {
+   "source": "What isemon sees wrong with itself, raised as a ticket in Jira Service Management - a request of a service desk or an issue of a project, on Jira Cloud or Data Center: one ticket a problem while it lasts, closed when it has been over long enough. Only the worst go by default - isemon no longer protecting, an attack on the domain, a disk filling up - and nothing is sent until it is switched on and out of its trial.",
+   "text": "What isemon sees wrong with itself, raised as a ticket in Jira Service Management - a request of a service desk or an issue of a project, on Jira Cloud or Data Center: one ticket a problem while it lasts, closed when it has been over long enough. Only the worst go by default - isemon no longer protecting, an attack on the domain, a disk filling up - and nothing is sent until it is switched on and out of its trial."
   },
   "s.what-it-answered.be753422": {
    "source": "What it answered",
@@ -37239,6 +38531,10 @@
   "s.what-its-log-is-called.b461eb19": {
    "source": "What its log is called",
    "text": "What its log is called"
+  },
+  "s.what-keeps-the-helpdesk-from-being.ad1c5433": {
+   "source": "What keeps the helpdesk from being flooded - and from false alarms.",
+   "text": "What keeps the helpdesk from being flooded - and from false alarms."
   },
   "s.what-keeps-trying-an-old-password.9af30c0b": {
    "source": "What keeps trying an old password",
@@ -37812,6 +39108,14 @@
    "source": "What to call this installation",
    "text": "What to call this installation"
   },
+  "s.what-to-do-a-hint-for.91fd8547": {
+   "source": "What to do - a hint for its kind",
+   "text": "What to do - a hint for its kind"
+  },
+  "s.what-to-do-first-the-facts.1f01127d": {
+   "source": "what to do first, the facts after",
+   "text": "what to do first, the facts after"
+  },
   "s.what-to-put-right.957bbe1c": {
    "source": "What to put right",
    "text": "What to put right"
@@ -37968,6 +39272,10 @@
    "source": "when it expires",
    "text": "when it expires"
   },
+  "s.when-it-is-over.0853837f": {
+   "source": "When it is over",
+   "text": "When it is over"
+  },
   "s.when-it-needs-one-the-server.b7ee2785": {
    "source": "When it needs one, the server is",
    "text": "When it needs one, the server is"
@@ -37979,6 +39287,10 @@
   "s.when-one-began-or-stopped-failing.34c486f9": {
    "source": "When one began or stopped failing",
    "text": "When one began or stopped failing"
+  },
+  "s.when-something-is-it-is-listed.e2077473": {
+   "source": "When something is, it is listed here with what happens to it.",
+   "text": "When something is, it is listed here with what happens to it."
   },
   "s.when-something-new-was-last-read.43b7991e": {
    "source": "When something new was last read out of this file, to the second.",
@@ -38115,6 +39427,10 @@
   "s.where-it-has-been-seen.d9341a5e": {
    "source": "Where it has been seen",
    "text": "Where it has been seen"
+  },
+  "s.where-it-is-and-how-isemon.39d84f64": {
+   "source": "Where it is and how isemon signs in. The token is kept sealed and never shown again.",
+   "text": "Where it is and how isemon signs in. The token is kept sealed and never shown again."
   },
   "s.where-it-is-routed-to.48447d63": {
    "source": "where it is routed to",
@@ -38339,6 +39655,10 @@
   "s.where-this-window-begins-to-the.a4a7cbdd": {
    "source": "Where this window begins, to the hour. Every number on this page covers exactly from here to now — including whatever arrived a moment ago — so two people looking at once see the same figures, and the same window an hour from now is a window somebody can reproduce.",
    "text": "Where this window begins, to the hour. Every number on this page covers exactly from here to now — including whatever arrived a moment ago — so two people looking at once see the same figures, and the same window an hour from now is a window somebody can reproduce."
+  },
+  "s.where-tickets-go.62a47bb0": {
+   "source": "Where tickets go",
+   "text": "Where tickets go"
   },
   "s.where-to-look-for-people-in.48aa32fa": {
    "source": "Where to look for people in it",
@@ -38724,6 +40044,10 @@
    "source": "Which is what turns an address in a log into a place.",
    "text": "Which is what turns an address in a log into a place."
   },
+  "s.which-jira.871bb2b2": {
+   "source": "Which Jira",
+   "text": "Which Jira"
+  },
   "s.which-kind-of-device-wrote-it.3e560e64": {
    "source": "which kind of device wrote it",
    "text": "which kind of device wrote it"
@@ -38848,6 +40172,10 @@
    "source": "which part of the settings",
    "text": "which part of the settings"
   },
+  "s.which-problem.6612fbad": {
+   "source": "which problem?",
+   "text": "which problem?"
+  },
   "s.which-public-lists-are-fetched-and.67dc18de": {
    "source": "Which public lists are fetched and asked. Chosen on the Lists card.",
    "text": "Which public lists are fetched and asked. Chosen on the Lists card."
@@ -38955,6 +40283,14 @@
   "s.whichever-they-type-it-is-one.1bec5722": {
    "source": ". Whichever they type, it is one account here, kept under the short name the directory gives them.",
    "text": ". Whichever they type, it is one account here, kept under the short name the directory gives them."
+  },
+  "s.while-isemon-is-in-maintenance-upgrades.697c014a": {
+   "source": "While isemon is in maintenance (Upgrades), nothing new is raised.",
+   "text": "While isemon is in maintenance (Upgrades), nothing new is raised."
+  },
+  "s.while-it-lasts.ccf40391": {
+   "source": "While it lasts",
+   "text": "While it lasts"
   },
   "s.while-this-is-on-the-edge.a722d2bb": {
    "source": "While this is on, the edge of any column’s heading can be dragged to size it and the heading itself to move it, and the right button on a heading hides a column, brings a hidden one back or adds an empty one for room; each change is kept the moment you let go. It is for this sign-in only: signing out, the sign-in running out or the service restarting turn it off again. Off, the tables are drawn as you left them and nothing can move them.",
@@ -39280,6 +40616,10 @@
    "source": "wifi",
    "text": "wifi"
   },
+  "s.wiki.d5ea4e40": {
+   "source": "wiki",
+   "text": "wiki"
+  },
   "s.win.c76ac2e9": {
    "source": "win",
    "text": "win"
@@ -39403,6 +40743,10 @@
   "s.with-grace-how-long-the-card.0e76bea1": {
    "source": "With grace: how long the card may be out before the session ends.",
    "text": "With grace: how long the card may be out before the session ends."
+  },
+  "s.with-its-context-path-if-it.e028279b": {
+   "source": "With its context path, if it has one.",
+   "text": "With its context path, if it has one."
   },
   "s.with-local-user-add-or-password.29dd4e6f": {
    "source": "with --local-user add or password: to be changed at the next sign-in",
@@ -39540,6 +40884,10 @@
    "source": "With the chain",
    "text": "With the chain"
   },
+  "s.with-the-comments-too.216440be": {
+   "source": "With the comments too",
+   "text": "With the comments too"
+  },
   "s.with-the-key-in-the-url.a1df5dcf": {
    "source": ", with the key in the URL:",
    "text": ", with the key in the URL:"
@@ -39588,6 +40936,14 @@
    "source": "within a day",
    "text": "within a day"
   },
+  "s.within-h.857d82a9": {
+   "source": "Within (h)",
+   "text": "Within (h)"
+  },
+  "s.within-min.7fe7d662": {
+   "source": "Within (min)",
+   "text": "Within (min)"
+  },
   "s.without-a-certificate-made-here-the.65eab387": {
    "source": "Without a certificate made here, the one api-ssl already has is pinned at the first connection.",
    "text": "Without a certificate made here, the one api-ssl already has is pinned at the first connection."
@@ -39619,6 +40975,14 @@
   "s.word.3cbcd90a": {
    "source": "word",
    "text": "word"
+  },
+  "s.words-in-it.cc6a8433": {
+   "source": "Words in it",
+   "text": "Words in it"
+  },
+  "s.words-left-out.3f4b0ce2": {
+   "source": "Words left out",
+   "text": "Words left out"
   },
   "s.words.efb89361": {
    "source": "words",
@@ -40838,6 +42202,10 @@
    "source": "done on {0} within a few seconds",
    "text": "done on {0} within a few seconds"
   },
+  "p.done-raised-commented-closed-held.47d726bf": {
+   "source": "done: {0} raised, {1} commented, {2} closed, {3} held",
+   "text": "done: {0} raised, {1} commented, {2} closed, {3} held"
+  },
   "p.down-since.2249c0f6": {
    "source": "down since {0}",
    "text": "down since {0}"
@@ -41786,6 +43154,14 @@
    "source": "isemon-{0}",
    "text": "isemon-{0}"
   },
+  "p.issue-in.c7173c89": {
+   "source": "Issue in {0}",
+   "text": "Issue in {0}"
+  },
+  "p.issue-of-project-type.f7dad0f0": {
+   "source": "Issue of project {0}, type {1}",
+   "text": "Issue of project {0}, type {1}"
+  },
   "p.it-carries-the-keys-are-put.2fb954e3": {
    "source": ": it carries {0}. The keys are put in place with it (the ones here now are kept beside them), so the passwords, the routers’ keys and the certificate in it open here; config.json is in it to read only and is not used.",
    "text": ": it carries {0}. The keys are put in place with it (the ones here now are kept beside them), so the passwords, the routers’ keys and the certificate in it open here; config.json is in it to read only and is not used."
@@ -41834,6 +43210,10 @@
    "source": "It looks like {0}",
    "text": "It looks like {0}"
   },
+  "p.it-must-last-min-first.ac4d8fc7": {
+   "source": "it must last {0} min first",
+   "text": "it must last {0} min first"
+  },
   "p.it-no-longer-confirms-it-is.2d7866e3": {
    "source": "It no longer confirms it is you. It stays on the device until you take it away there (Settings - Passwords).{0}",
    "text": "It no longer confirms it is you. It stays on the device until you take it away there (Settings - Passwords).{0}"
@@ -41869,6 +43249,10 @@
   "p.its-password-this-and-the-whole.7b783f5c": {
    "source": "Its password. This, and the whole address above, are the only settings kept in {0} rather than in the database - a database cannot hold the address of itself.",
    "text": "Its password. This, and the whole address above, are the only settings kept in {0} rather than in the database - a database cannot hold the address of itself."
+  },
+  "p.its-words-hold-never-sent.f0ea96c1": {
+   "source": "its words hold \"{0}\" - never sent",
+   "text": "its words hold \"{0}\" - never sent"
   },
   "p.job.40793196": {
    "source": "Job #{0}{1}",
@@ -42602,6 +43986,10 @@
    "source": "now: {0}",
    "text": "now: {0}"
   },
+  "p.now.ee9d3aa1": {
+   "source": "{0} now",
+   "text": "{0} now"
+  },
   "p.nowhere-known-yet.9d992c33": {
    "source": "Nowhere known yet.{0}",
    "text": "Nowhere known yet.{0}"
@@ -43130,6 +44518,10 @@
    "source": "· {0} quiet",
    "text": "· {0} quiet"
   },
+  "p.raised.e049fca6": {
+   "source": "raised {0}",
+   "text": "raised {0}"
+  },
   "p.ran-out-days-ago.a18d8f99": {
    "source": "ran out {0} days ago",
    "text": "ran out {0} days ago"
@@ -43262,6 +44654,14 @@
    "source": "{0} renewals and {1} deployments failed",
    "text": "{0} renewals and {1} deployments failed"
   },
+  "p.request-in-service-desk-request-type.42942cbc": {
+   "source": "Request in service desk {0}, request type {1}",
+   "text": "Request in service desk {0}, request type {1}"
+  },
+  "p.request-in-service-desk.4029ebed": {
+   "source": "Request in service desk {0}",
+   "text": "Request in service desk {0}"
+  },
   "p.requests-rate-limited-429.28fa4367": {
    "source": "{0} requests · {1} rate-limited (429)",
    "text": "{0} requests · {1} rate-limited (429)"
@@ -43342,6 +44742,14 @@
    "source": "{0} rule(s) · {1} permit · {2} deny",
    "text": "{0} rule(s) · {1} permit · {2} deny"
   },
+  "p.rule.a4a40bd6": {
+   "source": "rule: {0}",
+   "text": "rule: {0}"
+  },
+  "p.rule.bd88c3e4": {
+   "source": "Rule {0}",
+   "text": "Rule {0}"
+  },
   "p.run-out-within-days.419c8310": {
    "source": "Run out within {0} days",
    "text": "Run out within {0} days"
@@ -43421,6 +44829,14 @@
   "p.security-rating-score-critical-high-medium.b4f57916": {
    "source": "Security Rating{0}: score {1} — {2} critical, {3} high, {4} medium, {5} low, {6} passed.",
    "text": "Security Rating{0}: score {1} — {2} critical, {3} high, {4} medium, {5} low, {6} passed."
+  },
+  "p.seen-since.1f216949": {
+   "source": "seen since {0}",
+   "text": "seen since {0}"
+  },
+  "p.seen.63fb9d25": {
+   "source": "{0} seen{1}",
+   "text": "{0} seen{1}"
   },
   "p.selinux-refused-thing-s-since-isemon.c484f804": {
    "source": "SELinux refused {0} thing(s) since isemon's needs were put in",
@@ -44326,6 +45742,10 @@
    "source": "The router changes the source port of most of its connections ({0} changed, {1} kept): a peer cannot guess where to answer - strict or type 3 NAT, as consoles call it. Endpoint-independent NAT for this address (UDP), or UPnP, fixes it where fixed forwards cannot.",
    "text": "The router changes the source port of most of its connections ({0} changed, {1} kept): a peer cannot guess where to answer - strict or type 3 NAT, as consoles call it. Endpoint-independent NAT for this address (UDP), or UPnP, fixes it where fixed forwards cannot."
   },
+  "p.the-rule-leaves-it-out.bc1669e9": {
+   "source": "the rule \"{0}\" leaves it out",
+   "text": "the rule \"{0}\" leaves it out"
+  },
   "p.the-search-history-in-that-file.d3772a79": {
    "source": "the search history in that file: {0}",
    "text": "the search history in that file: {0}"
@@ -44369,6 +45789,10 @@
   "p.the-table-is-emptied-when-the.5cce409d": {
    "source": "The table is emptied when the firewall restarts{0}: set",
    "text": "The table is emptied when the firewall restarts{0}: set"
+  },
+  "p.the-test-ticket-was-raised.aeb5d42f": {
+   "source": "The test ticket {0} was raised.",
+   "text": "The test ticket {0} was raised."
   },
   "p.the-token-server-accepted-this-in.c9c270fe": {
    "source": "The token server accepted this, in these words: {0}",
@@ -44678,6 +46102,10 @@
    "source": "{0} translated connection(s), the last {1}",
    "text": "{0} translated connection(s), the last {1}"
   },
+  "p.tried-again-at.a998fd4f": {
+   "source": "Tried again at {0}.",
+   "text": "Tried again at {0}."
+  },
   "p.trying.054d281f": {
    "source": "Trying {0}",
    "text": "Trying {0}"
@@ -44825,6 +46253,10 @@
   "p.waiting.e6b3d051": {
    "source": "{0} waiting",
    "text": "{0} waiting"
+  },
+  "p.waits.b2e60349": {
+   "source": "Waits {0}",
+   "text": "Waits {0}"
   },
   "p.wants-it.05b1281e": {
    "source": "{0} wants it",
@@ -45628,6 +47060,10 @@
    "source": "How the ban finished: <b>ran out</b> means the clock reached the end on its own, and anything else is somebody having lifted it.",
    "text": "How the ban finished: <b>ran out</b> means the clock reached the end on its own, and anything else is somebody having lifted it."
   },
+  "r.howto-said-details-facts-link.6ed4bf02": {
+   "source": "{howto}<br><br>{said}<br><br>{details}<br><br>{facts}<br><br>{link}",
+   "text": "{howto}<br><br>{said}<br><br>{details}<br><br>{facts}<br><br>{link}"
+  },
   "r.http-proxy-example-cz-3128.81651b94": {
    "source": "<code>http://proxy.example.cz:3128</code>",
    "text": "<code>http://proxy.example.cz:3128</code>"
@@ -45999,6 +47435,14 @@
   "r.rsyslog-stops-taking-otp-s-lines.7c91c403": {
    "source": "rsyslog stops taking otp's lines over TLS, and isemon's certificate, its key, otp's authority and the authority made here are deleted from this machine. The plain input on 514 stays as it is.<br><br>Switch otp's nodes back to plain sending first, or their lines stop arriving. To use TLS again, set it up anew - a certificate made here again comes from a new authority, which has to be pasted into otp again.",
    "text": "rsyslog stops taking otp's lines over TLS, and isemon's certificate, its key, otp's authority and the authority made here are deleted from this machine. The plain input on 514 stays as it is.<br><br>Switch otp's nodes back to plain sending first, or their lines stop arriving. To use TLS again, set it up anew - a certificate made here again comes from a new authority, which has to be pasted into otp again."
+  },
+  "r.said-howto-facts-details-link.e782bd30": {
+   "source": "{said}<br><br>{howto}<br><br>{facts}<br><br>{details}<br><br>{link}",
+   "text": "{said}<br><br>{howto}<br><br>{facts}<br><br>{details}<br><br>{link}"
+  },
+  "r.said-link.349d94ac": {
+   "source": "{said}<br><br>{link}",
+   "text": "{said}<br><br>{link}"
   },
   "r.search-es-of-the-find-box.66d390c6": {
    "source": "• {0} search(es) of the find box<br>",
