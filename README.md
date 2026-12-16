@@ -372,6 +372,34 @@ working.
 
 ## Version
 
+1.10.386
+
+- **Helpdesk (Jira): what isemon sees wrong as tickets in Jira**
+  (docs/helpdesk-jira.md, test/fixes386_helpdesk.py) - after acme's
+  Settings → Helpdesk (Jira):
+  - A ticket in **Jira Service Management**, Cloud or Data Center - a request
+    of a service desk or an issue of a project - for each problem while it
+    lasts: commented while it lasts, commented and resolved when it has been
+    over for 30 minutes, the same ticket again when it comes back within a
+    day, found by its label (`isemon-…`) rather than raised twice.
+  - **Only the most severe kinds by default**: isemon stopped protecting (the
+    database shut or refusing writes, the ISE log not there or unreadable, the
+    firewall out of sync), an attack on the domain (a Security log cleared, an
+    account replicating the directory), a disk filling up. The rest of the
+    domain's incidents, the dashboard's certificate, the backups, SELinux and
+    the updates are there to be switched on.
+  - Floods held: 3 new tickets an hour and 10 a day, a storm of more than 4
+    in 10 minutes as one ticket, quiet hours, maintenance, words never sent,
+    a problem muted, rules that send a kind elsewhere.
+  - **Off by default, nothing sent until it is switched on** - and then first
+    the trial, which only says what it would raise. While it is off nothing at
+    all is asked or worked out.
+  - The token sealed as isemon's other passwords, never returned by the API,
+    never in the log, the events or a ticket. Through the proxy only where
+    its own switch, `proxy_helpdesk`, is on.
+  - Settings → **Helpdesk (Jira)** (a full administrator's, with its own
+    Save), `/api/helpdesk…`, `isemon --helpdesk` and `--helpdesk-try`.
+
 1.10.385
 
 - **The Spectro look, beside the Classic one** (docs/looks.md,

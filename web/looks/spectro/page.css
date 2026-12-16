@@ -6827,6 +6827,670 @@
 :where(html[data-look="spectro"]) .lk-compact .lk-says {
   font-size: 12px;
 }
+:where(html[data-look="spectro"]) .hd {
+  --hd-c: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-ic {
+  line-height: 0;
+}
+:where(html[data-look="spectro"]) .hd-loading {
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-hero {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(130% 150% at 0% 0%,color-mix(in srgb,var(--hd-m) 18%,transparent),transparent 55%),
+               radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%),var(--panel);
+  box-shadow: inset 4px 0 0 var(--hd-m),0 1px 2px color-mix(in oklch, var(--shadow) 20%, transparent),0 16px 40px -26px color-mix(in srgb,var(--hd-m) 60%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-hero.m-off {
+  --hd-m: var(--tx-mut);
+}
+:where(html[data-look="spectro"]) .hd-hero.m-trial {
+  --hd-m: var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-hero.m-live {
+  --hd-m: var(--ok);
+}
+:where(html[data-look="spectro"]) .hd-logo {
+  border-radius: 12px;
+  background: linear-gradient(145deg,color-mix(in srgb,var(--accent) 22%,var(--panel2)),var(--panel2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 8px 20px -10px var(--accent);
+}
+:where(html[data-look="spectro"]) .hd .hd-hero-t {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+:where(html[data-look="spectro"]) .hd-hero-s {
+  color: var(--tx-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+:where(html[data-look="spectro"]) .hd-pill {
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  border: 1px solid color-mix(in srgb,var(--hd-p) 35%,transparent);
+  color: var(--hd-p);
+  background: color-mix(in srgb,var(--hd-p) 12%,transparent);
+  text-decoration: none;
+}
+:where(html[data-look="spectro"]) .hd-pill.t-ok {
+  --hd-p: var(--ok);
+}
+:where(html[data-look="spectro"]) .hd-pill.t-warn {
+  --hd-p: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-pill.t-bad {
+  --hd-p: var(--crit);
+}
+:where(html[data-look="spectro"]) .hd-pill.t-info {
+  --hd-p: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-pill.t-violet {
+  --hd-p: var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-pill.t-dim {
+  --hd-p: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) a.hd-pill:hover {
+  text-decoration: underline;
+}
+:where(html[data-look="spectro"]) .hd-seg {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-segb {
+  border-radius: 12px;
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-segb:hover {
+  color: var(--tx);
+  background: color-mix(in srgb,var(--tx) 6%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-segb:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+:where(html[data-look="spectro"]) .hd-segb.on {
+  color: var(--tx);
+  background: var(--panel);
+  box-shadow: 0 1px 3px color-mix(in oklch, var(--shadow) 30%, transparent),inset 0 0 0 1px color-mix(in srgb,var(--info) 45%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-segb.on .hd-ic {
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-segw {
+  line-height: 1.25;
+}
+:where(html[data-look="spectro"]) .hd-segw b {
+  font-size: 13px;
+  font-weight: 650;
+}
+:where(html[data-look="spectro"]) .hd-segw small {
+  font-size: 10px;
+  color: var(--tx-mut);
+}
+:where(html[data-look="spectro"]) .hd-master .hd-segb[data-v="trial"].on {
+  box-shadow: 0 1px 3px color-mix(in oklch, var(--shadow) 30%, transparent),inset 0 0 0 1px color-mix(in srgb,var(--violet) 60%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-master .hd-segb[data-v="trial"].on .hd-ic {
+  color: var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-master .hd-segb[data-v="live"].on {
+  box-shadow: 0 1px 3px color-mix(in oklch, var(--shadow) 30%, transparent),inset 0 0 0 1px color-mix(in srgb,var(--ok) 60%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-master .hd-segb[data-v="live"].on .hd-ic {
+  color: var(--ok);
+}
+:where(html[data-look="spectro"]) .hd-tile {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg,color-mix(in srgb,var(--hd-t) 10%,var(--panel2)),var(--panel2) 70%);
+}
+:where(html[data-look="spectro"]) .hd-tile.t-ok {
+  --hd-t: var(--ok);
+}
+:where(html[data-look="spectro"]) .hd-tile.t-warn {
+  --hd-t: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-tile.t-bad {
+  --hd-t: var(--crit);
+}
+:where(html[data-look="spectro"]) .hd-tile.t-info {
+  --hd-t: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-tile.t-violet {
+  --hd-t: var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-tile.t-dim {
+  --hd-t: var(--tx-mut);
+}
+:where(html[data-look="spectro"]) .hd-tile-ic {
+  color: var(--hd-t);
+}
+:where(html[data-look="spectro"]) .hd-tile-v {
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+  line-height: 1.15;
+}
+:where(html[data-look="spectro"]) .hd-tile-l {
+  font-size: 12px;
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-alert {
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+:where(html[data-look="spectro"]) .hd-alert.bad {
+  background: var(--crit-bg);
+  border: 1px solid color-mix(in srgb,var(--crit) 35%,transparent);
+  color: var(--tx);
+}
+:where(html[data-look="spectro"]) .hd-alert.bad > .hd-ic {
+  color: var(--crit);
+}
+:where(html[data-look="spectro"]) .hd-alert.warn {
+  background: var(--warn-bg);
+  border: 1px solid color-mix(in srgb,var(--warn) 35%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-alert.warn > .hd-ic {
+  color: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-alert-s {
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-tabs {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+:where(html[data-look="spectro"]) .hd-tab {
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-tab:hover {
+  color: var(--tx);
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-tab:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+:where(html[data-look="spectro"]) .hd-tab.on {
+  color: var(--tx);
+  background: linear-gradient(180deg,color-mix(in srgb,var(--info) 16%,var(--panel2)),var(--panel2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--info) 40%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-tab.on .hd-ic {
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-tab-n {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 750;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-lede {
+  color: var(--tx-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+:where(html[data-look="spectro"]) .hd-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg,color-mix(in srgb,var(--hd-k,var(--info)) 5%,var(--panel)),var(--panel) 60%);
+  border-top: 3px solid color-mix(in srgb,var(--hd-k,var(--info)) 65%,var(--line));
+}
+:where(html[data-look="spectro"]) .hd-card.k-info {
+  --hd-k: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-card.k-ok {
+  --hd-k: var(--ok);
+}
+:where(html[data-look="spectro"]) .hd-card.k-warn {
+  --hd-k: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-card.k-violet {
+  --hd-k: var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-card-ic {
+  border-radius: 12px;
+  color: var(--hd-k,var(--info));
+  background: color-mix(in srgb,var(--hd-k,var(--info)) 14%,var(--panel2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--hd-k,var(--info)) 28%,transparent);
+}
+:where(html[data-look="spectro"]) .hd .hd-card-hw h3 {
+  font-size: 16px;
+  font-weight: 650;
+}
+:where(html[data-look="spectro"]) .hd-card-hw p {
+  line-height: 1.45;
+}
+:where(html[data-look="spectro"]) .hd .hd-f > label {
+  font-weight: 600;
+}
+:where(html[data-look="spectro"]) .hd-ta.bad {
+  border-color: var(--crit)!important;
+  box-shadow: 0 0 0 3px var(--crit-bg);
+}
+:where(html[data-look="spectro"]) .hd-adv {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-adv summary {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-adv[open] summary {
+  color: var(--tx);
+}
+:where(html[data-look="spectro"]) .hd-step {
+  border-radius: 12px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-step > div > span {
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-step-ic {
+  border-radius: 50%;
+}
+:where(html[data-look="spectro"]) .hd-step.ok {
+  border-color: color-mix(in srgb,var(--ok) 35%,var(--line));
+}
+:where(html[data-look="spectro"]) .hd-step.ok .hd-step-ic {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+:where(html[data-look="spectro"]) .hd-step.bad {
+  border-color: color-mix(in srgb,var(--crit) 40%,var(--line));
+}
+:where(html[data-look="spectro"]) .hd-step.bad .hd-step-ic {
+  color: var(--crit);
+  background: var(--crit-bg);
+}
+:where(html[data-look="spectro"]) .hd-fld {
+  border-radius: 6px;
+  background: var(--panel2);
+  font-size: 12px;
+}
+:where(html[data-look="spectro"]) .hd-fld code {
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-prob {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  border-left: 4px solid var(--hd-l);
+}
+:where(html[data-look="spectro"]) .hd-prob.lv-bad {
+  --hd-l: var(--crit);
+}
+:where(html[data-look="spectro"]) .hd-prob.lv-warn {
+  --hd-l: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-prob-ic {
+  border-radius: 12px;
+  color: var(--hd-l);
+  background: color-mix(in srgb,var(--hd-l) 13%,var(--panel));
+}
+:where(html[data-look="spectro"]) .hd-prob-t {
+  font-size: 13px;
+  line-height: 1.35;
+}
+:where(html[data-look="spectro"]) .hd-tk {
+  font-size: 12px;
+}
+:where(html[data-look="spectro"]) .hd-empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+:where(html[data-look="spectro"]) .hd-empty-ic {
+  border-radius: 50%;
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+:where(html[data-look="spectro"]) .hd-tkr {
+  border-radius: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-tkk {
+  font: 700 12px/1 var(--mono);
+  border-radius: 6px;
+  color: var(--on-solid);
+  text-decoration: none;
+  background: linear-gradient(135deg,var(--accent),var(--accent));
+  box-shadow: 0 4px 12px -6px var(--accent);
+}
+:where(html[data-look="spectro"]) .hd-tkw b {
+  font-size: 13px;
+}
+:where(html[data-look="spectro"]) .hd-cat {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+:where(html[data-look="spectro"]) .hd-cat.on {
+  border-color: color-mix(in srgb,var(--info) 40%,var(--line));
+  box-shadow: 0 10px 26px -18px color-mix(in srgb,var(--info) 70%,transparent);
+  background: linear-gradient(180deg,color-mix(in srgb,var(--info) 6%,var(--panel)),var(--panel) 60%);
+}
+:where(html[data-look="spectro"]) .hd-cat-ic {
+  border-radius: 12px;
+  color: var(--tx-dim);
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-cat.on .hd-cat-ic {
+  color: var(--info);
+  background: var(--info-bg);
+}
+:where(html[data-look="spectro"]) .hd-cat-hw b {
+  font-size: 13px;
+}
+:where(html[data-look="spectro"]) .hd-cat-s {
+  line-height: 1.45;
+}
+:where(html[data-look="spectro"]) .hd-cat-f {
+  border-top: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-mutedr {
+  border-radius: 6px;
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-chip {
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-chip:hover {
+  color: var(--tx);
+  border-color: color-mix(in srgb,var(--info) 40%,var(--line));
+}
+:where(html[data-look="spectro"]) .hd-chip.on {
+  color: var(--tx);
+  border-color: var(--info);
+  background: var(--info-bg);
+}
+:where(html[data-look="spectro"]) .hd-chip.on .hd-ic {
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-chip.mono {
+  font-family: var(--mono);
+}
+:where(html[data-look="spectro"]) .hd-route {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  border-left: 4px solid var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-route.skip {
+  border-left-color: var(--tx-mut);
+}
+:where(html[data-look="spectro"]) .hd-route-h {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-route-n {
+  border-radius: 6px;
+  font-weight: 750;
+  font-size: 12px;
+  color: var(--violet);
+  background: var(--violet-bg);
+}
+:where(html[data-look="spectro"]) .hd-route-name {
+  font-weight: 600;
+}
+:where(html[data-look="spectro"]) .hd-route-m + .hd-route-m {
+  border-left: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd .hd-route-m h4 {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--tx-mut);
+}
+:where(html[data-look="spectro"]) .hd .btn.ghost {
+  background: transparent;
+}
+:where(html[data-look="spectro"]) .hd-meter-b {
+  border-radius: 999px;
+  background: var(--panel2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+:where(html[data-look="spectro"]) .hd-meter-b span {
+  border-radius: 999px;
+}
+:where(html[data-look="spectro"]) .hd-meter-b span.ok {
+  background: linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 60%,var(--info)));
+}
+:where(html[data-look="spectro"]) .hd-meter-b span.warn {
+  background: var(--warn);
+}
+:where(html[data-look="spectro"]) .hd-meter-b span.bad {
+  background: var(--crit);
+}
+:where(html[data-look="spectro"]) .hd-ticket {
+  border-radius: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-ticket-h {
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-ticket-k {
+  font: 700 12px var(--mono);
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd .hd-ticket-t {
+  font-size: 16px;
+  line-height: 1.35;
+}
+:where(html[data-look="spectro"]) .hd-ticket-d {
+  font-size: 12px;
+  line-height: 1.55;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-logr {
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+:where(html[data-look="spectro"]) .hd-logr:last-child {
+  border-bottom: 0;
+}
+:where(html[data-look="spectro"]) .hd-log-t {
+  color: var(--tx-dim);
+  font-size: 12px;
+}
+:where(html[data-look="spectro"]) .hd-log-k {
+  color: var(--info);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+}
+@media (max-width: 720px) {
+  :where(html[data-look="spectro"]) .hd-route-m + .hd-route-m {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+:where(html[data-look="spectro"]) .hd-ltabs {
+  border-bottom: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-ltab {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--tx-dim);
+  border-bottom: 2px solid transparent;
+}
+:where(html[data-look="spectro"]) .hd-ltab:hover {
+  color: var(--tx);
+}
+:where(html[data-look="spectro"]) .hd-ltab.on {
+  color: var(--tx);
+  border-bottom-color: var(--violet);
+}
+:where(html[data-look="spectro"]) .hd-ltab:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+:where(html[data-look="spectro"]) .hd-count {
+  font-size: 10px;
+  color: var(--tx-mut);
+  font-variant-numeric: tabular-nums;
+}
+:where(html[data-look="spectro"]) .hd-count.over {
+  color: var(--crit);
+  font-weight: 700;
+}
+:where(html[data-look="spectro"]) .hd-desc {
+  line-height: 1.55;
+}
+:where(html[data-look="spectro"]) .hd-preset {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-preset:hover {
+  border-color: color-mix(in srgb,var(--violet) 50%,var(--line));
+}
+:where(html[data-look="spectro"]) .hd-preset:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+:where(html[data-look="spectro"]) .hd-preset b {
+  font-size: 13px;
+}
+:where(html[data-look="spectro"]) .hd-preset span {
+  font-size: 12px;
+  color: var(--tx-dim);
+  line-height: 1.35;
+}
+:where(html[data-look="spectro"]) .hd-ph {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-ph:hover {
+  border-color: color-mix(in srgb,var(--info) 45%,var(--line));
+  background: color-mix(in srgb,var(--info) 7%,var(--panel2));
+}
+:where(html[data-look="spectro"]) .hd-ph:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+:where(html[data-look="spectro"]) .hd-ph code {
+  font-size: 12px;
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd-ph span {
+  font-size: 12px;
+  color: var(--tx-dim);
+  line-height: 1.3;
+}
+:where(html[data-look="spectro"]) .hd-ticket-r {
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+:where(html[data-look="spectro"]) .hd-ticket-r a {
+  color: var(--info);
+}
+:where(html[data-look="spectro"]) .hd .hd-r-h {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx);
+}
+:where(html[data-look="spectro"]) .hd-r-hr {
+  border: 0;
+  border-top: 1px dashed var(--line);
+}
+:where(html[data-look="spectro"]) .hd-r-t {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+:where(html[data-look="spectro"]) .hd-r-t th {
+  font-weight: 600;
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-r-t td {
+  border-bottom: 1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+:where(html[data-look="spectro"]) .hd-r-code {
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+}
+:where(html[data-look="spectro"]) .hd-attbox {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel2);
+}
+:where(html[data-look="spectro"]) .hd-attbox summary {
+  font-size: 13px;
+}
+:where(html[data-look="spectro"]) .hd-attbox summary b {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+:where(html[data-look="spectro"]) .hd-att-l {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-radius: 999px;
+}
+:where(html[data-look="spectro"]) .hd-att-t {
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.5;
+  background: var(--bg);
+}
+:where(html[data-look="spectro"]) .hd-savebar {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 -8px 24px -18px color-mix(in oklch, var(--shadow) 60%, transparent);
+}
+:where(html[data-look="spectro"]) .hd-savebar .hd-save-w {
+  font-size: 13px;
+  color: var(--tx-dim);
+}
+:where(html[data-look="spectro"]) .hd-savebar.dirty {
+  border-color: color-mix(in srgb,var(--warn) 45%,var(--line));
+}
+:where(html[data-look="spectro"]) .hd-savebar.dirty .hd-save-w {
+  color: var(--warn);
+  font-weight: 600;
+}
+:where(html[data-look="spectro"]) .hd-savebar > .hd-ic {
+  color: var(--tx-mut);
+}
+:where(html[data-look="spectro"]) .hd-savebar.dirty > .hd-ic {
+  color: var(--warn);
+}
 
 html[data-look="spectro"] .rb-hero {
   border-left: 4px solid var(--line);

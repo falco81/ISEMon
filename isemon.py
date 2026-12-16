@@ -1035,6 +1035,8 @@ DEFAULTS = {
     'proxy_lists': 0,
     'proxy_geo': 0,
     'proxy_mac': 0,
+    # Jira of the helpdesk (1.10.386).
+    'proxy_helpdesk': 0,
     # On PostgreSQL, the firewall's lines, their counts and the domain's
     # events split into a part a day, so that a day that has aged goes in
     # one step. See `Storage.SPLIT`. Nothing on the other two engines.
@@ -65638,6 +65640,7 @@ class Daemon(object):
         'proxy': (0, 1), 'proxy_url': 'str', 'proxy_user': 'str', 'proxy_password': 'str',
         'proxy_no': 'str', 'proxy_upgrade': (0, 1), 'proxy_os': (0, 1), 'proxy_acme': (0, 1),
         'proxy_acme_dns': (0, 1), 'proxy_lists': (0, 1), 'proxy_geo': (0, 1), 'proxy_mac': (0, 1),
+        'proxy_helpdesk': (0, 1),
         'db_split': (0, 1), 'db_split_whole_days': (0, 1),
         'site_name': 'str', 'perf_meter': (0, 1), 'api_port': (1, 65535), 'debug': (0, 1),
         'ui_look': UI_LOOKS, 'ui_theme': UI_THEMES,
@@ -65987,6 +65990,7 @@ class Daemon(object):
         'proxy_lists': 'The public lists through it',
         'proxy_geo': 'The country database (GeoIP) through it',
         'proxy_mac': 'The register of network cards through it',
+        'proxy_helpdesk': 'The helpdesk (Jira) through it',
         'db_engine': 'Everything is kept in',
         'db_host': 'The database server is at',
         'db_port': 'On port',
@@ -67329,6 +67333,8 @@ class Daemon(object):
         'proxy_geo': 'GeoIP: the country database fetched from db-ip.com.',
         'proxy_mac': 'The makers of network cards (IEEE’s registers of MAC prefixes), fetched '
                      'from standards-oui.ieee.org.',
+        'proxy_helpdesk': 'Settings → Helpdesk (Jira): the tickets raised, commented and closed '
+                          'in Jira, and its Try it and Load from Jira.',
         'db_engine': 'A file on this machine, or a database server. The file needs nothing '
                      'installing and is the faster of the two; a server is for keeping this '
                      'somewhere it is backed up and watched with everything else. Another one '
@@ -72783,6 +72789,9 @@ class Daemon(object):
                 self.behind('web', self._web_pass)
                 # ...and the backups to other machines on their schedule (1.10.228).
                 self.behind('rbackup', lambda: rb_tick(self), 'the backups to other machines')
+                # ...and what is wrong as tickets in Jira (1.10.386): nothing at
+                # all, not even a look at what is wrong, while it is off.
+                self.behind('helpdesk', lambda: helpdesk_tick(self), 'the helpdesk (Jira)')
                 # ...and this machine said into the database it uses (1.10.277).
                 try:
                     db_node_beat(self.store)
@@ -75563,11 +75572,11 @@ class WebRoot(object):
 #
 # Switched off, nothing changes: what the service's environment says
 # (https_proxy, as docs/upgrades.md had it) still holds where it held.
-PROXY_USES = ('upgrade', 'os', 'acme', 'acme_dns', 'lists', 'geo', 'mac')
+PROXY_USES = ('upgrade', 'os', 'acme', 'acme_dns', 'lists', 'geo', 'mac', 'helpdesk')
 PROXY_USE_WORDS = {'upgrade': 'the new versions of isemon', 'os': 'the updates of the system',
                    'acme': 'the ACME CA', 'acme_dns': 'the DNS APIs of ACME',
                    'lists': 'the public lists', 'geo': 'the country database',
-                   'mac': 'the register of network cards'}
+                   'mac': 'the register of network cards', 'helpdesk': 'the helpdesk (Jira)'}
 
 
 def proxy_set():
@@ -82593,6 +82602,9 @@ def storage_alerts(store):
                     {'key': 'storage:' + p['key'], 'level': 'crit', 'title': p['title'],
                      'says': p['says'], 'pane': 'storage', 'steps': []}
                     for p in got.get('problems') or [] if p.get('level') == 'crit']
+                # ...and every one of them, the warnings too, for the
+                # helpdesk (1.10.386): the same look, not a second one.
+                STORE_ALERT['all'] = [dict(p) for p in got.get('problems') or []]
             except Exception as e:                  # noqa: BLE001
                 log('looking at the disks for the alerts: %s' % str(e)[:160], 'debug')
             finally:
@@ -82755,6 +82767,2256 @@ def alerts_now(daemon):
     order = {'crit': 0, 'warn': 1, 'info': 2}
     out.sort(key=lambda a: order.get(a.get('level'), 3))
     return out
+
+
+# ---------------------------------------------------------------------------
+# The helpdesk: what isemon sees wrong as tickets in Jira (1.10.386, after
+# acme's Settings -> Helpdesk (Jira), 1.0.152 - 1.0.195; docs/helpdesk-jira.md)
+# ---------------------------------------------------------------------------
+# What isemon itself sees wrong - it stopped protecting (the database, the ISE
+# log, the firewall out of sync), an attack on the domain, a disk filling up,
+# and as switched on the rest - becomes a ticket in Jira Service Management:
+# a customer request of a service desk (servicedeskapi) or a plain issue of a
+# project (api/2), on Jira Cloud or Data Center. One ticket a problem while it
+# lasts, a comment now and then that it is still there, a comment and a
+# transition when it has been over long enough; the same problem back soon is
+# the same ticket again.
+#
+# A helpdesk flooded with false alarms stops reading them, so every part of
+# that is a setting: which kinds go at all (only the worst by default), how
+# long one must last first, limits an hour and a day, a storm as one ticket,
+# quiet hours, maintenance, words never sent, a problem muted. Off by
+# default and nothing is sent until it is switched on - and the first time it
+# is, it is the trial: the whole of the logic runs and its log says what it
+# would raise, and Jira hears nothing.
+#
+# Everything is kept in meta (the settings in 'helpdesk:config' with the
+# token sealed, which problem has which ticket in 'helpdesk:state', the last
+# 400 actions in 'helpdesk:log'): it is backed up with the database and a
+# database put back carries on where it was - and every ticket carries a
+# label of its problem, so one made before the state was lost is found in
+# Jira rather than raised again. The work is a thread behind the daemon's
+# loop, at most once a minute (Daemon.run -> helpdesk_tick).
+HD_CONFIG_KEY = 'helpdesk:config'
+HD_STATE_KEY = 'helpdesk:state'
+HD_LOG_KEY = 'helpdesk:log'
+HD_LOG_MOST = 400
+HD_TICK_EVERY_S = 60
+HD_TICK = {'at': 0.0, 'busy': False}
+HD_LOCK = threading.Lock()
+HD_SPARING = {}
+HD_MASK = '•' * 8
+HD_LABEL = 'isemon'
+
+# The kinds of problem, by the start of the key helpdesk_problems gives it:
+# (id, title, what it is, icon, key prefixes, default {on, level, delay_min,
+# priority}). The owner's rule is that only the most severe go to Jira by
+# default - isemon no longer protecting, the domain being taken, a disk
+# about to fill - and everything else is there to be switched on by somebody
+# who wants it. The first that matches a key wins, so the attacks on the
+# domain come before the rest of what the domain says.
+HD_CATEGORIES = [
+    ('protection', 'isemon stopped protecting',
+     'The database is not open or refuses writes, the ISE log is not there or cannot be read, '
+     'the firewall is out of sync - nothing is banned until it is put right. The database '
+     'sooner: after 10 minutes at the most.', 'shield', ('db:', 'log:', 'router:'),
+     {'on': True, 'level': 'bad', 'delay_min': 15, 'priority': 'Highest'}),
+    ('domain_attack', 'An attack on the domain',
+     'A Security log of a domain controller was cleared, or an account that is no controller '
+     'asked to replicate the directory (every password at once).', 'flag',
+     ('win:cleared:', 'win:replication:'),
+     {'on': True, 'level': 'bad', 'delay_min': 0, 'priority': 'Highest'}),
+    ('disks', 'Disks', 'A disk filling up, logs that nothing rotates, logrotate refusing to run.',
+     'chart', ('disk:', 'storage:'),
+     {'on': True, 'level': 'bad', 'delay_min': 30, 'priority': 'High'}),
+    ('domain_watch', 'What the domain says',
+     'The other patterns of the domain controllers: a password spray, one account failing over '
+     'and over, lockouts, somebody put into a group that runs the domain, tickets in RC4.',
+     'people', ('win:',),
+     {'on': False, 'level': 'warn', 'delay_min': 60, 'priority': 'Medium'}),
+    ('certificate', 'The dashboard’s certificate',
+     'The certificate the dashboard answers with has run out, or runs out within 14 days.',
+     'lock', ('tls:',),
+     {'on': False, 'level': 'warn', 'delay_min': 60, 'priority': 'High'}),
+    ('backups', 'Backups', 'The last backup to another machine failed.', 'archive',
+     ('backup:',), {'on': False, 'level': 'bad', 'delay_min': 60, 'priority': 'High'}),
+    ('security', 'Security', 'SELinux refuses isemon something that can be put right.',
+     'shield', ('selinux:',),
+     {'on': False, 'level': 'warn', 'delay_min': 60, 'priority': 'Medium'}),
+    ('updates', 'Updates', 'The parts root installs are older than isemon, a step to do by '
+     'hand under Upgrades.', 'download', ('upgrade:', 'root-parts', 'todo:'),
+     {'on': False, 'level': 'warn', 'delay_min': 60, 'priority': 'Medium'}),
+    ('other', 'Anything else', 'What isemon sees wrong that is in none of the above.', 'bell', (),
+     {'on': False, 'level': 'bad', 'delay_min': 60, 'priority': 'Medium'}),
+]
+HD_CAT_IDS = [c[0] for c in HD_CATEGORIES]
+HD_CAT_BY_ID = {c[0]: c for c in HD_CATEGORIES}
+# Sooner than the category's own delay, for some of its keys: the database
+# shut is worse than a log not read yet, and is not waited on as long.
+HD_SOONER = {'db:': 10}
+HD_LEVELS = ('bad', 'warn')
+HD_PRIORITIES = ('Highest', 'High', 'Medium', 'Low', 'Lowest')
+HD_VARIANTS = ('cloud', 'dc')
+HD_AUTHS = ('basic', 'bearer')
+HD_HOWS = ('request', 'issue')
+HD_ON_RESOLVE = ('comment_transition', 'comment', 'nothing')
+HD_COMMENT_PUBLIC = ('internal', 'public')
+HD_LABEL_RE = re.compile(r'^[^\s]{1,100}\Z')
+HD_KEY_RE = re.compile(r'^[A-Z][A-Z0-9_]{0,49}\Z')
+HD_ID_RE = re.compile(r'^[0-9]{1,18}\Z')
+
+# What a ticket says in Czech, where it is written in Czech (or in both):
+# the words isemon puts in itself - the template's text is the person's own.
+HD_CS = {
+    'isemon stopped protecting': 'isemon přestal chránit',
+    'An attack on the domain': 'Útok na doménu',
+    'Disks': 'Disky',
+    'What the domain says': 'Co říká doména',
+    'The dashboard’s certificate': 'Certifikát dashboardu',
+    'Backups': 'Zálohy',
+    'Security': 'Zabezpečení',
+    'Updates': 'Aktualizace',
+    'Anything else': 'Cokoli dalšího',
+    'a fault': 'chyba', 'a warning': 'varování',
+    'Category': 'Kategorie', 'Level': 'Úroveň', 'Node': 'Uzel', 'Since': 'Od kdy',
+    'Lasts': 'Trvá', 'Site': 'Místo', 'isemon': 'isemon', 'Problem': 'Problém',
+    'The problem': 'Problém', 'What isemon knows of it': 'Co o něm isemon ví',
+    'What to do': 'Co dělat', 'Open in isemon:': 'Otevřít v isemonu:',
+    'Still there.': 'Stále trvá.', 'It is back.': 'Je to zpět.',
+    'It is over - isemon sees it no more.': 'Pominulo – isemon to už nevidí.',
+    '...and more': '...a další', '{0} problems at once': '{0} problémů najednou',
+    'More problems began together than the storm limit lets through one by one - often one '
+    'cause (a network, the database, a disk). They are listed here; this ticket is commented '
+    'when they are over.':
+        'Najednou začalo víc problémů, než limit bouře pustí jednotlivě – často jedna příčina '
+        '(síť, databáze, disk). Jsou vypsané zde; tiket se okomentuje, až pominou.',
+    'A test from isemon - it can be closed': 'Test z isemonu – lze uzavřít',
+    'isemon can raise tickets here. Nothing is wrong.':
+        'isemon sem umí zakládat tikety. Nic se neděje.',
+    'Who': 'Kdo', 'Domain': 'Doména', 'How many': 'Kolik', 'Newest': 'Nejnovější',
+    'What it is': 'Co to je', 'Mount': 'Připojení', 'Valid until': 'Platí do',
+    'Days left': 'Zbývá dní', 'Error': 'Chyba', 'Last run': 'Poslední běh',
+    'Start isemon again once the database is right: Settings - The database says what it '
+    'answers; the daemon’s log says why it refused.':
+        'Až bude databáze v pořádku, spusťte isemon znovu: Nastavení – Databáze ukazuje, co '
+        'odpovídá; log démona říká, proč odmítla.',
+    'Check that ISE still writes its log where isemon reads it, and that isemon may read it: '
+    'Settings - The ISE logs.':
+        'Zkontrolujte, že ISE stále zapisuje log tam, kde ho isemon čte, a že ho isemon smí '
+        'číst: Nastavení – Logy ISE.',
+    'The firewall does not carry what isemon bans: Settings - Reaching the firewall, Try it '
+    'and Sync now.':
+        'Firewall nenese to, co isemon zakazuje: Nastavení – Připojení k firewallu, Vyzkoušet '
+        'a Synchronizovat.',
+    'Find out who did it and from where: the Domain page, the card of the incident, lists '
+    'the events.':
+        'Zjistěte, kdo to udělal a odkud: stránka Doména, karta incidentu, vypíše události.',
+    'Free space on the disk: Settings - Disk and logs says what fills it and how to put it '
+    'right.':
+        'Uvolněte místo na disku: Nastavení – Disk a logy říká, co ho plní a jak to napravit.',
+    'Renew the certificate of the dashboard: Settings - Certificates and TLS, or Automatic '
+    'certificates.':
+        'Obnovte certifikát dashboardu: Nastavení – Certifikáty a TLS, nebo Automatické '
+        'certifikáty.',
+    'Check the destination and the last run: Settings - Backups.':
+        'Zkontrolujte cíl a poslední běh: Nastavení – Zálohy.',
+    'See Settings - SELinux.': 'Viz Nastavení – SELinux.',
+    'See Settings - Upgrades: what is to be done by hand.':
+        'Viz Nastavení – Upgrady: co je třeba udělat ručně.',
+    'Open isemon at the link below.': 'Otevřete isemon odkazem níže.',
+}
+
+HD_HOWTO = {
+    'protection': 'Start isemon again once the database is right: Settings - The database says '
+                  'what it answers; the daemon’s log says why it refused.',
+    'domain_attack': 'Find out who did it and from where: the Domain page, the card of the '
+                     'incident, lists the events.',
+    'domain_watch': 'Find out who did it and from where: the Domain page, the card of the '
+                    'incident, lists the events.',
+    'disks': 'Free space on the disk: Settings - Disk and logs says what fills it and how to put '
+             'it right.',
+    'certificate': 'Renew the certificate of the dashboard: Settings - Certificates and TLS, or '
+                   'Automatic certificates.',
+    'backups': 'Check the destination and the last run: Settings - Backups.',
+    'security': 'See Settings - SELinux.',
+    'updates': 'See Settings - Upgrades: what is to be done by hand.',
+    'other': 'Open isemon at the link below.',
+}
+# ...and for the two of isemon stopped protecting that are not the database.
+HD_HOWTO_KEY = {
+    'log:': 'Check that ISE still writes its log where isemon reads it, and that isemon may '
+            'read it: Settings - The ISE logs.',
+    'router:': 'The firewall does not carry what isemon bans: Settings - Reaching the firewall, '
+               'Try it and Sync now.',
+}
+
+
+def helpdesk_tr(lang, words):
+    """isemon's own words of a ticket in its language (English as it is)."""
+    if lang != 'cs':
+        return words
+    return HD_CS.get(words, words)
+
+
+def helpdesk_log_sparing(key, words, level='warn', every=3600):
+    """A line of the daemon's log said once in `every` seconds at most: a
+    Jira away for a night is one line an hour, not one a minute."""
+    now = time.time()
+    if now - HD_SPARING.get(key, 0) < every:
+        return
+    HD_SPARING[key] = now
+    log(words, level)
+
+
+def helpdesk_category_of(key):
+    k = str(key or '')
+    for cid, _t, _w, _i, prefixes, _d in HD_CATEGORIES:
+        for p in prefixes:
+            if k.startswith(p):
+                return cid
+    return 'other'
+
+
+def helpdesk_delay_of(cfg, key, cat):
+    """How long a problem must last before its ticket: its category's, or
+    sooner where HD_SOONER says so."""
+    d = int(((cfg.get('categories') or {}).get(cat) or {}).get('delay_min') or 0)
+    for p, most in HD_SOONER.items():
+        if str(key).startswith(p) and cat == helpdesk_category_of(p):
+            d = min(d, most)
+    return d
+
+
+# ---- the settings -----------------------------------------------------------
+def helpdesk_defaults():
+    cats = {}
+    for cid, _t, _w, _i, _p, d in HD_CATEGORIES:
+        cats[cid] = dict(d, repeat_h=0, resolve=True, labels=[])
+    return {
+        # Off; and the first time it is switched on, the trial (nothing sent).
+        'on': False, 'trial': True,
+        # the connection - through Settings -> Proxy where its switch for the
+        # helpdesk is on (proxy_helpdesk), as every other use of the proxy
+        'variant': 'cloud', 'url': '', 'auth': 'basic', 'user': '', 'token': '',
+        'verify_tls': True, 'ca_pem': '', 'timeout_s': 20,
+        # what is made
+        'how': 'request', 'servicedesk_id': '', 'request_type_id': '', 'on_behalf': '',
+        'participants': [], 'project_key': '', 'issue_type': 'Incident',
+        'priority_field': True, 'labels': [HD_LABEL], 'key_label': True, 'components': [],
+        'extra_fields': {}, 'assignee': '',
+        # the words
+        'lang': 'en', 'summary': '[isemon] {title}',
+        'description': '{said}\n\n{howto}\n\n{facts}\n\n{details}\n\n{link}',
+        'summary_cs': '[isemon] {title}',
+        'description_cs': '{said}\n\n{howto}\n\n{facts}\n\n{details}\n\n{link}',
+        'summary_both': 'first', 'format': 'plain', 'details': True,
+        # the log of the last day as an attachment of the ticket
+        'attach_log': True, 'attach_comments': False, 'attach_max_kb': 512,
+        'comment_public': 'internal',
+        # what is sent
+        'categories': cats, 'routes': [], 'exclude': [], 'muted': {},
+        # the floods: a few a day at the most, a storm as one
+        'per_hour': 3, 'per_day': 10, 'storm': 4, 'storm_window_min': 10,
+        'quiet': {'on': False, 'from': 22, 'to': 7, 'weekend': False, 'bad_through': True},
+        'repeat_h': 24, 'resolve_after_min': 30, 'on_resolve': 'comment_transition',
+        'resolve_transition': 'Resolve', 'resolution': '', 'reopen_h': 24,
+        'reopen_transition': '', 'leave_human_closed': True, 'dedupe': True,
+        'respect_maintenance': True, 'site_tag': '',
+    }
+
+
+def _hd_json(raw, default):
+    try:
+        got = json.loads(raw) if isinstance(raw, str) else raw
+    except ValueError:
+        return default
+    return got if isinstance(got, type(default)) else default
+
+
+def helpdesk_config_raw(store):
+    """The settings as kept (the token sealed) over the defaults."""
+    got = _hd_json(store.get_meta(HD_CONFIG_KEY) or '{}', {})
+    out = helpdesk_defaults()
+    for k, v in got.items():
+        if k == 'categories' and isinstance(v, dict):
+            for cid, c in v.items():
+                if cid in out['categories'] and isinstance(c, dict):
+                    out['categories'][cid].update(c)
+        elif k == 'quiet' and isinstance(v, dict):
+            out['quiet'].update(v)
+        elif k in out:
+            out[k] = v
+    return out
+
+
+def helpdesk_config(store):
+    """The settings with the token opened - for the work, never for a page."""
+    c = helpdesk_config_raw(store)
+    tok = c.get('token') or ''
+    if tok:
+        got = unseal_secret(tok)
+        c['token'] = got if isinstance(got, str) else ''
+    return c
+
+
+def helpdesk_public(store):
+    """The settings as the page and the command line see them: the token only
+    said to be there."""
+    c = helpdesk_config_raw(store)
+    c['token_set'] = bool(c.get('token'))
+    c['token'] = HD_MASK if c['token_set'] else ''
+    c['ca_set'] = bool(str(c.get('ca_pem') or '').strip())
+    return c
+
+
+def _hd_s(v, n=300):
+    return str(v if v is not None else '').strip()[:n]
+
+
+def _hd_int(v, what, lo, hi):
+    if isinstance(v, bool):
+        raise ValueError('%s is a number' % what)
+    try:
+        n = int(v)
+    except (TypeError, ValueError):
+        raise ValueError('%s is a number' % what)
+    if not lo <= n <= hi:
+        raise ValueError('%s is %d to %d' % (what, lo, hi))
+    return n
+
+
+def _hd_words(v, most=40, n=120):
+    if isinstance(v, str):
+        v = re.split(r'[\n,;]+', v)
+    if not isinstance(v, (list, tuple)):
+        raise ValueError('a list is expected')
+    out = []
+    for x in v:
+        x = _hd_s(x, n)
+        if x and x not in out:
+            out.append(x)
+    return out[:most]
+
+
+def _hd_labels(v):
+    out = _hd_words(v, 20, 100)
+    for x in out:
+        if not HD_LABEL_RE.match(x):
+            raise ValueError('a Jira label has no spaces: "%s"' % x[:60])
+    return out
+
+
+def helpdesk_clean(store, b):
+    """Settings sent by the page or the command line, checked and laid over
+    those kept: the form they are kept in (the token sealed; the mask sent
+    back keeps the token there was)."""
+    if not isinstance(b, dict):
+        raise ValueError('the settings are an object')
+    c = json.loads(json.dumps(helpdesk_config_raw(store)))
+    for k in ('on', 'trial', 'verify_tls', 'priority_field', 'key_label',
+              'leave_human_closed', 'dedupe', 'respect_maintenance'):
+        if k in b:
+            c[k] = bool(b[k])
+    if 'variant' in b:
+        if b['variant'] not in HD_VARIANTS:
+            raise ValueError('the Jira is cloud or dc (Data Center / Server)')
+        c['variant'] = b['variant']
+    if 'url' in b:
+        u = _hd_s(b['url'], 300).rstrip('/')
+        if u and not re.match(r'^https?://[^\s/?#]+(:\d+)?(/[^\s?#]*)?\Z', u):
+            raise ValueError('the address of Jira starts https:// - e.g. '
+                             'https://firm.atlassian.net or https://jira.firm.cz/jira')
+        c['url'] = u
+    if 'auth' in b:
+        if b['auth'] not in HD_AUTHS:
+            raise ValueError('signing in is basic (a user and an API token or password) or '
+                             'bearer (a personal access token)')
+        c['auth'] = b['auth']
+    if 'user' in b:
+        c['user'] = _hd_s(b['user'], 200)
+    if 'token' in b:
+        t = str(b['token'] or '')
+        if t and t != HD_MASK:
+            if any(ord(ch) < 32 for ch in t) or len(t) > 4000:
+                raise ValueError('the token has characters it cannot have')
+            try:
+                c['token'] = seal_secret(t.strip())
+            except OSError as e:
+                # Never kept in clear: a token that cannot be sealed is not kept.
+                raise ValueError('the token could not be sealed: %s'
+                                 % (getattr(e, 'strerror', None) or e))
+        elif not t:
+            c['token'] = ''
+    if 'ca_pem' in b:
+        pem = str(b['ca_pem'] or '').strip()
+        if pem and '-----BEGIN CERTIFICATE-----' not in pem:
+            raise ValueError('the CA is a PEM certificate (-----BEGIN CERTIFICATE-----)')
+        c['ca_pem'] = pem[:60000]
+    if 'timeout_s' in b:
+        c['timeout_s'] = _hd_int(b['timeout_s'], 'the timeout', 3, 120)
+    if 'how' in b:
+        if b['how'] not in HD_HOWS:
+            raise ValueError('a ticket is a service desk request or a Jira issue')
+        c['how'] = b['how']
+    for k in ('servicedesk_id', 'request_type_id'):
+        if k in b:
+            v = _hd_s(b[k], 20)
+            if v and not HD_ID_RE.match(v):
+                raise ValueError('%s is a number' % k.replace('_', ' '))
+            c[k] = v
+    if 'project_key' in b:
+        v = _hd_s(b['project_key'], 50).upper()
+        if v and not HD_KEY_RE.match(v):
+            raise ValueError('a project key is capital letters and digits (e.g. HD)')
+        c['project_key'] = v
+    for k, n in (('issue_type', 80), ('on_behalf', 200), ('assignee', 200),
+                 ('resolve_transition', 80), ('resolution', 80), ('reopen_transition', 80),
+                 ('site_tag', 40)):
+        if k in b:
+            c[k] = _hd_s(b[k], n)
+    if 'participants' in b:
+        c['participants'] = _hd_words(b['participants'], 20, 200)
+    if 'labels' in b:
+        c['labels'] = _hd_labels(b['labels'])
+    if 'components' in b:
+        c['components'] = _hd_words(b['components'], 10, 100)
+    if 'extra_fields' in b:
+        ef = b['extra_fields']
+        # The page's PHP relay hands an empty object on as an empty list
+        # (json_decode to an array and back): that is no fields, not an error.
+        if ef == []:
+            ef = {}
+        if isinstance(ef, str):
+            ef = ef.strip()
+            try:
+                ef = json.loads(ef) if ef else {}
+            except ValueError as e:
+                raise ValueError('the other fields are JSON - %s' % e)
+        if not isinstance(ef, dict):
+            raise ValueError('the other fields are a JSON object, e.g. {"customfield_10010": '
+                             '{"id": "10200"}}')
+        if len(json.dumps(ef)) > 20000:
+            raise ValueError('the other fields are too long')
+        c['extra_fields'] = ef
+    if 'lang' in b:
+        if b['lang'] not in ('cs', 'en', 'both'):
+            raise ValueError('the language is cs, en or both')
+        c['lang'] = b['lang']
+    for k in ('details', 'attach_log', 'attach_comments'):
+        if k in b:
+            c[k] = bool(b[k])
+    if 'format' in b:
+        if b['format'] not in ('plain', 'wiki'):
+            raise ValueError('the format is plain or wiki (Jira wiki markup)')
+        c['format'] = b['format']
+    if 'summary_both' in b:
+        if b['summary_both'] not in ('first', 'both'):
+            raise ValueError('the summary of both languages is first or both')
+        c['summary_both'] = b['summary_both']
+    if 'attach_max_kb' in b:
+        c['attach_max_kb'] = _hd_int(b['attach_max_kb'], 'the log at most', 16, 10240)
+    for k, n in (('summary', 250), ('description', 8000), ('summary_cs', 250),
+                 ('description_cs', 8000)):
+        if k in b:
+            v = str(b[k] or '').strip()
+            if not v:
+                raise ValueError('the %s cannot be empty' % k.replace('_cs', ' (Czech)'))
+            c[k] = v[:n]
+    if 'comment_public' in b:
+        if b['comment_public'] not in HD_COMMENT_PUBLIC:
+            raise ValueError('a comment is internal or public')
+        c['comment_public'] = b['comment_public']
+    if 'categories' in b:
+        cats = b['categories']
+        if not isinstance(cats, dict):
+            raise ValueError('the categories are an object')
+        for cid, one in cats.items():
+            if cid not in HD_CAT_BY_ID or not isinstance(one, dict):
+                raise ValueError('there is no category %s' % str(cid)[:40])
+            t = c['categories'][cid]
+            if 'on' in one:
+                t['on'] = bool(one['on'])
+            if 'level' in one:
+                if one['level'] not in HD_LEVELS:
+                    raise ValueError('the level is bad or warn')
+                t['level'] = one['level']
+            if 'delay_min' in one:
+                t['delay_min'] = _hd_int(one['delay_min'], 'the delay', 0, 43200)
+            if 'repeat_h' in one:
+                t['repeat_h'] = _hd_int(one['repeat_h'], 'the repeat', 0, 8760)
+            if 'priority' in one:
+                t['priority'] = _hd_s(one['priority'], 60)
+            if 'resolve' in one:
+                t['resolve'] = bool(one['resolve'])
+            if 'labels' in one:
+                t['labels'] = _hd_labels(one['labels'])
+    if 'routes' in b:
+        c['routes'] = _hd_routes(b['routes'])
+    if 'exclude' in b:
+        c['exclude'] = _hd_words(b['exclude'], 100, 200)
+    if 'muted' in b:
+        m = b['muted'] if b['muted'] != [] else {}      # an empty object, through PHP
+        if not isinstance(m, dict):
+            raise ValueError('the muted problems are an object {key: until}')
+        try:
+            c['muted'] = {str(k)[:300]: float(v or 0) for k, v in list(m.items())[:500]}
+        except (TypeError, ValueError):
+            raise ValueError('the muted problems are an object {key: until}')
+    for k, lo, hi in (('per_hour', 0, 1000), ('per_day', 0, 10000), ('storm', 0, 1000),
+                      ('storm_window_min', 1, 240), ('repeat_h', 0, 8760),
+                      ('resolve_after_min', 0, 10080), ('reopen_h', 0, 8760)):
+        if k in b:
+            c[k] = _hd_int(b[k], k.replace('_', ' '), lo, hi)
+    if 'on_resolve' in b:
+        if b['on_resolve'] not in HD_ON_RESOLVE:
+            raise ValueError('when it is over: comment_transition, comment or nothing')
+        c['on_resolve'] = b['on_resolve']
+    if 'quiet' in b:
+        q = b['quiet']
+        if not isinstance(q, dict):
+            raise ValueError('the quiet hours are an object')
+        for k in ('on', 'weekend', 'bad_through'):
+            if k in q:
+                c['quiet'][k] = bool(q[k])
+        for k in ('from', 'to'):
+            if k in q:
+                c['quiet'][k] = _hd_int(q[k], 'the hour', 0, 23)
+    # What it needs before it can be switched on.
+    if c['on']:
+        if not c['url']:
+            raise ValueError('the address of Jira is needed first')
+        if not c['token']:
+            raise ValueError('the token (or the password) is needed first')
+        if c['auth'] == 'basic' and not c['user']:
+            raise ValueError('signing in with a token as basic needs the user (on Jira Cloud '
+                             'the e-mail of the account)')
+        if c['how'] == 'request' and not (c['servicedesk_id'] and c['request_type_id']):
+            raise ValueError('a service desk request needs the service desk and its request '
+                             'type (Load from Jira)')
+        if c['how'] == 'issue' and not (c['project_key'] and c['issue_type']):
+            raise ValueError('a Jira issue needs the project and the issue type')
+    return c
+
+
+def _hd_routes(v):
+    if not isinstance(v, list):
+        raise ValueError('the routing is a list of rules')
+    out = []
+    for i, r in enumerate(v[:50]):
+        if not isinstance(r, dict):
+            raise ValueError('rule %d is an object' % (i + 1))
+        cats = [x for x in (r.get('categories') or []) if x in HD_CAT_BY_ID]
+        lv = r.get('level') or ''
+        if lv not in ('', 'bad', 'warn'):
+            raise ValueError('rule %d: the level is bad, warn or any' % (i + 1))
+        one = {'name': _hd_s(r.get('name'), 80) or ('Rule %d' % (i + 1)),
+               'on': r.get('on', True) is not False,
+               'categories': cats, 'level': lv, 'words': _hd_s(r.get('words'), 200),
+               'skip': bool(r.get('skip')),
+               'servicedesk_id': _hd_s(r.get('servicedesk_id'), 20),
+               'request_type_id': _hd_s(r.get('request_type_id'), 20),
+               'project_key': _hd_s(r.get('project_key'), 50).upper(),
+               'issue_type': _hd_s(r.get('issue_type'), 80),
+               'priority': _hd_s(r.get('priority'), 60),
+               'assignee': _hd_s(r.get('assignee'), 200),
+               'labels': _hd_labels(r.get('labels') or []),
+               'components': _hd_words(r.get('components') or [], 10, 100)}
+        for k in ('servicedesk_id', 'request_type_id'):
+            if one[k] and not HD_ID_RE.match(one[k]):
+                raise ValueError('rule %d: %s is a number' % (i + 1, k.replace('_', ' ')))
+        if one['project_key'] and not HD_KEY_RE.match(one['project_key']):
+            raise ValueError('rule %d: a project key is capital letters and digits' % (i + 1))
+        out.append(one)
+    return out
+
+
+def helpdesk_save(store, b, by):
+    c = helpdesk_clean(store, b)
+    store.set_meta(HD_CONFIG_KEY, json.dumps(c))
+    words = 'the helpdesk (Jira) settings were changed by %s - %s' % (
+        by, ('on' + (' in the trial (nothing is sent)' if c['trial'] else ''))
+        if c['on'] else 'off')
+    store.add_event('settings', words, 'info', who=by)
+    return helpdesk_public(store)
+
+
+# ---- the state and the log ----------------------------------------------------
+def helpdesk_state(store):
+    st = _hd_json(store.get_meta(HD_STATE_KEY) or '{}', {})
+    st.setdefault('tickets', {})      # key -> its ticket while it is open (or waits to close)
+    st.setdefault('closed', {})       # key -> {ticket, closed_at}: back within W hours
+    st.setdefault('made', [])         # when new tickets were raised (the limits)
+    st.setdefault('seen', {})         # key -> first seen (the delays)
+    st.setdefault('storms', [])       # when a storm ticket was raised
+    return st
+
+
+def _hd_save_state(store, st):
+    now = time.time()
+    st['made'] = [t for t in st.get('made', []) if now - float(t) < 86400][-20000:]
+    st['trial_made'] = [t for t in st.get('trial_made', []) if now - float(t) < 86400][-20000:]
+    st['storms'] = [t for t in st.get('storms', []) if now - float(t) < 86400][-200:]
+    st['closed'] = {k: v for k, v in st.get('closed', {}).items()
+                    if now - float((v or {}).get('closed_at') or 0) < 30 * 86400}
+    store.set_meta(HD_STATE_KEY, json.dumps(st))
+
+
+def helpdesk_log_rows(store, limit=200):
+    return _hd_json(store.get_meta(HD_LOG_KEY) or '[]', [])[:limit]
+
+
+def _hd_log(store, action, words, key='', ticket='', cat='', level='', url=''):
+    rows = _hd_json(store.get_meta(HD_LOG_KEY) or '[]', [])
+    rows.insert(0, {'ts': time.time(), 'action': action, 'key': key, 'ticket': ticket,
+                    'category': cat, 'level': level, 'words': str(words)[:600], 'url': url})
+    store.set_meta(HD_LOG_KEY, json.dumps(rows[:HD_LOG_MOST]))
+
+
+def helpdesk_scrub(text, token=''):
+    """Never in a ticket, its attachment, the log or an event: the token
+    itself, an Authorization header, a private key."""
+    t = str(text or '')
+    if token and len(token) >= 4:
+        t = t.replace(token, '***')
+    t = re.sub(r'(?i)(authorization:\s*)(bearer|basic)\s+\S+', r'\1\2 ***', t)
+    t = re.sub(r'-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----',
+               '-----(a private key, left out)-----', t, flags=re.S)
+    return t
+
+
+# ---- Jira itself ----------------------------------------------------------------
+class HdJiraError(Exception):
+    def __init__(self, words, status=0, retry_after=0, body=''):
+        Exception.__init__(self, words)
+        self.status = status
+        self.retry_after = retry_after
+        self.body = body
+
+
+def _hd_said(st, body, token=''):
+    """What Jira said, in a line: errorMessage(s), errors {field: words}."""
+    try:
+        d = json.loads(body or '{}')
+    except ValueError:
+        d = None
+    bits = []
+    if isinstance(d, dict):
+        if d.get('errorMessage'):
+            bits.append(str(d['errorMessage']))
+        for m in d.get('errorMessages') or []:
+            bits.append(str(m))
+        for k, m in (d.get('errors') or {}).items() if isinstance(d.get('errors'), dict) else ():
+            bits.append('%s: %s' % (k, m))
+        if d.get('message') and not bits:
+            bits.append(str(d['message']))
+    if not bits:
+        txt = re.sub(r'<[^>]+>', ' ', str(body or ''))
+        txt = ' '.join(txt.split())[:200]
+        if txt:
+            bits.append(txt)
+    words = helpdesk_scrub('; '.join(bits)[:500], token)
+    what = {400: 'refused (400)',
+            401: 'not signed in (401) - the user or the token is wrong, or the token ran out',
+            403: 'not allowed (403) - the account lacks a permission (or the CAPTCHA of Data '
+                 'Center after wrong passwords)',
+            404: 'not found (404) - it is not there, or the account may not see it',
+            409: 'in conflict (409)', 412: 'refused (412)',
+            429: 'too many requests (429) - Jira limits the rate'}.get(st, 'answered %s' % st)
+    return what + (' - ' + words if words else '')
+
+
+class HdJira(object):
+    """One Jira, Cloud or Data Center: the calls isemon makes and nothing else.
+    Through Settings -> Proxy where its switch for the helpdesk is on
+    (url_open 'helpdesk'), as every other way isemon reaches the web."""
+
+    def __init__(self, cfg):
+        self.c = cfg
+        self.base = str(cfg.get('url') or '').rstrip('/')
+        if not self.base:
+            raise HdJiraError('the address of Jira is not set')
+        self.calls = []
+
+    def _ctx(self):
+        if not self.base.startswith('https://'):
+            return None
+        ctx = ssl.create_default_context()
+        if not self.c.get('verify_tls', True):
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            return ctx
+        pem = str(self.c.get('ca_pem') or '').strip()
+        if pem:
+            ctx.load_verify_locations(cadata=pem)
+        return ctx
+
+    def _auth(self):
+        tok = str(self.c.get('token') or '')
+        if self.c.get('auth') == 'bearer':
+            return 'Bearer ' + tok
+        raw = ('%s:%s' % (self.c.get('user') or '', tok)).encode('utf-8')
+        return 'Basic ' + base64.b64encode(raw).decode('ascii')
+
+    def _open(self, req, timeout):
+        return url_open(req, 'helpdesk', timeout=timeout, context=self._ctx())
+
+    def _tok(self):
+        return str(self.c.get('token') or '')
+
+    def call(self, method, path, body=None, ok=(200, 201, 204), query=None):
+        url = self.base + path
+        if query:
+            url += '?' + urllib.parse.urlencode(query)
+        data = None if body is None else json.dumps(body).encode('utf-8')
+        req = urllib.request.Request(url, data=data, method=method)
+        req.add_header('Accept', 'application/json')
+        req.add_header('Authorization', self._auth())
+        req.add_header('User-Agent', 'isemon-helpdesk/1')
+        if data is not None:
+            req.add_header('Content-Type', 'application/json')
+        timeout = float(self.c.get('timeout_s') or 20)
+        t0 = time.time()
+        st, raw, rid = 0, b'', ''
+        try:
+            resp = self._open(req, timeout)
+            st = resp.status
+            rid = resp.headers.get('X-AREQUESTID') or ''
+            raw = resp.read(4 * 1024 * 1024)
+        except urllib.error.HTTPError as e:
+            st = e.code
+            rid = (e.headers.get('X-AREQUESTID') if e.headers else '') or ''
+            try:
+                raw = e.read(1024 * 1024)
+            except Exception:                           # noqa: BLE001
+                raw = b''
+            try:
+                ra = int(float((e.headers or {}).get('Retry-After') or 0))
+            except (TypeError, ValueError):
+                ra = 0
+            self.calls.append({'method': method, 'path': path, 'status': st,
+                               'ms': int(1000 * (time.time() - t0)), 'id': rid})
+            if st not in ok:
+                text = raw.decode('utf-8', 'replace')
+                raise HdJiraError(_hd_said(st, text, self._tok()), st, ra,
+                                  helpdesk_scrub(text[:2000], self._tok()))
+        except (urllib.error.URLError, OSError, ssl.SSLError) as e:
+            why = getattr(e, 'reason', None) or e
+            self.calls.append({'method': method, 'path': path, 'status': 0,
+                               'ms': int(1000 * (time.time() - t0)), 'id': ''})
+            raise HdJiraError('Jira could not be reached (%s): %s' % (
+                urllib.parse.urlsplit(self.base).hostname, why))
+        else:
+            self.calls.append({'method': method, 'path': path, 'status': st,
+                               'ms': int(1000 * (time.time() - t0)), 'id': rid})
+        if st not in ok:
+            raise HdJiraError(_hd_said(st, raw.decode('utf-8', 'replace'), self._tok()), st)
+        if not raw:
+            return {}
+        try:
+            return json.loads(raw.decode('utf-8'))
+        except ValueError:
+            raise HdJiraError('Jira answered with something that is not JSON - is %s its '
+                              'address (with its context path on Data Center)?' % self.base, st)
+
+    # -- what it is
+    def server_info(self):
+        return self.call('GET', '/rest/api/2/serverInfo')
+
+    def myself(self):
+        return self.call('GET', '/rest/api/2/myself')
+
+    def service_desks(self):
+        out, start = [], 0
+        while True:
+            d = self.call('GET', '/rest/servicedeskapi/servicedesk',
+                          query={'start': start, 'limit': 50})
+            vals = d.get('values') or []
+            out += [{'id': str(v.get('id')), 'key': v.get('projectKey') or '',
+                     'name': v.get('projectName') or ''} for v in vals]
+            if d.get('isLastPage', True) or not vals or len(out) > 500:
+                return out
+            start += len(vals)
+
+    def request_types(self, sd):
+        out, start = [], 0
+        while True:
+            d = self.call('GET', '/rest/servicedeskapi/servicedesk/%s/requesttype'
+                          % urllib.parse.quote(str(sd), safe=''),
+                          query={'start': start, 'limit': 50})
+            vals = d.get('values') or []
+            out += [{'id': str(v.get('id')), 'name': v.get('name') or '',
+                     'about': v.get('description') or ''} for v in vals]
+            if d.get('isLastPage', True) or not vals or len(out) > 500:
+                return out
+            start += len(vals)
+
+    def request_fields(self, sd, rt):
+        d = self.call('GET', '/rest/servicedeskapi/servicedesk/%s/requesttype/%s/field' % (
+            urllib.parse.quote(str(sd), safe=''), urllib.parse.quote(str(rt), safe='')))
+        return [{'id': f.get('fieldId'), 'name': f.get('name') or '',
+                 'required': bool(f.get('required')),
+                 'values': [{'id': str(v.get('value')), 'name': v.get('label') or ''}
+                            for v in (f.get('validValues') or [])][:50]}
+                for f in d.get('requestTypeFields') or []]
+
+    def projects(self):
+        d = self.call('GET', '/rest/api/2/project')
+        return [{'key': p.get('key'), 'name': p.get('name') or '', 'id': str(p.get('id'))}
+                for p in (d if isinstance(d, list) else [])][:500]
+
+    def issue_types(self, project):
+        try:
+            d = self.call('GET', '/rest/api/2/project/%s' % urllib.parse.quote(project, safe=''))
+            got = d.get('issueTypes') or []
+        except HdJiraError:
+            got = self.call('GET', '/rest/api/2/issuetype') or []
+        return [{'id': str(t.get('id')), 'name': t.get('name') or ''}
+                for t in got if not t.get('subtask')][:200]
+
+    def priorities(self):
+        d = self.call('GET', '/rest/api/2/priority')
+        return [{'id': str(p.get('id')), 'name': p.get('name') or ''}
+                for p in (d if isinstance(d, list) else [])][:50]
+
+    # -- tickets
+    def create(self, t):
+        """{how, sd, rt, project, issue_type, summary, description, priority,
+        labels, components, assignee, on_behalf, participants, extra} -> {key,
+        id, url}."""
+        if t['how'] == 'request':
+            fv = {'summary': t['summary'], 'description': t['description']}
+            if t.get('priority') and self.c.get('priority_field', True):
+                fv['priority'] = {'name': t['priority']}
+            if t.get('labels'):
+                fv['labels'] = t['labels']
+            if t.get('components'):
+                fv['components'] = [{'name': n} for n in t['components']]
+            fv.update(t.get('extra') or {})
+            body = {'serviceDeskId': t['sd'], 'requestTypeId': t['rt'],
+                    'requestFieldValues': fv}
+            if t.get('on_behalf'):
+                body['raiseOnBehalfOf'] = t['on_behalf']
+            if t.get('participants'):
+                body['requestParticipants'] = t['participants']
+            try:
+                d = self.call('POST', '/rest/servicedeskapi/request', body)
+            except HdJiraError as e:
+                # A request type with no priority, labels or components on its
+                # form refuses the whole request: once more without them, and
+                # they are put on the issue after, where the account may.
+                drop = [k for k in ('priority', 'labels', 'components') if k in fv]
+                if e.status != 400 or not drop:
+                    raise
+                for k in drop:
+                    fv.pop(k, None)
+                d = self.call('POST', '/rest/servicedeskapi/request', body)
+                self._after(d.get('issueKey'), t, drop)
+            key = d.get('issueKey') or ''
+            web = ((d.get('_links') or {}).get('web') or '') or self.browse(key)
+            if t.get('assignee'):
+                self._assign(key, t['assignee'])
+            return {'key': key, 'id': str(d.get('issueId') or ''), 'url': web}
+        fields = {'project': {'key': t['project']}, 'summary': t['summary'],
+                  'description': t['description']}
+        it = str(t.get('issue_type') or 'Task')
+        fields['issuetype'] = {'id': it} if HD_ID_RE.match(it) else {'name': it}
+        if t.get('priority') and self.c.get('priority_field', True):
+            fields['priority'] = {'name': t['priority']}
+        if t.get('labels'):
+            fields['labels'] = t['labels']
+        if t.get('components'):
+            fields['components'] = [{'name': n} for n in t['components']]
+        if t.get('assignee'):
+            fields['assignee'] = self._who(t['assignee'])
+        fields.update(t.get('extra') or {})
+        try:
+            d = self.call('POST', '/rest/api/2/issue', {'fields': fields})
+        except HdJiraError as e:
+            drop = [k for k in ('priority', 'components', 'assignee') if k in fields]
+            if e.status != 400 or not drop or not any(k in str(e) for k in drop):
+                raise
+            for k in drop:
+                if k in str(e):
+                    fields.pop(k, None)
+            d = self.call('POST', '/rest/api/2/issue', {'fields': fields})
+        key = d.get('key') or ''
+        return {'key': key, 'id': str(d.get('id') or ''), 'url': self.browse(key)}
+
+    def _who(self, who):
+        # Cloud knows people by accountId only (GDPR); Data Center by name.
+        if self.c.get('variant') == 'cloud':
+            return {'accountId': str(who)}
+        return {'name': str(who)}
+
+    def _assign(self, key, who):
+        try:
+            self.call('PUT', '/rest/api/2/issue/%s/assignee' % key, self._who(who))
+        except HdJiraError as e:
+            helpdesk_log_sparing('hd-assign', 'the helpdesk: %s could not be assigned: %s'
+                                 % (key, e), 'warn')
+
+    def _after(self, key, t, what):
+        """Priority, labels, components put on an issue made from a request
+        whose form has no such fields - where the account may edit it."""
+        if not key:
+            return
+        upd = {}
+        if 'priority' in what and t.get('priority'):
+            upd.setdefault('fields', {})['priority'] = {'name': t['priority']}
+        if 'labels' in what and t.get('labels'):
+            upd.setdefault('update', {})['labels'] = [{'add': x} for x in t['labels']]
+        if 'components' in what and t.get('components'):
+            upd.setdefault('update', {})['components'] = [{'add': {'name': n}}
+                                                          for n in t['components']]
+        if not upd:
+            return
+        try:
+            self.call('PUT', '/rest/api/2/issue/%s' % key, upd)
+        except HdJiraError as e:
+            helpdesk_log_sparing('hd-after', 'the helpdesk: %s keeps no %s (%s)' % (
+                key, ', '.join(what), e), 'info')
+
+    def upload(self, path, name, data):
+        """A multipart POST of one file (X-Atlassian-Token: no-check)."""
+        bound = '----isemon%s' % hashlib.sha256(data[:4096] + name.encode()).hexdigest()[:24]
+        body = b''.join([
+            b'--' + bound.encode() + b'\r\n',
+            ('Content-Disposition: form-data; name="file"; filename="%s"\r\n' % name).encode(),
+            b'Content-Type: text/plain; charset=utf-8\r\n\r\n', data, b'\r\n',
+            b'--' + bound.encode() + b'--\r\n'])
+        req = urllib.request.Request(self.base + path, data=body, method='POST')
+        req.add_header('Accept', 'application/json')
+        req.add_header('Authorization', self._auth())
+        req.add_header('X-Atlassian-Token', 'no-check')
+        req.add_header('Content-Type', 'multipart/form-data; boundary=%s' % bound)
+        t0 = time.time()
+        try:
+            resp = self._open(req, float(self.c.get('timeout_s') or 20) * 3)
+            st, raw = resp.status, resp.read(1024 * 1024)
+        except urllib.error.HTTPError as e:
+            st, raw = e.code, (e.read(65536) if hasattr(e, 'read') else b'')
+        except (urllib.error.URLError, OSError, ssl.SSLError) as e:
+            raise HdJiraError('Jira could not be reached: %s' % (getattr(e, 'reason', None) or e))
+        self.calls.append({'method': 'POST', 'path': path, 'status': st,
+                           'ms': int(1000 * (time.time() - t0)), 'id': ''})
+        if st not in (200, 201):
+            raise HdJiraError(_hd_said(st, raw.decode('utf-8', 'replace'), self._tok()), st)
+        try:
+            return json.loads(raw.decode('utf-8') or '{}')
+        except ValueError:
+            return {}
+
+    def attach(self, key, name, data, how, sd=''):
+        """A file on a ticket: a request's through the service desk (a
+        temporary file, then the attachment), else - or where that is
+        refused - on the issue."""
+        if how == 'request' and sd:
+            try:
+                d = self.upload('/rest/servicedeskapi/servicedesk/%s/attachTemporaryFile' % sd,
+                                name, data)
+                ids = [x.get('temporaryAttachmentId') for x in
+                       (d.get('temporaryAttachments') or []) if x.get('temporaryAttachmentId')]
+                if ids:
+                    self.call('POST', '/rest/servicedeskapi/request/%s/attachment' % key,
+                              {'temporaryAttachmentIds': ids,
+                               'public': self.c.get('comment_public') == 'public'})
+                    return True
+            except HdJiraError as e:
+                if e.status not in (400, 403, 404, 415):
+                    raise
+        self.upload('/rest/api/2/issue/%s/attachments' % key, name, data)
+        return True
+
+    def browse(self, key):
+        return '%s/browse/%s' % (self.base, key) if key else ''
+
+    def comment(self, key, words, how):
+        public = self.c.get('comment_public') == 'public'
+        if how == 'request':
+            try:
+                return self.call('POST', '/rest/servicedeskapi/request/%s/comment' % key,
+                                 {'body': words, 'public': public})
+            except HdJiraError as e:
+                if e.status not in (400, 403, 404):
+                    raise
+        return self.call('POST', '/rest/api/2/issue/%s/comment' % key, {'body': words})
+
+    def status(self, key):
+        """{name, done} of an issue - done: its status is in the category Done."""
+        d = self.call('GET', '/rest/api/2/issue/%s' % key, query={'fields': 'status'})
+        s = ((d.get('fields') or {}).get('status') or {})
+        cat = ((s.get('statusCategory') or {}).get('key') or '')
+        return {'name': s.get('name') or '', 'done': cat == 'done'}
+
+    def transition(self, key, name, resolution=''):
+        """The transition named (its name, the status it goes to, or its
+        number) - False where the issue has none such now."""
+        if not name:
+            return False
+        d = self.call('GET', '/rest/api/2/issue/%s/transitions' % key)
+        want = str(name).strip().lower()
+        tid = None
+        for t in d.get('transitions') or []:
+            if str(t.get('id')) == want or str(t.get('name') or '').strip().lower() == want or \
+                    str(((t.get('to') or {}).get('name') or '')).strip().lower() == want:
+                tid = str(t.get('id'))
+                break
+        if not tid:
+            return False
+        body = {'transition': {'id': tid}}
+        if resolution:
+            body['fields'] = {'resolution': {'name': resolution}}
+        try:
+            self.call('POST', '/rest/api/2/issue/%s/transitions' % key, body)
+        except HdJiraError as e:
+            # A screen with no resolution on it refuses one: moved without it.
+            if not resolution or e.status != 400:
+                raise
+            self.call('POST', '/rest/api/2/issue/%s/transitions' % key,
+                      {'transition': {'id': tid}})
+        return True
+
+    def find_open(self, label):
+        """The key of an open issue with this label, or ''. Cloud has only
+        the new search (/rest/api/3/search/jql); Data Center the old one."""
+        jql = 'labels = "%s" AND statusCategory != Done ORDER BY created DESC' % label
+        path = '/rest/api/3/search/jql' if self.c.get('variant') == 'cloud' \
+            else '/rest/api/2/search'
+        d = self.call('GET', path, query={'jql': jql, 'fields': 'status', 'maxResults': 1})
+        got = d.get('issues') or []
+        return str(got[0].get('key') or '') if got else ''
+
+
+# ---- a problem as a ticket --------------------------------------------------------
+def helpdesk_key_label(key, cfg=None):
+    """The label of a problem (dedupe): isemon-<12 hex of the key>, with the
+    site's tag, so two installations raising into one Jira never take each
+    other's tickets."""
+    tag = re.sub(r'[^a-z0-9]+', '-', str((cfg or {}).get('site_tag') or '').lower()).strip('-')
+    h = hashlib.sha256(('%s|%s' % (tag, key)).encode('utf-8')).hexdigest()[:12]
+    return '%s-%s%s' % (HD_LABEL, tag + '-' if tag else '', h)
+
+
+def helpdesk_route_of(cfg, p):
+    """The first rule that matches the problem - None: the general settings."""
+    words = ('%s %s %s' % (p.get('title'), p.get('said'), p.get('key'))).lower()
+    for r in cfg.get('routes') or []:
+        if not r.get('on', True):
+            continue
+        if r.get('categories') and p['category'] not in r['categories']:
+            continue
+        if r.get('level') and p['level'] != r['level']:
+            continue
+        if r.get('words') and str(r['words']).lower() not in words:
+            continue
+        return r
+    return None
+
+
+def _hd_fill(tpl, v):
+    out = str(tpl)
+    for k, val in v.items():
+        out = out.replace('{%s}' % k, str(val))
+    return out
+
+
+def helpdesk_site():
+    return str(CONFIG.get('site_name') or socket.gethostname())
+
+
+def helpdesk_link():
+    """The dashboard's address where isemon knows it - the name of its
+    certificate by ACME, the one people type - else nothing: a guessed
+    address in a ticket sends the helpdesk nowhere."""
+    name = str(CONFIG.get('acme_name') or '').strip()
+    return ('https://%s/' % name) if name else ''
+
+
+def _hd_when(ts):
+    try:
+        return time.strftime('%Y-%m-%d %H:%M', time.localtime(float(ts))) if ts else '-'
+    except (TypeError, ValueError):
+        return '-'
+
+
+def helpdesk_context(key, lang, p=None):
+    """What is known around a problem, for whoever has to put it right:
+    {details: [(label, value)], howto}. isemon's own problems carry their
+    facts with them (helpdesk_problems: `facts`)."""
+    cat = helpdesk_category_of(key)
+    how = HD_HOWTO.get(cat, HD_HOWTO['other'])
+    for prefix, words in HD_HOWTO_KEY.items():
+        if str(key).startswith(prefix):
+            how = words
+    rows = [(helpdesk_tr(lang, a), helpdesk_scrub(b)) for a, b in ((p or {}).get('facts') or [])
+            if b not in (None, '')]
+    return {'details': rows, 'howto': helpdesk_tr(lang, how)}
+
+
+def _hd_events_near(store, most=80):
+    """The warnings and faults of the last day, for the log attached."""
+    try:
+        rows = store.db.execute("SELECT ts, kind, level, detail FROM events WHERE ts > ? AND "
+                                "level IN ('warn', 'error') ORDER BY id DESC LIMIT ?",
+                                (time.time() - 86400, int(most))).fetchall()
+    except Exception:                                   # noqa: BLE001
+        return []
+    return ['%s %-5s %-12s %s' % (time.strftime('%m-%d %H:%M:%S', time.localtime(float(r['ts']))),
+                                  r['level'] or '', (r['kind'] or '')[:12],
+                                  helpdesk_scrub(' '.join(str(r['detail'] or '').split()))[:400])
+            for r in reversed(rows)]
+
+
+def _hd_langs(cfg):
+    """The languages of a ticket: [(lang, summary template, description
+    template)] - two for both, Czech first."""
+    lg = cfg.get('lang') or 'en'
+    cs = ('cs', cfg.get('summary_cs') or cfg['summary'],
+          cfg.get('description_cs') or cfg['description'])
+    en = ('en', cfg['summary'], cfg['description'])
+    if lg == 'both':
+        return [cs, en]
+    return [cs] if lg == 'cs' else [en]
+
+
+def helpdesk_say_in(cfg, words):
+    """A sentence of isemon's own (a comment) in the ticket's language(s)."""
+    got = [helpdesk_tr(lg, words) for lg, _s, _d in _hd_langs(cfg)]
+    return got[0] if len(got) == 1 or got[0] == got[1] else '%s\n%s' % (got[0], got[1])
+
+
+def _hd_table(rows, wiki):
+    rows = [(a, b) for a, b in rows if b not in (None, '')]
+    if not rows:
+        return ''
+    if wiki:
+        return '\n'.join('||%s|%s|' % (a, str(b).replace('|', '/').replace('\n', ' '))
+                         for a, b in rows)
+    w = min(24, max(len(a) for a, _b in rows))
+    return '\n'.join('%s %s' % ((a + ':').ljust(w + 1), b) for a, b in rows)
+
+
+def _hd_fill_lang(cfg, p, lg, tpl_sum, tpl_desc, route, ctx, wiki):
+    cat = HD_CAT_BY_ID[p['category']]
+    base = helpdesk_link()
+    link = (base + '#settings/' + str(p.get('pane') or 'helpdesk')) if base else ''
+    level_words = helpdesk_tr(lg, 'a fault') if p['level'] == 'bad' else \
+        helpdesk_tr(lg, 'a warning')
+    since = float(p.get('since') or time.time())
+    dur = max(0, int(time.time() - since))
+    dur_words = ('%d h %d min' % (dur // 3600, dur % 3600 // 60)) if dur >= 3600 else \
+        '%d min' % (dur // 60)
+    facts = _hd_table([(helpdesk_tr(lg, 'Category'), helpdesk_tr(lg, cat[1])),
+                       (helpdesk_tr(lg, 'Level'), level_words),
+                       (helpdesk_tr(lg, 'Node'), p.get('node') or '-'),
+                       (helpdesk_tr(lg, 'Since'), _hd_when(since)),
+                       (helpdesk_tr(lg, 'Lasts'), dur_words),
+                       (helpdesk_tr(lg, 'Site'), helpdesk_site()),
+                       (helpdesk_tr(lg, 'isemon'), __version__),
+                       (helpdesk_tr(lg, 'Problem'), p['key'])], wiki)
+    c = ctx or {}
+    det = _hd_table(c.get('details') or [], wiki)
+    hd = (lambda t: 'h4. %s\n' % t) if wiki else (lambda t: '%s:\n' % t)
+    title = helpdesk_scrub(p.get('title') or p['key'])
+    said = helpdesk_scrub(p.get('said') or '') if p.get('said') else title
+    open_words = helpdesk_tr(lg, 'Open in isemon:')
+    v = {'title': title, 'said': said, 'node': p.get('node') or '-', 'level': level_words,
+         'category': helpdesk_tr(lg, cat[1]), 'key': p['key'],
+         'facts': (hd(helpdesk_tr(lg, 'The problem')) + facts) if facts else '',
+         'details': (hd(helpdesk_tr(lg, 'What isemon knows of it')) + det) if det else '',
+         'howto': (hd(helpdesk_tr(lg, 'What to do')) + c.get('howto', ''))
+         if c.get('howto') else '',
+         'link': (open_words + ' ' + link) if link else '', 'url': link,
+         'since': _hd_when(since), 'duration': dur_words, 'site': helpdesk_site(),
+         'version': __version__, 'route': (route or {}).get('name') or ''}
+    summary = ' '.join(_hd_fill(tpl_sum, v).split())
+    desc = _hd_fill(tpl_desc, v)
+    desc = re.sub(r'\n{3,}', '\n\n', desc).strip()
+    return summary, desc
+
+
+def helpdesk_attachment(store, cfg, p, tk):
+    """The log of a problem as a text file: what the ticket says, what is
+    known of it, and the warnings and faults of the last day."""
+    out = ['isemon - %s' % tk['summary'], '=' * 72, '',
+           'Problem: %s' % p['key'], 'Site: %s' % helpdesk_site(),
+           'Made: %s' % _hd_when(time.time()), '', tk['description'], '']
+    ev = _hd_events_near(store)
+    if ev:
+        out += ['-' * 72, 'Warnings and faults of the last 24 h', '-' * 72] + ev
+    data = helpdesk_scrub('\n'.join(out), cfg.get('token') or '').encode('utf-8')
+    most = int(cfg.get('attach_max_kb') or 512) * 1024
+    if len(data) > most:
+        data = data[:most] + b'\n... (cut at %d kB)\n' % (most // 1024)
+    name = 'isemon-%s-%s.log' % (re.sub(r'[^A-Za-z0-9]+', '-', p['key']).strip('-')[:60],
+                                 time.strftime('%Y%m%d-%H%M'))
+    return name, data
+
+
+def helpdesk_ticket(cfg, p, route=None):
+    """What the ticket of a problem says and where it goes - in its language
+    or in both."""
+    cc = cfg['categories'][p['category']]
+    r = route or {}
+    wiki = cfg.get('format') == 'wiki'
+    sums, descs = [], []
+    for lg, ts_, td in _hd_langs(cfg):
+        ctx = helpdesk_context(p['key'], lg, p) if cfg.get('details', True) else \
+            dict(helpdesk_context(p['key'], lg, p), details=[])
+        s1, d1 = _hd_fill_lang(cfg, p, lg, ts_, td, r, ctx, wiki)
+        sums.append(s1)
+        descs.append(d1)
+    summary = sums[0] if len(sums) == 1 or sums[0] == sums[1] else \
+        (sums[0] if cfg.get('summary_both') != 'both' else '%s / %s' % (sums[0], sums[1]))
+    desc = descs[0] if len(descs) == 1 else '%s\n\n----\n\n%s' % (descs[0], descs[1])
+    labels = list(cfg.get('labels') or []) + list(cc.get('labels') or []) + \
+        list(r.get('labels') or [])
+    if cfg.get('key_label', True):
+        labels.append(helpdesk_key_label(p['key'], cfg))
+    seen = []
+    for x in labels:
+        if x not in seen:
+            seen.append(x)
+    tok = cfg.get('token') or ''
+    return {'how': cfg['how'], 'sd': r.get('servicedesk_id') or cfg['servicedesk_id'],
+            'rt': r.get('request_type_id') or cfg['request_type_id'],
+            'project': r.get('project_key') or cfg['project_key'],
+            'issue_type': r.get('issue_type') or cfg['issue_type'],
+            'priority': r.get('priority') or cc.get('priority') or '',
+            'labels': seen[:30],
+            'components': list(r.get('components') or cfg.get('components') or []),
+            'assignee': r.get('assignee') or cfg.get('assignee') or '',
+            'on_behalf': cfg.get('on_behalf') or '',
+            'participants': cfg.get('participants') or [],
+            'extra': cfg.get('extra_fields') or {},
+            'summary': helpdesk_scrub(summary, tok)[:250],
+            'description': helpdesk_scrub(desc, tok)[:30000], 'route': r.get('name') or ''}
+
+
+def _hd_storm_ticket(cfg, ps, lang):
+    lines = ['- %s%s' % (p.get('title') or p['key'], (' (%s)' % p['node']) if p.get('node')
+                         else '') for p in ps[:60]]
+    if len(ps) > 60:
+        lines.append(helpdesk_tr(lang, '...and more') + ' (%d)' % (len(ps) - 60))
+    summary = '[isemon] ' + helpdesk_tr(lang, '{0} problems at once').replace('{0}', str(len(ps)))
+    base = helpdesk_link()
+    desc = '%s\n\n%s%s' % (
+        helpdesk_tr(lang, 'More problems began together than the storm limit lets through one '
+                          'by one - often one cause (a network, the database, a disk). They are '
+                          'listed here; this ticket is commented when they are over.'),
+        '\n'.join(lines), ('\n\n%s %s#settings/helpdesk' % (
+            helpdesk_tr(lang, 'Open in isemon:'), base)) if base else '')
+    worst = 'bad' if any(p['level'] == 'bad' for p in ps) else 'warn'
+    labels = list(cfg.get('labels') or []) + [HD_LABEL + '-storm']
+    return {'how': cfg['how'], 'sd': cfg['servicedesk_id'], 'rt': cfg['request_type_id'],
+            'project': cfg['project_key'], 'issue_type': cfg['issue_type'],
+            'priority': 'Highest' if worst == 'bad' else 'High',
+            'labels': labels, 'components': list(cfg.get('components') or []),
+            'assignee': cfg.get('assignee') or '', 'on_behalf': cfg.get('on_behalf') or '',
+            'participants': cfg.get('participants') or [],
+            'extra': cfg.get('extra_fields') or {},
+            'summary': helpdesk_scrub(summary)[:250], 'description': helpdesk_scrub(desc),
+            'route': ''}
+
+
+# ---- the decisions ------------------------------------------------------------------
+def helpdesk_in_quiet(cfg, now=None):
+    q = cfg.get('quiet') or {}
+    if not q.get('on'):
+        return False
+    t = time.localtime(now or time.time())
+    if q.get('weekend') and t.tm_wday >= 5:
+        return True
+    a, b, h = int(q.get('from') or 0), int(q.get('to') or 0), t.tm_hour
+    if a == b:
+        return False
+    return (a <= h < b) if a < b else (h >= a or h < b)
+
+
+def _hd_muted(cfg, key, now):
+    until = (cfg.get('muted') or {}).get(key)
+    if until is None:
+        return False
+    return float(until) == 0 or float(until) > now
+
+
+def _hd_excluded(cfg, p):
+    text = ('%s %s %s' % (p.get('key'), p.get('title'), p.get('said'))).lower()
+    for w in cfg.get('exclude') or []:
+        if w and w.lower() in text:
+            return w
+    return ''
+
+
+def helpdesk_plan(cfg, problems, st, now=None):
+    """What each problem gets now: [{key, category, level, title, said, node,
+    since, verdict, why, wait_s, ticket}] - verdict: ticket (there is one),
+    make, wait, skip, off, held, quiet, muted. Nothing is sent here."""
+    now = now or time.time()
+    out = []
+    seen = st.get('seen') or {}
+    for k, p in problems.items():
+        cat = helpdesk_category_of(k)
+        cc = cfg['categories'].get(cat) or {}
+        one = {'key': k, 'category': cat, 'level': p.get('level') or 'warn',
+               'title': p.get('title') or k, 'said': p.get('said') or '',
+               'node': p.get('node') or '', 'pane': p.get('pane') or '',
+               'since': float(seen.get(k) or now), 'verdict': '', 'why': '', 'wait_s': 0,
+               'ticket': ''}
+        t = (st.get('tickets') or {}).get(k)
+        if t:
+            one.update({'verdict': 'ticket', 'ticket': t.get('ticket') or '',
+                        'url': t.get('url') or '', 'why': 'a ticket is open for it'})
+            out.append(one)
+            continue
+        if not cc.get('on'):
+            one.update({'verdict': 'off', 'why': 'its category is switched off'})
+        elif cc.get('level') == 'bad' and one['level'] != 'bad':
+            one.update({'verdict': 'off', 'why': 'only faults of this category make a ticket - '
+                                                 'this is a warning'})
+        elif _hd_muted(cfg, k, now):
+            until = float(cfg['muted'][k])
+            one.update({'verdict': 'muted',
+                        'why': ('muted until %s' % _hd_when(until)) if until
+                        else 'muted for good'})
+        elif _hd_excluded(cfg, one):
+            one.update({'verdict': 'skip',
+                        'why': 'its words hold "%s" - never sent' % _hd_excluded(cfg, one)})
+        else:
+            r = helpdesk_route_of(cfg, one)
+            if r and r.get('skip'):
+                one.update({'verdict': 'skip', 'why': 'the rule "%s" leaves it out' % r['name']})
+            else:
+                one['route'] = r['name'] if r else ''
+                delay = helpdesk_delay_of(cfg, k, cat)
+                wait = delay * 60 - (now - one['since'])
+                if wait > 0:
+                    one.update({'verdict': 'wait', 'wait_s': int(wait),
+                                'why': 'it must last %d min first' % delay})
+                else:
+                    one.update({'verdict': 'make', 'why': 'due'})
+        out.append(one)
+    return out
+
+
+def _hd_budget(cfg, st, now, trial=False):
+    made = [float(t) for t in st.get('trial_made' if trial else 'made', [])]
+    h = len([t for t in made if now - t < 3600])
+    d = len([t for t in made if now - t < 86400])
+    ph, pd = int(cfg.get('per_hour') or 0), int(cfg.get('per_day') or 0)
+    left_h = (ph - h) if ph else 10 ** 6
+    left_d = (pd - d) if pd else 10 ** 6
+    return max(0, min(left_h, left_d)), h, d
+
+
+def _hd_ready(cfg):
+    if not cfg.get('url') or not cfg.get('token'):
+        return 'the connection is not set'
+    if cfg['how'] == 'request' and not (cfg.get('servicedesk_id') and cfg.get('request_type_id')):
+        return 'the service desk and its request type are not set'
+    if cfg['how'] == 'issue' and not (cfg.get('project_key') and cfg.get('issue_type')):
+        return 'the project and the issue type are not set'
+    return ''
+
+
+def _hd_maintenance():
+    try:
+        return bool(maintenance_now().get('on'))
+    except Exception:                                   # noqa: BLE001
+        return False
+
+
+def helpdesk_run(store, daemon=None, now=None, problems=None, jira=None, force=False):
+    """One turn: the problems now against the tickets - raised, commented,
+    closed (or, in the trial, only said). -> {made, commented, closed, held,
+    said, trial, error}."""
+    with HD_LOCK:
+        return _hd_run(store, daemon, now, problems, jira, force)
+
+
+def _hd_run(store, daemon, now, problems, jira, force):
+    now = now or time.time()
+    cfg = helpdesk_config(store)
+    res = {'made': 0, 'commented': 0, 'closed': 0, 'held': 0, 'trial': bool(cfg['trial']),
+           'error': '', 'said': []}
+    if not cfg['on'] and not force:
+        return res
+    st = helpdesk_state(store)
+    if problems is None:
+        problems = helpdesk_problems(daemon) if daemon is not None else {}
+    # First seen: a delay counts from when isemon saw the problem, so a
+    # restart does not raise tickets at once for what was there before it.
+    seen = st.setdefault('seen', {})
+    for k in problems:
+        seen.setdefault(k, now)
+    for k in list(seen):
+        if k not in problems and k not in st['tickets']:
+            seen.pop(k, None)
+    trial = bool(cfg['trial'])
+    if not trial:
+        # What the trial noted as raised is no ticket: out of the trial,
+        # those still there are raised for real.
+        for k in [k for k, t in st['tickets'].items() if t.get('ticket') == 'TRIAL']:
+            st['tickets'].pop(k, None)
+        st['closed'] = {k: v for k, v in st['closed'].items() if v.get('ticket') != 'TRIAL'}
+    ready = _hd_ready(cfg)
+    if ready and not trial:
+        st['last_error'] = ready
+        _hd_save_state(store, st)
+        res['error'] = ready
+        return res
+    # Jira not asked again for a while after it failed (5 min, doubling to an
+    # hour): a Jira down for the night is not asked a thousand times.
+    back = float(st.get('back_until') or 0)
+    if not trial and back > now and not force:
+        res['error'] = 'waiting after an error until %s' % time.strftime(
+            '%H:%M', time.localtime(back))
+        return res
+    maint = cfg.get('respect_maintenance', True) and _hd_maintenance()
+    holder = {'j': None}
+
+    def J():
+        if holder['j'] is None:
+            holder['j'] = jira or HdJira(cfg)
+        return holder['j']
+
+    try:
+        rows = helpdesk_plan(cfg, problems, st, now)
+        # 1. the tickets of problems still there: a comment every R hours
+        for r in rows:
+            if r['verdict'] != 'ticket':
+                continue
+            t = st['tickets'][r['key']]
+            t.pop('gone_at', None)
+            if t.get('storm'):
+                continue
+            cc = cfg['categories'].get(r['category']) or {}
+            rep = int(cc.get('repeat_h') or 0) or int(cfg.get('repeat_h') or 0)
+            if rep and now - float(t.get('said_at') or t.get('made_at') or now) >= rep * 3600 \
+                    and not t.get('human_closed'):
+                words = '%s\n%s: %s' % (
+                    helpdesk_say_in(cfg, 'Still there.'), helpdesk_say_in(cfg, 'Since'),
+                    _hd_when(t.get('made_at') or now))
+                if r.get('said'):
+                    words += '\n' + helpdesk_scrub(r['said'], cfg.get('token') or '')
+                if trial:
+                    _hd_log(store, 'trial', 'would comment %s: still there' % t['ticket'],
+                            r['key'], t['ticket'], r['category'], r['level'])
+                elif cfg.get('leave_human_closed', True) and _hd_human_closed(J(), t):
+                    t['human_closed'] = True
+                    _hd_log(store, 'left', '%s was closed in Jira while it lasts - left closed '
+                            'until it is over' % t['ticket'], r['key'], t['ticket'],
+                            r['category'], r['level'], t.get('url', ''))
+                else:
+                    J().comment(t['ticket'], words, t.get('how') or cfg['how'])
+                    if cfg.get('attach_log', True) and cfg.get('attach_comments'):
+                        _hd_attach(store, cfg, J(), t['ticket'], t.get('how') or cfg['how'],
+                                   dict(problems[r['key']], key=r['key'],
+                                        category=r['category'], since=r['since']))
+                    _hd_log(store, 'comment', 'still there', r['key'], t['ticket'],
+                            r['category'], r['level'], t.get('url', ''))
+                    res['commented'] += 1
+                t['said_at'] = now
+        # 2. tickets whose problem is over: after G minutes gone - never at
+        # once, or a problem that comes and goes closes and opens all day
+        gone_after = int(cfg.get('resolve_after_min') or 0) * 60
+        storms = {}
+        for k in list(st['tickets']):
+            t = st['tickets'][k]
+            if k in problems:
+                continue
+            t.setdefault('gone_at', now)
+            if now - float(t['gone_at']) < gone_after:
+                continue
+            if t.get('storm'):
+                storms.setdefault(t['ticket'], []).append(k)
+                continue
+            cat = t.get('category') or helpdesk_category_of(k)
+            cc = cfg['categories'].get(cat) or {}
+            _hd_close(store, cfg, J, t, k, cc.get('resolve', True), trial, res, now)
+            st['tickets'].pop(k, None)
+            st['closed'][k] = {'ticket': t['ticket'], 'url': t.get('url', ''),
+                               'closed_at': now, 'how': t.get('how')}
+        for tk, keys in storms.items():
+            left = [k for k, t in st['tickets'].items() if t.get('ticket') == tk and
+                    k not in keys]
+            if left:
+                continue
+            t = st['tickets'][keys[0]]
+            _hd_close(store, cfg, J, t, 'storm', True, trial, res, now)
+            for k in keys:
+                st['tickets'].pop(k, None)
+        # 3. new tickets: maintenance, the quiet hours, the storm, the limits
+        due = [r for r in rows if r['verdict'] == 'make']
+        if maint:
+            for r in due:
+                r.update({'verdict': 'quiet', 'why': 'isemon is in maintenance - held'})
+            due = []
+        if due and helpdesk_in_quiet(cfg, now):
+            q = cfg['quiet']
+            keep = [r for r in due if q.get('bad_through', True) and r['level'] == 'bad']
+            for r in due:
+                if r not in keep:
+                    r.update({'verdict': 'quiet', 'why': 'the quiet hours - it waits'})
+            due = keep
+        due.sort(key=lambda r: (r['level'] != 'bad', r['since']))
+        storm = int(cfg.get('storm') or 0)
+        fresh = [r for r in due if now - r['since'] <= 60 * int(cfg.get('storm_window_min') or 10)
+                 + 60 * helpdesk_delay_of(cfg, r['key'], r['category'])]
+        left, _h, _d = _hd_budget(cfg, st, now, trial)
+        if storm and len(fresh) > storm and left > 0:
+            ps = sorted(fresh, key=lambda r: r['since'])
+            tk = _hd_storm_ticket(cfg, ps, (_hd_langs(cfg)[0][0]))
+            got = _hd_make(store, cfg, J, tk, None, trial, res, now, st,
+                           words='%d problems at once' % len(ps))
+            if got:
+                for r in ps:
+                    st['tickets'][r['key']] = {'ticket': got['key'], 'url': got['url'],
+                                               'made_at': now, 'storm': True, 'how': cfg['how'],
+                                               'category': r['category'], 'level': r['level'],
+                                               'title': r['title']}
+                    r.update({'verdict': 'ticket', 'ticket': got['key'],
+                              'why': 'in the storm ticket'})
+            due = [r for r in due if r not in fresh]
+            left, _h, _d = _hd_budget(cfg, st, now, trial)
+        for r in due:
+            if left <= 0:
+                r.update({'verdict': 'held',
+                          'why': 'the limit of new tickets is reached - it waits'})
+                res['held'] += 1
+                continue
+            back = st['closed'].get(r['key'])
+            reopen = int(cfg.get('reopen_h') or 0)
+            if back and reopen and now - float(back.get('closed_at') or 0) < reopen * 3600:
+                # The same problem back soon: the same ticket, commented (and
+                # moved back as set) - not a second one.
+                if trial:
+                    _hd_log(store, 'trial', 'would comment (back) %s' % back['ticket'], r['key'],
+                            back['ticket'], r['category'], r['level'])
+                else:
+                    try:
+                        J().comment(back['ticket'], '%s\n%s' % (
+                            helpdesk_say_in(cfg, 'It is back.'),
+                            helpdesk_scrub(r.get('said') or r['title'], cfg.get('token') or '')),
+                            back.get('how') or cfg['how'])
+                        if cfg.get('reopen_transition'):
+                            J().transition(back['ticket'], cfg['reopen_transition'])
+                        _hd_log(store, 'reopen', 'back within %d h' % reopen, r['key'],
+                                back['ticket'], r['category'], r['level'], back.get('url', ''))
+                        res['commented'] += 1
+                    except HdJiraError as e:
+                        if e.status not in (403, 404):
+                            raise
+                        back = None
+                if back:
+                    st['tickets'][r['key']] = {'ticket': back['ticket'],
+                                               'url': back.get('url', ''),
+                                               'made_at': now, 'said_at': now,
+                                               'how': back.get('how') or cfg['how'],
+                                               'category': r['category'], 'level': r['level'],
+                                               'title': r['title']}
+                    st['closed'].pop(r['key'], None)
+                    r.update({'verdict': 'ticket', 'ticket': back['ticket']})
+                    continue
+            route = None
+            for x in cfg.get('routes') or []:
+                if x.get('name') == r.get('route'):
+                    route = x
+                    break
+            p = dict(problems[r['key']], key=r['key'], category=r['category'], since=r['since'])
+            tk = helpdesk_ticket(cfg, p, route)
+            # Dedupe: an open issue with its label, raised before the state
+            # was lost (a database put back) - taken, not raised again.
+            if cfg.get('dedupe', True) and cfg.get('key_label', True) and not trial:
+                try:
+                    have = J().find_open(helpdesk_key_label(r['key'], cfg))
+                except HdJiraError as e:
+                    have = ''
+                    if e.status in (401, 0):
+                        raise
+                if have:
+                    st['tickets'][r['key']] = {'ticket': have, 'url': J().browse(have),
+                                               'made_at': now, 'said_at': now,
+                                               'how': cfg['how'], 'category': r['category'],
+                                               'level': r['level'], 'title': r['title']}
+                    _hd_log(store, 'found', 'an open issue had its label already - taken',
+                            r['key'], have, r['category'], r['level'], J().browse(have))
+                    r.update({'verdict': 'ticket', 'ticket': have})
+                    continue
+            got = _hd_make(store, cfg, J, tk, r, trial, res, now, st, p=p)
+            if got:
+                st['tickets'][r['key']] = {'ticket': got['key'], 'url': got['url'],
+                                           'made_at': now, 'said_at': now, 'how': cfg['how'],
+                                           'category': r['category'], 'level': r['level'],
+                                           'title': r['title'], 'route': tk.get('route')}
+                r.update({'verdict': 'ticket', 'ticket': got['key']})
+            left -= 1
+        st['back_until'] = 0
+        st['fails'] = 0
+        st['last_ok'] = now
+        st['last_error'] = ''
+    except HdJiraError as e:
+        fails = int(st.get('fails') or 0) + 1
+        st['fails'] = fails
+        wait = e.retry_after or min(3600, 300 * (2 ** min(fails - 1, 4)))
+        st['back_until'] = now + wait
+        said = helpdesk_scrub(str(e), cfg.get('token') or '')
+        st['last_error'] = said
+        res['error'] = said
+        _hd_log(store, 'error', said)
+        # An event the first time and every sixth after: a Jira away for a
+        # day is a handful of lines in the events, not hundreds.
+        if fails == 1 or fails % 6 == 0:
+            store.add_event('helpdesk', 'the helpdesk (Jira) could not be reached or refused: %s'
+                            % said[:300], 'warn')
+    st['checked'] = now
+    _hd_save_state(store, st)
+    return res
+
+
+def _hd_human_closed(j, t):
+    try:
+        return j.status(t['ticket'])['done']
+    except HdJiraError as e:
+        if e.status == 404:
+            return True
+        raise
+
+
+def _hd_attach(store, cfg, j, key, how, p, tk=None):
+    """The log of the problem attached to its ticket - never failing the turn."""
+    try:
+        if tk is None:
+            tk = helpdesk_ticket(cfg, p)
+        name, data = helpdesk_attachment(store, cfg, p, tk)
+        j.attach(key, name, data, how, tk.get('sd') or cfg.get('servicedesk_id'))
+        _hd_log(store, 'attach', '%s (%d kB)' % (name, max(1, len(data) // 1024)), p['key'], key)
+    except HdJiraError as e:
+        _hd_log(store, 'error', 'the log could not be attached to %s: %s' % (key, e),
+                p['key'], key)
+    except Exception as e:                              # noqa: BLE001
+        helpdesk_log_sparing('hd-attach', 'the helpdesk: the log of %s: %s' % (key, e))
+
+
+def _hd_make(store, cfg, J, tk, r, trial, res, now, st, words='', p=None):
+    key = r['key'] if r else 'storm'
+    cat = r['category'] if r else ''
+    lvl = r['level'] if r else ''
+    if trial:
+        _hd_log(store, 'trial', 'would raise: %s%s' % (
+            tk['summary'], (' (rule %s)' % tk['route']) if tk.get('route') else ''),
+            key, '', cat, lvl)
+        res['said'].append(tk['summary'])
+        # Noted as said, so that it is not said again every minute.
+        st.setdefault('trial_made', []).append(now)
+        return {'key': 'TRIAL', 'url': ''}
+    got = J().create(tk)
+    st.setdefault('made', []).append(now)
+    if not r:
+        st.setdefault('storms', []).append(now)
+    res['made'] += 1
+    _hd_log(store, 'make', words or tk['summary'], key, got['key'], cat, lvl, got.get('url', ''))
+    store.add_event('helpdesk', 'a ticket %s was raised in Jira: %s' % (got['key'], tk['summary']),
+                    'info')
+    if r and cfg.get('attach_log', True) and got.get('key'):
+        _hd_attach(store, cfg, J(), got['key'], tk['how'], p or dict(r, key=r['key']), tk)
+    return got
+
+
+def _hd_close(store, cfg, J, t, key, resolve, trial, res, now):
+    how = cfg.get('on_resolve') or 'comment_transition'
+    if how == 'nothing' or not resolve or t.get('ticket') == 'TRIAL':
+        if t.get('ticket') == 'TRIAL':
+            _hd_log(store, 'trial', 'would close: over', key, '', t.get('category', ''),
+                    t.get('level', ''))
+        return
+    if trial:
+        _hd_log(store, 'trial', 'would close %s: over' % t['ticket'], key, t['ticket'],
+                t.get('category', ''), t.get('level', ''))
+        return
+    words = helpdesk_say_in(cfg, 'It is over - isemon sees it no more.') + '\n%s: %s' % (
+        helpdesk_say_in(cfg, 'Since'), _hd_when(t.get('gone_at') or now))
+    try:
+        if t.get('human_closed') or _hd_human_closed(J(), t):
+            _hd_log(store, 'over', 'over - the ticket was closed in Jira already', key,
+                    t['ticket'], t.get('category', ''), t.get('level', ''), t.get('url', ''))
+            return
+        J().comment(t['ticket'], words, t.get('how') or cfg['how'])
+        did = False
+        if how == 'comment_transition':
+            did = J().transition(t['ticket'], cfg.get('resolve_transition') or '',
+                                 cfg.get('resolution') or '')
+        _hd_log(store, 'close', 'over' + (
+            ' - moved to %s' % cfg.get('resolve_transition') if did else
+            (' - commented (no transition "%s" there)' % cfg.get('resolve_transition')
+             if how == 'comment_transition' else ' - commented')),
+            key, t['ticket'], t.get('category', ''), t.get('level', ''), t.get('url', ''))
+        res['closed'] += 1
+    except HdJiraError as e:
+        if e.status == 404:
+            _hd_log(store, 'over', 'over - the ticket is gone from Jira', key, t['ticket'])
+            return
+        raise
+
+
+# ---- for the page and the command line ----------------------------------------------------
+def _hd_problems_safe(daemon):
+    if daemon is None:
+        return {}
+    try:
+        return helpdesk_problems(daemon)
+    except Exception as e:                              # noqa: BLE001
+        helpdesk_log_sparing('hd-view', 'the helpdesk: what is wrong now: %s' % str(e)[:200],
+                             'warn', 600)
+        return {}
+
+
+def helpdesk_overview(store, daemon=None, problems=None):
+    cfg = helpdesk_config(store)
+    st = helpdesk_state(store)
+    if problems is None:
+        problems = _hd_problems_safe(daemon)
+    now = time.time()
+    rows = helpdesk_plan(cfg, problems, st, now)
+    left, h, d = _hd_budget(cfg, st, now, bool(cfg.get('trial')))
+    counts = {}
+    for r in rows:
+        counts[r['category']] = counts.get(r['category'], 0) + 1
+    open_ = []
+    for k, t in (st.get('tickets') or {}).items():
+        open_.append(dict(t, key=k, gone=bool(t.get('gone_at')),
+                          category=t.get('category') or helpdesk_category_of(k)))
+    open_.sort(key=lambda t: -float(t.get('made_at') or 0))
+    try:
+        proxied = proxy_on('helpdesk')
+    except ValueError:
+        proxied = False
+    return {'config': helpdesk_public(store), 'problems': rows, 'tickets': open_[:300],
+            'counts': counts, 'made_hour': h, 'made_day': d, 'left': left,
+            'quiet_now': helpdesk_in_quiet(cfg, now),
+            'maintenance': bool(cfg.get('respect_maintenance', True) and _hd_maintenance()),
+            'last_ok': st.get('last_ok'), 'last_error': st.get('last_error') or '',
+            'checked': st.get('checked'), 'back_until': st.get('back_until') or 0,
+            'ready': _hd_ready(cfg), 'proxy': bool(proxied), 'link': helpdesk_link(),
+            'categories': [{'id': c[0], 'title': c[1], 'says': c[2], 'icon': c[3],
+                            'prefixes': list(c[4])} for c in HD_CATEGORIES],
+            'priorities': list(HD_PRIORITIES), 'log': helpdesk_log_rows(store, 60),
+            'lead': True}
+
+
+def _hd_over(store, over):
+    """The settings as kept, with what the page typed laid over them (Try
+    it and Load from Jira before Save) - the token kept where the mask came
+    back."""
+    cfg = helpdesk_config(store)
+    if not over:
+        return cfg
+    tok = over.get('token')
+    got = helpdesk_clean(store, dict(over, on=False))
+    for k, v in got.items():
+        if k != 'token':
+            cfg[k] = v
+    if tok and tok != HD_MASK:
+        cfg['token'] = str(tok).strip()
+    return cfg
+
+
+def helpdesk_try(store, over=None):
+    """The connection tried, step by step: [{step, ok, words, ms}] and what
+    Jira is."""
+    cfg = _hd_over(store, over)
+    steps, info = [], {}
+    try:
+        j = HdJira(cfg)
+    except HdJiraError as e:
+        return {'ok': False, 'steps': [{'step': 'the address', 'ok': False, 'words': str(e)}],
+                'info': {}}
+    for name, fn in (('what Jira it is', j.server_info), ('who isemon signs in as', j.myself)):
+        t0 = time.time()
+        try:
+            d = fn()
+            if fn == j.server_info:
+                info.update(version=d.get('version') or '', kind=d.get('deploymentType') or '',
+                            title=d.get('serverTitle') or '')
+                words = '%s %s%s' % (d.get('deploymentType') or 'Jira', d.get('version') or '',
+                                     (' - ' + d['serverTitle']) if d.get('serverTitle') else '')
+                kind = str(d.get('deploymentType') or '').lower()
+                if kind and ((kind == 'cloud') != (cfg.get('variant') == 'cloud')):
+                    words += ' - set as %s here' % ('Cloud' if cfg.get('variant') == 'cloud'
+                                                    else 'Data Center')
+            else:
+                info.update(me=d.get('displayName') or d.get('name') or '',
+                            account=d.get('accountId') or d.get('name') or '')
+                words = '%s%s' % (d.get('displayName') or d.get('name') or '?',
+                                  (' <%s>' % d['emailAddress']) if d.get('emailAddress') else '')
+            steps.append({'step': name, 'ok': True, 'words': words,
+                          'ms': int(1000 * (time.time() - t0))})
+        except HdJiraError as e:
+            steps.append({'step': name, 'ok': False, 'words': str(e),
+                          'ms': int(1000 * (time.time() - t0))})
+            return {'ok': False, 'steps': steps, 'info': info}
+    t0 = time.time()
+    if cfg.get('how') == 'issue':
+        try:
+            ps = j.projects()
+            info['projects'] = ps
+            ok = not cfg.get('project_key') or any(p['key'] == cfg['project_key'] for p in ps)
+            steps.append({'step': 'the projects', 'ok': ok, 'ms': int(1000 * (time.time() - t0)),
+                          'words': '%d seen%s' % (len(ps), '' if ok else
+                                                  ' - %s is not among them' % cfg['project_key'])})
+        except HdJiraError as e:
+            steps.append({'step': 'the projects', 'ok': False, 'words': str(e)})
+    else:
+        try:
+            sds = j.service_desks()
+            info['servicedesks'] = sds
+            sd = str(cfg.get('servicedesk_id') or '')
+            ok = not sd or any(x['id'] == sd for x in sds)
+            steps.append({'step': 'the service desks', 'ok': ok,
+                          'ms': int(1000 * (time.time() - t0)),
+                          'words': '%d seen%s' % (len(sds), '' if ok else
+                                                  ' - %s is not among them' % sd)})
+            if sd and ok:
+                t0 = time.time()
+                rts = j.request_types(sd)
+                info['request_types'] = rts
+                rt = str(cfg.get('request_type_id') or '')
+                ok = not rt or any(x['id'] == rt for x in rts)
+                steps.append({'step': 'its request types', 'ok': ok,
+                              'ms': int(1000 * (time.time() - t0)),
+                              'words': '%d seen%s' % (len(rts), '' if ok else
+                                                      ' - %s is not among them' % rt)})
+        except HdJiraError as e:
+            steps.append({'step': 'the service desks', 'ok': False, 'words': str(e)})
+    return {'ok': all(s['ok'] for s in steps), 'steps': steps, 'info': info, 'calls': j.calls}
+
+
+def helpdesk_lookup(store, what, b):
+    """What the pickers offer, read from Jira: servicedesks, request_types,
+    fields, projects, issue_types, priorities."""
+    over = b.get('config') if isinstance(b.get('config'), dict) else None
+    j = HdJira(_hd_over(store, over))
+    if what == 'servicedesks':
+        return {'items': j.service_desks()}
+    if what == 'request_types':
+        return {'items': j.request_types(_hd_s(b.get('servicedesk_id'), 20))}
+    if what == 'fields':
+        return {'items': j.request_fields(_hd_s(b.get('servicedesk_id'), 20),
+                                          _hd_s(b.get('request_type_id'), 20))}
+    if what == 'projects':
+        return {'items': j.projects()}
+    if what == 'issue_types':
+        return {'items': j.issue_types(_hd_s(b.get('project_key'), 50))}
+    if what == 'priorities':
+        return {'items': j.priorities()}
+    raise ValueError('nothing to look up as %s' % what)
+
+
+def _hd_examples():
+    """A problem of each kind for the preview, made up."""
+    out = []
+
+    def one(key, title, level='bad', pane='', facts=()):
+        out.append({'key': key, 'category': helpdesk_category_of(key), 'level': level,
+                    'title': title, 'said': '', 'node': socket.gethostname(), 'pane': pane,
+                    'since': time.time() - 3 * 3600, 'example': True, 'facts': list(facts)})
+    one('db:writes', 'the database is refusing writes', pane='db')
+    one('win:cleared:dc1', 'The audit log was cleared', pane='winsec',
+        facts=[('Who', 'EXAMPLE\\admin'), ('Domain', 'example.local'), ('How many', '1')])
+    one('disk:/var', 'The disk /var is 96% full', pane='storage',
+        facts=[('Mount', '/var')])
+    one('tls:expiring', 'The dashboard’s certificate runs out in 9 days', 'warn', 'tls')
+    return out
+
+
+def helpdesk_sample(store, daemon=None, b=None, key=None, problems=None):
+    """The ticket a problem would make, as set now (the page's preview): the
+    ticket, its log file (name, size, text) and the problems to choose from."""
+    cfg = helpdesk_config(store)
+    if b:
+        over = helpdesk_clean(store, dict(b, on=False))
+        for k in ('summary', 'description', 'summary_cs', 'description_cs', 'summary_both',
+                  'format', 'details', 'attach_log', 'attach_max_kb', 'labels', 'components',
+                  'lang', 'categories', 'routes', 'key_label', 'site_tag', 'how', 'project_key',
+                  'issue_type', 'servicedesk_id', 'request_type_id', 'assignee',
+                  'extra_fields'):
+            cfg[k] = over[k]
+    st = helpdesk_state(store)
+    if problems is None:
+        problems = _hd_problems_safe(daemon)
+    rows = helpdesk_plan(cfg, problems, st)
+    choices = [{'key': r['key'], 'title': r['title'], 'category': r['category'],
+                'level': r['level'], 'real': True} for r in rows]
+    ex = _hd_examples()
+    choices += [{'key': e['key'], 'title': e['title'], 'category': e['category'],
+                 'level': e['level'], 'real': False} for e in ex
+                if e['key'] not in {c['key'] for c in choices}]
+    pick = None
+    if key:
+        pick = next((r for r in rows if r['key'] == key), None)
+        if pick is None:
+            pick = next((dict(e) for e in ex if e['key'] == key), None)
+    if pick is None:
+        pick = next((r for r in rows if r['verdict'] in ('make', 'wait', 'ticket')), None) or \
+            dict(ex[0])
+    if pick.get('example'):
+        p = dict(pick)
+    else:
+        p = dict(problems[pick['key']], key=pick['key'], category=pick['category'],
+                 since=pick['since'])
+    r = helpdesk_route_of(cfg, dict(p, title=p.get('title'), said=p.get('said', '')))
+    tk = helpdesk_ticket(cfg, p, r)
+    name, data = helpdesk_attachment(store, cfg, p, tk)
+    return {'ticket': tk, 'key': p['key'], 'choices': choices[:80],
+            'attachment': {'on': bool(cfg.get('attach_log', True)), 'name': name,
+                           'size': len(data), 'text': data.decode('utf-8', 'replace')[:20000]}}
+
+
+def helpdesk_test_ticket(store, by):
+    """A real ticket that says it is a test - raised at once, whatever the
+    trial and the limits."""
+    cfg = helpdesk_config(store)
+    why = _hd_ready(cfg)
+    if why:
+        raise ValueError(why)
+    lang = _hd_langs(cfg)[0][0]
+    p = {'key': 'test:%d' % int(time.time()), 'category': 'other', 'level': 'warn',
+         'title': helpdesk_tr(lang, 'A test from isemon - it can be closed'),
+         'said': helpdesk_tr(lang, 'isemon can raise tickets here. Nothing is wrong.'),
+         'node': socket.gethostname(), 'pane': 'helpdesk', 'since': time.time()}
+    tk = helpdesk_ticket(cfg, p)
+    tk['priority'] = ''
+    tk['labels'] = [x for x in tk['labels'] if not x.startswith(HD_LABEL + '-')] + \
+        [HD_LABEL + '-test']
+    got = HdJira(cfg).create(tk)
+    _hd_log(store, 'test', 'a test ticket by %s' % by, p['key'], got['key'], 'other', 'warn',
+            got.get('url', ''))
+    store.add_event('helpdesk', 'a test ticket %s was raised in Jira by %s' % (got['key'], by),
+                    'info', who=by)
+    return got
+
+
+def helpdesk_mute(store, key, until, by):
+    with HD_LOCK:
+        c = helpdesk_config_raw(store)
+        m = dict(c.get('muted') or {})
+        if until is None:
+            m.pop(key, None)
+            words = 'the helpdesk: %s is no longer muted (%s)' % (key, by)
+        else:
+            m[key] = float(until)
+            words = 'the helpdesk: %s muted %s by %s' % (
+                key, 'for good' if not until else 'until ' + _hd_when(until), by)
+        c['muted'] = m
+        store.set_meta(HD_CONFIG_KEY, json.dumps(c))
+    store.add_event('settings', words, 'info', who=by)
+    return m
+
+
+def helpdesk_forget(store, key, by):
+    """A problem's ticket forgotten here (Jira untouched): the next turn may
+    raise a new one."""
+    with HD_LOCK:
+        st = helpdesk_state(store)
+        t = st['tickets'].pop(key, None)
+        st['closed'].pop(key, None)
+        _hd_save_state(store, st)
+    if t:
+        _hd_log(store, 'forget', 'forgotten here by %s (Jira untouched)' % by, key,
+                t.get('ticket', ''))
+    return bool(t)
+
+
+def helpdesk_tick(daemon, force=False):
+    """From the daemon's loop, on a thread of its own (Daemon.behind): at
+    most once a minute, and nothing at all - not one question of anybody -
+    while it is switched off."""
+    if HD_TICK['busy'] or (not force and 0 <= time.time() - HD_TICK['at'] < HD_TICK_EVERY_S):
+        return
+    HD_TICK['at'] = time.time()
+    try:
+        raw = daemon.store.get_meta(HD_CONFIG_KEY)
+    except Exception:                                   # noqa: BLE001
+        return
+    if not raw or not _hd_json(raw, {}).get('on'):
+        return
+    HD_TICK['busy'] = True
+    try:
+        helpdesk_run(daemon.store, daemon)
+    except Exception as e:                              # noqa: BLE001
+        helpdesk_log_sparing('hd-tick', 'the helpdesk (Jira): %s' % str(e)[:300], 'warn', 900)
+    finally:
+        HD_TICK['busy'] = False
+
+
+# ---- what is wrong now: isemon's own problems with keys that stay -------------------------
+# Out of what isemon already works out for its pages, never a new walk of a
+# table every minute: the verdict of the header (Daemon.health), what Disk
+# and logs found (looked at behind, every half hour), the domain's incidents
+# (worked out behind, every ten minutes, only where the domain is read), the
+# dashboard's certificate (once an hour), the last backup to other machines,
+# and the alerts every page carries (alerts_now). A key stays the same for as
+# long as the problem lasts: it is what a ticket is found by.
+HD_HEALTH_KEYS = {
+    'the database is not open': 'db:open',
+    'the database is refusing writes': 'db:writes',
+    'no ISE log is set up': 'log:ise',
+    'no ISE log is there': 'log:ise',
+    'the ISE log cannot be read': 'log:ise',
+    'the firewall is out of sync': 'router:sync',
+}
+HD_HEALTH_PANE = {'db:': 'db', 'log:': 'logs', 'router:': 'router'}
+HD_WIN_EVERY_S = 600
+HD_WIN_WINDOW_S = 86400
+HD_TLS_EVERY_S = 3600
+HD_TLS_SOON_DAYS = 14
+
+
+def _hd_tails(daemon):
+    """The logs as Daemon.health asks about them, without the rest of what
+    the status works out."""
+    out = []
+    with daemon._tail_lock:
+        for t in daemon._tails.values():
+            out.append({'kind': getattr(t, 'kind', 'failed'), 'path': t.path,
+                        'error': t.last_error, 'looked': getattr(t, 'last_looked', 0.0),
+                        'records': t.records})
+    # Asked of the disk out of the lock: a mount that hangs must not hold
+    # up the readers of the logs.
+    for t in out:
+        t['there'] = os.path.exists(t.pop('path'))
+    return out
+
+
+def helpdesk_problems(daemon):
+    """{key: {level: 'bad'|'warn', node, title, said, pane, facts}} - what is
+    wrong with this isemon now."""
+    out = {}
+    node = socket.gethostname()
+
+    def add(key, level, title, said='', pane='', facts=()):
+        out[key] = {'level': level, 'node': node, 'title': title, 'said': said or '',
+                    'pane': pane, 'facts': list(facts)}
+    # isemon stopped protecting: the header's own verdict, the worst first.
+    try:
+        h = daemon.health(_hd_tails(daemon), (daemon.store.get_meta('mikrotik_trouble') or '')
+                          if daemon.any_firewall() else '')
+        key = HD_HEALTH_KEYS.get(h.get('says') or '') if h.get('level') == 'crit' else None
+        if key:
+            said = ''
+            if key == 'db:open':
+                said = str((daemon.db_state() or {}).get('trouble') or '')
+            elif key == 'db:writes':
+                said = str((getattr(daemon.store, 'write_trouble', ()) or ('', ''))[-1] or '')
+            elif key == 'router:sync':
+                said = str(daemon.store.get_meta('mikrotik_trouble') or '')
+            add(key, 'bad', h['says'], said[:500],
+                next(v for k, v in HD_HEALTH_PANE.items() if key.startswith(k)))
+    except Exception as e:                              # noqa: BLE001
+        # The database not answering is the problem itself, not a reason to
+        # say nothing of it.
+        add('db:open', 'bad', 'the database is not open', str(e)[:300], 'db')
+    # The disks: what Disk and logs counts as trouble.
+    try:
+        storage_alerts(daemon.store)
+        for p in STORE_ALERT.get('all') or []:
+            lv = {'crit': 'bad', 'warn': 'warn'}.get(p.get('level'))
+            if not lv:
+                continue
+            k = str(p.get('key') or '')
+            key = k if k.startswith('disk:') else 'storage:' + k
+            add(key, lv, p.get('title') or k, p.get('says') or '', 'storage',
+                [('Mount', k[5:])] if k.startswith('disk:') else [])
+    except Exception as e:                              # noqa: BLE001
+        log('the disks for the helpdesk: %s' % str(e)[:160], 'debug')
+    # The domain: its incidents of the last day, worked out behind.
+    try:
+        if daemon.winsec_on():
+            got = daemon.held('helpdesk/win', HD_WIN_EVERY_S, lambda: daemon.win_incidents(
+                time.time() - HD_WIN_WINDOW_S), stale_for=3 * HD_WIN_EVERY_S, empty=[]) or []
+            for inc in got:
+                kind = str(inc.get('kind') or '')
+                if not kind or inc.get('level') == 'info':
+                    continue
+                subject = str(inc.get('who') or inc.get('domain') or 'domain')
+                worst = kind in ('cleared', 'replication') and inc.get('level') == 'crit'
+                add('win:%s:%s' % (kind, subject), 'bad' if worst else 'warn',
+                    str(inc.get('words') or kind), str(inc.get('more') or inc.get('says') or ''),
+                    'winsec', [('What it is', inc.get('says') or ''), ('Who', inc.get('who') or ''),
+                               ('Domain', inc.get('domain') or ''),
+                               ('How many', str(inc.get('n') or '')),
+                               ('Newest', _hd_when(inc.get('last')) if inc.get('last') else '')])
+    except Exception as e:                              # noqa: BLE001
+        log('the domain for the helpdesk: %s' % str(e)[:160], 'debug')
+    # The dashboard's own certificate.
+    try:
+        days = daemon.held('helpdesk/tls', HD_TLS_EVERY_S, daemon.webroot.cert_days)
+        if days is not None:
+            if days < 0:
+                add('tls:expired', 'bad', 'The dashboard’s certificate has run out',
+                    'It ran out %d day(s) ago: browsers refuse the dashboard.' % -days, 'tls',
+                    [('Days left', str(days))])
+            elif days <= HD_TLS_SOON_DAYS:
+                add('tls:expiring', 'warn',
+                    'The dashboard’s certificate runs out in %d day(s)' % days,
+                    'Nothing here renews it by itself, or renewing it has not worked yet.',
+                    'tls', [('Days left', str(days))])
+    except Exception as e:                              # noqa: BLE001
+        log('the certificate for the helpdesk: %s' % str(e)[:160], 'debug')
+    # The last backup to other machines.
+    try:
+        runs = rb_history(daemon.store)
+        if runs and runs[0].get('ok') is False and \
+                any(t.get('enabled') for t in rb_targets(daemon.store)):
+            last = runs[0]
+            bad = ['%s (%s)' % (x.get('name'), x.get('error')) for x in last.get('targets') or []
+                   if not x.get('ok')]
+            add('backup:remote', 'bad', 'The last backup to other machines failed',
+                '; '.join([str(last.get('error') or '')] + bad).strip('; ')[:500], 'backup',
+                [('Last run', _hd_when(last.get('at'))), ('Error', str(last.get('error') or ''))])
+    except Exception as e:                              # noqa: BLE001
+        log('the backups for the helpdesk: %s' % str(e)[:160], 'debug')
+    # ...and the alerts every page carries, as they are: SELinux, the parts
+    # root installs, what is to be done by hand. The disks are said above.
+    try:
+        for a in alerts_now(daemon):
+            k = str(a.get('key') or '')
+            lv = {'crit': 'bad', 'warn': 'warn'}.get(a.get('level'))
+            if not k or not lv or k.startswith('storage:') or k in out:
+                continue
+            if a.get('place') == 'upgrade' and not k.startswith(('root-parts', 'upgrade:')):
+                k = 'todo:' + k
+            add(k, lv, a.get('title') or k, a.get('says') or '',
+                a.get('pane') or ('upgrade' if a.get('place') == 'upgrade' else ''))
+    except Exception as e:                              # noqa: BLE001
+        log('the alerts for the helpdesk: %s' % str(e)[:160], 'debug')
+    return out
+
+
+# ---- the API: a full administrator's ------------------------------------------------------
+# The settings say where every problem of this machine goes and hold a token
+# that may raise tickets in the firm's Jira: none of it is for an account that
+# may only look.
+def helpdesk_route(h, method, path, one):
+    """/api/helpdesk and what hangs off it:
+
+        GET  /api/helpdesk            the settings (the token masked), what each
+                                      problem gets now, the tickets, the limits used
+        POST /api/helpdesk/save       the settings changed (only what is sent)
+        POST /api/helpdesk/try        the connection tried, step by step
+        POST /api/helpdesk/lookup     what the pickers offer, read from Jira
+        POST /api/helpdesk/sample     the ticket a problem would make, as set
+        POST /api/helpdesk/test       a real ticket that says it is a test
+        POST /api/helpdesk/run        a turn now (in the trial: only said)
+        POST /api/helpdesk/mute       {key, until}: until 0 for good, null unmuted
+        POST /api/helpdesk/forget     {key}: its ticket forgotten here, Jira untouched
+        GET  /api/helpdesk/log        the last actions
+    """
+    me = h.need_admin()
+    if not me:
+        return None
+    by = me.get('name') or ''
+    daemon = h.daemon
+    store = daemon.store
+    if method != 'POST':
+        if path == '/api/helpdesk':
+            return h.send_json(helpdesk_overview(store, daemon))
+        if path == '/api/helpdesk/log':
+            return h.send_json({'log': helpdesk_log_rows(store, HD_LOG_MOST)})
+        return h.fail('no such thing', 404)
+    b = h.body()
+    b = b if isinstance(b, dict) else {}
+    try:
+        if path == '/api/helpdesk/save':
+            got = helpdesk_save(store, b.get('settings') if isinstance(b.get('settings'), dict)
+                                else b, by)
+            return h.send_json({'ok': True, 'config': got})
+        if path == '/api/helpdesk/try':
+            over = b.get('config') if isinstance(b.get('config'), dict) else None
+            return h.send_json(helpdesk_try(store, over))
+        if path == '/api/helpdesk/lookup':
+            return h.send_json(helpdesk_lookup(store, str(b.get('what') or ''), b))
+        if path == '/api/helpdesk/sample':
+            return h.send_json(helpdesk_sample(
+                store, daemon, b.get('settings') if isinstance(b.get('settings'), dict) else None,
+                str(b.get('key') or '') or None))
+        if path == '/api/helpdesk/test':
+            got = helpdesk_test_ticket(store, by)
+            return h.send_json({'ok': True, 'ticket': got})
+        if path == '/api/helpdesk/run':
+            got = helpdesk_run(store, daemon, force=True)
+            return h.send_json({'ok': not got.get('error'), 'result': got})
+        if path in ('/api/helpdesk/mute', '/api/helpdesk/forget'):
+            key = str(b.get('key') or '').strip()[:300]
+            if not key:
+                return h.fail('which problem?')
+            if path.endswith('/forget'):
+                return h.send_json({'ok': True, 'forgotten': helpdesk_forget(store, key, by)})
+            until = b.get('until')
+            if until is not None:
+                try:
+                    until = float(until)
+                except (TypeError, ValueError):
+                    return h.fail('until is a time (0: for good)')
+            return h.send_json({'ok': True, 'muted': helpdesk_mute(store, key, until, by)})
+    except HdJiraError as e:
+        return h.fail(helpdesk_scrub(str(e), helpdesk_config(store).get('token') or ''))
+    return h.fail('no such thing', 404)
+
+
+# ---- the command line ----------------------------------------------------------------------
+def cmd_helpdesk(args, pal, store):
+    """isemon --helpdesk: on or not, where tickets go, the limits used, what
+    each problem gets now - asked of the daemon, which knows what is wrong."""
+    status, v = api_call('/api/helpdesk', session=cli_session(store))
+    if not need_daemon(pal, status, v):
+        return 1
+    if as_json(args, v):
+        return 0
+    cf = v['config']
+    pal.title('The helpdesk (Jira)')
+    pal.kv('switched', 'off' if not cf['on'] else
+           ('on, in the trial: nothing is sent' if cf['trial'] else 'on'))
+    pal.kv('Jira', '%s %s' % ('Cloud' if cf['variant'] == 'cloud' else 'Data Center',
+                              cf['url'] or '(not set)'))
+    pal.kv('tickets', ('issues of the project %s, type %s' % (cf['project_key'] or '?',
+                                                             cf['issue_type'] or '?'))
+           if cf['how'] == 'issue' else 'requests of the service desk %s, request type %s' % (
+               cf['servicedesk_id'] or '?', cf['request_type_id'] or '?'))
+    pal.kv('the token', 'set' if cf.get('token_set') else 'not set')
+    pal.kv('raised', '%d this hour (of %s), %d in 24 h (of %s)' % (
+        v['made_hour'], cf['per_hour'] or 'no limit', v['made_day'], cf['per_day'] or 'no limit'))
+    pal.kv('last turn', stamp(v.get('checked')) + (
+        ' - ' + v['last_error'] if v.get('last_error') else ''))
+    on = [c['id'] for c in v['categories'] if (cf['categories'].get(c['id']) or {}).get('on')]
+    pal.kv('categories on', ', '.join(on) or 'none')
+    if v['problems']:
+        pal.title('What is wrong now, and what it gets')
+        print_table(pal, ['problem', 'category', 'level', 'gets', 'why'],
+                    [[p['key'], p['category'], p['level'], p.get('ticket') or p['verdict'],
+                      p.get('why') or ''] for p in v['problems']])
+    else:
+        pal.note('  nothing is wrong now')
+    if v['tickets']:
+        pal.title('The tickets open')
+        print_table(pal, ['ticket', 'problem', 'raised', 'over'],
+                    [[t.get('ticket'), t.get('key'), stamp(t.get('made_at')),
+                      'yes, waiting to close' if t.get('gone') else ''] for t in v['tickets']])
+    return 0
+
+
+def cmd_helpdesk_try(args, pal, store):
+    """isemon --helpdesk-try: the connection to Jira tried, step by step,
+    with the settings kept - nothing is raised."""
+    status, v = api_call('/api/helpdesk/try', 'POST', {}, session=cli_session(store))
+    if not need_daemon(pal, status, v):
+        return 1
+    if as_json(args, v):
+        return 0 if v.get('ok') else 1
+    pal.title('The helpdesk (Jira): the connection')
+    for s in v.get('steps') or []:
+        (pal.good if s['ok'] else pal.bad)('%-24s %s' % (s['step'], s.get('words') or ''))
+    return 0 if v.get('ok') else 1
 
 
 # ---- Where the room goes: the disks, the logs, the database (1.10.309) -----
@@ -94212,6 +96474,10 @@ class ApiHandler(BaseHTTPRequestHandler):
         if path == '/api/rbackup' or path.startswith('/api/rbackup/'):
             return rb_route(self, method, path, one)
 
+        # The helpdesk (1.10.386): Settings -> Helpdesk (Jira).
+        if path == '/api/helpdesk' or path.startswith('/api/helpdesk/'):
+            return helpdesk_route(self, method, path, one)
+
         if path == '/api/db/engine' and method != 'POST':
             # Which database everything is kept in, and what else it could be
             # kept in. A read, because the page that says a database will not
@@ -103407,6 +105673,11 @@ def main(argv=None):
                           'opened, every file checked - nothing put back')
     act.add_argument('--rbackup-status', action='store_true', dest='rbackup_status',
                      help='the backup destinations and the last backups sent')
+    act.add_argument('--helpdesk', action='store_true',
+                     help='the helpdesk (Jira): on or not, where tickets go, the limits used, '
+                          'what each problem gets now (Settings -> Helpdesk (Jira))')
+    act.add_argument('--helpdesk-try', action='store_true', dest='helpdesk_try',
+                     help='the connection to Jira tried, step by step - nothing is raised')
     act.add_argument('--erase', metavar='WHAT', nargs='?', const='list',
                      help='erase collected data: records, otp, eduroam, bans, feeds, geo, events. '
                           'With no name it lists what there is. Never touches accounts, '
@@ -103569,6 +105840,7 @@ def main(argv=None):
         (args.backup, cmd_backup), (args.dump, cmd_dump), (bool(args.restore), cmd_restore),
         (args.rbackup_status, cmd_rbackup_status), (args.rbackup_now, cmd_rbackup_now),
         (args.rbackup_verify, cmd_rbackup_verify),
+        (args.helpdesk, cmd_helpdesk), (args.helpdesk_try, cmd_helpdesk_try),
         (bool(args.restore_bundle), cmd_restore_bundle),
         (args.rescan, cmd_rescan), (args.ptr_fill, cmd_ptr_fill),
         (bool(args.ptr), cmd_ptr), (bool(args.database), cmd_database),
