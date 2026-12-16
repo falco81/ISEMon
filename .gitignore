@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# Release signing keys never belong here.
+isemon-release-*.key
+*.key.bak
