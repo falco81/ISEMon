@@ -82587,6 +82587,21 @@ STORE_ALERT = {'at': 0.0, 'out': [], 'busy': False}
 STORE_ALERT_EVERY_S = 1800
 
 
+def storage_alerts_take(problems, at=None):
+    """What a look at the disks found, for the band and the helpdesk -
+    from every look, not only the one behind every half hour (1.10.387):
+    something put right shows as right as soon as Settings -> Disk and logs
+    or the helpdesk has looked again, not up to half an hour later."""
+    STORE_ALERT['out'] = [
+        {'key': 'storage:' + p['key'], 'level': 'crit', 'title': p['title'],
+         'says': p['says'], 'pane': 'storage', 'steps': []}
+        for p in problems or [] if p.get('level') == 'crit']
+    # ...and every one of them, the warnings too, for the helpdesk
+    # (1.10.386): the same look, not a second one.
+    STORE_ALERT['all'] = [dict(p) for p in problems or []]
+    STORE_ALERT['at'] = at or time.time()
+
+
 def storage_alerts(store):
     """What Disk and logs counts as trouble, looked at behind every half
     hour, never in the way of the status that carries it."""
@@ -82597,14 +82612,7 @@ def storage_alerts(store):
 
         def look():
             try:
-                got = storage_health(store, fresh=True)
-                STORE_ALERT['out'] = [
-                    {'key': 'storage:' + p['key'], 'level': 'crit', 'title': p['title'],
-                     'says': p['says'], 'pane': 'storage', 'steps': []}
-                    for p in got.get('problems') or [] if p.get('level') == 'crit']
-                # ...and every one of them, the warnings too, for the
-                # helpdesk (1.10.386): the same look, not a second one.
-                STORE_ALERT['all'] = [dict(p) for p in got.get('problems') or []]
+                storage_health(store, fresh=True)
             except Exception as e:                  # noqa: BLE001
                 log('looking at the disks for the alerts: %s' % str(e)[:160], 'debug')
             finally:
@@ -84139,11 +84147,15 @@ def _hd_run(store, daemon, now, problems, jira, force):
     cfg = helpdesk_config(store)
     res = {'made': 0, 'commented': 0, 'closed': 0, 'held': 0, 'trial': bool(cfg['trial']),
            'error': '', 'said': []}
-    if not cfg['on'] and not force:
+    if not cfg['on']:
+        # Off is nothing, a turn run by hand included (1.10.387): Off leaves
+        # the trial off as well, so a turn here would have raised tickets.
+        if force:
+            res['error'] = 'the helpdesk is switched off - Trial or Live first'
         return res
     st = helpdesk_state(store)
     if problems is None:
-        problems = helpdesk_problems(daemon) if daemon is not None else {}
+        problems = helpdesk_problems(daemon, fresh=force) if daemon is not None else {}
     # First seen: a delay counts from when isemon saw the problem, so a
     # restart does not raise tickets at once for what was there before it.
     seen = st.setdefault('seen', {})
@@ -84464,7 +84476,7 @@ def _hd_problems_safe(daemon):
     if daemon is None:
         return {}
     try:
-        return helpdesk_problems(daemon)
+        return helpdesk_problems(daemon, fresh=True)
     except Exception as e:                              # noqa: BLE001
         helpdesk_log_sparing('hd-view', 'the helpdesk: what is wrong now: %s' % str(e)[:200],
                              'warn', 600)
@@ -84788,9 +84800,11 @@ def _hd_tails(daemon):
     return out
 
 
-def helpdesk_problems(daemon):
+def helpdesk_problems(daemon, fresh=False):
     """{key: {level: 'bad'|'warn', node, title, said, pane, facts}} - what is
-    wrong with this isemon now."""
+    wrong with this isemon now. `fresh`: the disks looked at again (kept a
+    minute) rather than as the look behind every half hour left them - for
+    the page and a turn run by hand (1.10.387)."""
     out = {}
     node = socket.gethostname()
 
@@ -84818,7 +84832,10 @@ def helpdesk_problems(daemon):
         add('db:open', 'bad', 'the database is not open', str(e)[:300], 'db')
     # The disks: what Disk and logs counts as trouble.
     try:
-        storage_alerts(daemon.store)
+        if fresh:
+            storage_health(daemon.store)
+        else:
+            storage_alerts(daemon.store)
         for p in STORE_ALERT.get('all') or []:
             lv = {'crit': 'bad', 'warn': 'warn'}.get(p.get('level'))
             if not lv:
@@ -86175,6 +86192,7 @@ def storage_health(store, fresh=False):
                                            'path': str(BACKUP_DIR)},
                'problems': problems, 'took': round(time.time() - now, 2)}
         STORE_LAST.update(at=now, out=out)
+        storage_alerts_take(problems)
         return out
 
 

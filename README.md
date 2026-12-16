@@ -378,6 +378,18 @@ working.
   while a change waits and nothing but the buttons when all is saved,
   **Save the changes** first and **Put them back** after it, what waits
   said beside them; neither button greyed out any more.
+- **Helpdesk (Jira): Overview lists what can become a ticket.** The problems
+  of a kind switched off under What is sent, and the warnings of a kind that
+  sends only faults, are counted nowhere (the tile, the tab) and listed only
+  behind **Show N more that are not sent**.
+- **Helpdesk (Jira): Off is nothing.** Off leaves the trial off too, so
+  **Run a turn now** while switched off raised real tickets; it is now
+  greyed out there and refused by the daemon.
+- **Disk and logs as soon as it is looked at again.** Every look at the
+  disks (Settings → Disk and logs, the helpdesk's page, Run a turn now) now
+  feeds the band and the helpdesk, not only the look behind every half hour:
+  logs whose rotation was put right stop showing as soon as one of those
+  looks again (it is kept a minute).
 - The helpdesk's kinds of problem and what each one is, in Czech on the page
   as well (`tools/i18n/extract_py.py` now finds them in `HD_CATEGORIES`).
 

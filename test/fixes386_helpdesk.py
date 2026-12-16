@@ -808,6 +808,33 @@ try:
     api.stop()
 
     # ------------------------------------------------------------------------
+    print('\nOff is nothing, a turn by hand included (1.10.387)')
+    fresh(on=False, trial=False)
+    got = H.helpdesk_run(store, problems={'router:sync': P()}, force=True)
+    ok('a turn by hand while off: refused', 'switched off' in got['error'])
+    ok('...and nothing asked of Jira', requests_made(), [])
+    ok('...nor a ticket kept', H.helpdesk_state(store).get('tickets') or {}, {})
+
+    print('\nWhat the disks show is what the last look saw (1.10.387)')
+    keep = dict(H.STORE_ALERT)
+    try:
+        H.storage_alerts_take([{'key': 'unrotated', 'level': 'warn', 'title': '1 folder',
+                                'says': ''}])
+        ok('a problem the look found', [p['key'] for p in H.STORE_ALERT['all']], ['unrotated'])
+        H.storage_alerts_take([])
+        ok('...gone as soon as a look finds it put right', H.STORE_ALERT['all'], [])
+        ok('...and from the band', H.STORE_ALERT['out'], [])
+    finally:
+        H.STORE_ALERT.clear()
+        H.STORE_ALERT.update(keep)
+    src = (ROOT / 'isemon.py').read_text()
+    ok('every look at the disks feeds the band and the helpdesk',
+       'STORE_LAST.update(at=now, out=out)\n        storage_alerts_take(problems)' in src)
+    ok('the page and a turn by hand look again',
+       'return helpdesk_problems(daemon, fresh=True)' in src and
+       'helpdesk_problems(daemon, fresh=force)' in src)
+
+    # ------------------------------------------------------------------------
     print('\nThe page')
     page = (ROOT / 'web' / 'index.php').read_text()
     ok('the pane, a full administrator\'s', 'class="admin-only" data-pane="helpdesk"' in page and
@@ -821,6 +848,10 @@ try:
         ok('helpdesk-%s relayed as a write' % name, "'helpdesk-%s' => '/api/helpdesk/%s'" % (
             name, name) in re.sub(r"\s+=>", ' =>', page))
     ok('the proxy pane has its switch', "'proxy_helpdesk'" in page)
+    ok('a kind switched off is counted nowhere and listed only when asked (1.10.387)',
+       "return probs.filter(function (p) { return p.verdict !== 'off'; });" in page and
+       'probs.concat(HD.showOff ? offs : [])' in page)
+    ok('Run a turn now greyed out while off', 'if (!HD.cfg.on) {\n      turn.disabled = true;' in page)
 finally:
     try:
         SRV.shutdown()

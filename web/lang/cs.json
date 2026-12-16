@@ -10188,10 +10188,6 @@
    "source": "Everything isemon knows it needs is in place - what was refused is something its module does not cover yet. \"Put in what isemon needs\" changes nothing for it: download the report (top right) and send it, so that the module learns it.",
    "text": "Vše, o čem isemon ví, že potřebuje, je na místě - odmítnuté je něco, co jeho modul zatím nepokrývá. „Vložit, co isemon potřebuje“ na tom nic nezmění: stáhněte zprávu (vpravo nahoře) a pošlete ji, aby se to modul naučil."
   },
-  "s.everything-isemon-sees-wrong-now-and.6b66c370": {
-   "source": "Everything isemon sees wrong now, and what the helpdesk does with it - as set and saved.",
-   "text": "Vše, co isemon teď vidí špatně, a co s tím helpdesk udělá – podle uloženého nastavení."
-  },
   "s.everything-it-has-failed-at.10c94aa0": {
    "source": "Everything it has failed at",
    "text": "Vše, v čem selhala"
@@ -12535,6 +12531,10 @@
   "s.hide-it.c002485a": {
    "source": "Hide it",
    "text": "Skrýt"
+  },
+  "s.hide-them.43645eb6": {
+   "source": "Hide them",
+   "text": "Skrýt je"
   },
   "s.hide-this.0a0d9af9": {
    "source": "Hide this",
@@ -20523,6 +20523,10 @@
   "s.nothing-here-is-ever-judged.847d0997": {
    "source": "Nothing here is ever judged.",
    "text": "Nic zde se nikdy neposuzuje."
+  },
+  "s.nothing-here-makes-a-ticket-now.eae3aaf1": {
+   "source": "Nothing here makes a ticket now",
+   "text": "Nic z toho teď nezaloží tiket"
   },
   "s.nothing-here-was-changed-and-this.d0755dbd": {
    "source": "Nothing here was changed and this installation goes on as it was. Go back, put it right and start it again.",
@@ -32184,6 +32188,10 @@
    "source": "The health check",
    "text": "Kontrola stavu"
   },
+  "s.the-helpdesk-is-switched-off-trial.26dbf470": {
+   "source": "The helpdesk is switched off - Trial or Live first",
+   "text": "Helpdesk je vypnutý – nejdřív Zkouška nebo Živé"
+  },
   "s.the-helpdesk-jira-on-or-not.10cf84a9": {
    "source": "the helpdesk (Jira): on or not, where tickets go, the limits used, what each problem gets now (Settings -> Helpdesk (Jira))",
    "text": "helpdesk (Jira): zda je zapnutý, kam jdou tikety, využité limity, co teď dostane každý problém (Nastavení -> Helpdesk (Jira))"
@@ -35408,6 +35416,10 @@
    "source": "their group",
    "text": "jejich skupina"
   },
+  "s.their-kind-is-switched-off-under.ac0168bb": {
+   "source": "Their kind is switched off under What is sent, or only its faults are sent and these are warnings.",
+   "text": "Jejich kategorie je vypnutá v části Co se posílá, nebo se z ní posílají jen chyby a tohle jsou varování."
+  },
   "s.their-networks.1585db1c": {
    "source": "Their networks",
    "text": "Jejich sítě"
@@ -38459,6 +38471,10 @@
   "s.what-isemon-says-of-it.b9202d88": {
    "source": "What isemon says of it",
    "text": "Co o něm isemon říká"
+  },
+  "s.what-isemon-sees-wrong-now-that.2780fd61": {
+   "source": "What isemon sees wrong now that the helpdesk can raise, and what it does with it - as set and saved.",
+   "text": "Co isemon teď vidí špatně a helpdesk to může založit, a co s tím udělá – podle uloženého nastavení."
   },
   "s.what-isemon-sees-wrong-raised-as.815305e1": {
    "source": "What isemon sees wrong raised as tickets in Jira Service Management, Cloud or Data Center - only the worst kinds unless more are switched on; off until it is switched on, and then a trial that sends nothing.",
@@ -45034,6 +45050,10 @@
    "source": "SHA-256 {0}",
    "text": "SHA-256 {0}"
   },
+  "p.show-more-that-are-not-sent.69494f15": {
+   "source": "Show {0} more that are not sent",
+   "text": "Zobrazit dalších {0}, které se neposílají"
+  },
   "p.show-only-the-rows-with-this.fca1f2b5": {
    "source": "Show only the rows with this {0}.",
    "text": "Zobrazit jen řádky s touto hodnotou: {0}."
@@ -49257,6 +49277,10 @@
   "s.everything-here-is-saved.035b795a": {
    "source": "Everything here is saved",
    "text": "Vše zde je uloženo"
+  },
+  "s.everything-isemon-sees-wrong-now-and.6b66c370": {
+   "source": "Everything isemon sees wrong now, and what the helpdesk does with it - as set and saved.",
+   "text": "Vše, co isemon teď vidí špatně, a co s tím helpdesk udělá – podle uloženého nastavení."
   },
   "s.everything-the-directories-say-about-their.4494eefe": {
    "source": "Everything the directories say about their accounts, in one place. Both of them, folded together: a site with two domains has an account in one of them and this does not need to know which.",

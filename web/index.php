@@ -6224,6 +6224,7 @@ function srcText(el) {
 
   /* the problems now */
   .hd-probs{display:flex;flex-direction:column;gap:8px}
+  .hd-offs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
   .hd-prob{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(150px,auto) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:13px;
     border:1px solid var(--line);background:var(--panel2);border-left:4px solid var(--hd-l)}
   .hd-prob.lv-bad{--hd-l:var(--crit)}
@@ -53332,6 +53333,10 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
     return got || {id: id, title: id, says: '', icon: 'bell'};
   }
   function dirty() { return !!(HD.cfg && JSON.stringify(HD.cfg) !== HD.saved); }
+  /* What can become a ticket: not the problems of a kind switched off, nor
+     a warning where only faults are sent (1.10.387) - those are counted
+     nowhere and listed only when asked for. */
+  function sent(probs) { return probs.filter(function (p) { return p.verdict !== 'off'; }); }
   /* The pane's own save bar: shown while something here is not saved. */
   function touch() {
     var bar = $('hd-savebar');
@@ -53467,7 +53472,7 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
       b.appendChild(ic(t[2], 15));
       b.appendChild(el('span', '', t[1]));
       if (t[0] === 'overview') {
-        var n = ((HD.d && HD.d.problems) || []).length;
+        var n = sent(((HD.d && HD.d.problems) || [])).length;
         if (n) b.appendChild(data('em', 'hd-tab-n', String(n)));
       }
       b.onclick = function () { HD.tab = t[0]; draw(); };
@@ -53539,7 +53544,7 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
     h.appendChild(top);
     /* the numbers */
     var tiles = el('div', 'hd-tiles');
-    var probs = d.problems || [];
+    var probs = sent(d.problems || []);
     var waits = probs.filter(function (p) { return p.verdict === 'wait' || p.verdict === 'held' || p.verdict === 'quiet'; }).length;
     [['list', (d.tickets || []).length, 'tickets open', 'info'],
      ['bell', probs.length, 'problems now', probs.length ? 'warn' : 'ok'],
@@ -53580,18 +53585,22 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
   /* ---- Overview ------------------------------------------------------------------------------- */
   function tabOverview(b) {
     var d = HD.d;
-    var probs = (d.problems || []).slice();
-    var c1 = card('bell', 'What each problem gets now', 'Everything isemon sees wrong now, and what the helpdesk does with it - as set and saved.', 'info');
+    var all = (d.problems || []).slice();
+    var probs = sent(all);
+    var offs = all.filter(function (p) { return p.verdict === 'off'; });
+    var c1 = card('bell', 'What each problem gets now', 'What isemon sees wrong now that the helpdesk can raise, and what it does with it - as set and saved.', 'info');
     if (!probs.length) {
       var e = el('div', 'hd-empty');
       e.appendChild(ic('check', 28, 'hd-empty-ic'));
-      e.appendChild(el('b', '', 'Nothing is wrong now'));
+      e.appendChild(el('b', '', all.length ? 'Nothing here makes a ticket now' : 'Nothing is wrong now'));
       e.appendChild(el('span', 'muted', 'When something is, it is listed here with what happens to it.'));
       c1._b.appendChild(e);
     }
     var list = el('div', 'hd-probs');
-    probs.sort(function (a, z) { return (a.level === 'bad' ? 0 : 1) - (z.level === 'bad' ? 0 : 1) || a.since - z.since; });
-    probs.forEach(function (p) {
+    var order = function (a, z) { return (a.level === 'bad' ? 0 : 1) - (z.level === 'bad' ? 0 : 1) || a.since - z.since; };
+    probs.sort(order);
+    offs.sort(order);
+    probs.concat(HD.showOff ? offs : []).forEach(function (p) {
       var row = el('div', 'hd-prob lv-' + p.level);
       row.dataset.key = p.key;
       var cat = catOf(p.category);
@@ -53636,6 +53645,13 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
       list.appendChild(row);
     });
     c1._b.appendChild(list);
+    if (offs.length) {
+      var more = el('div', 'hd-offs');
+      more.appendChild(btn(HD.showOff ? 'Hide them' : tr('Show {0} more that are not sent').replace('{0}', offs.length),
+        HD.showOff ? 'up' : 'down', 'small ghost', function () { HD.showOff = !HD.showOff; draw(); }));
+      more.appendChild(el('span', 'muted small', 'Their kind is switched off under What is sent, or only its faults are sent and these are warnings.'));
+      c1._b.appendChild(more);
+    }
     b.appendChild(c1);
     /* the tickets */
     var tks = d.tickets || [];
@@ -53665,7 +53681,8 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
     /* the actions */
     var c3 = card('play', 'Now', 'A turn runs by itself every minute while the helpdesk is on.', 'violet');
     var row = el('div', 'hd-acts');
-    row.appendChild(btn('Run a turn now', 'refresh', '', function (bt) {
+    var turn = btn('Run a turn now', 'refresh', '', function (bt) {
+      if (!HD.cfg.on) { toast('The helpdesk is switched off - Trial or Live first', 'warn'); return; }
       if (dirty()) { toast('Save the settings first', 'warn'); return; }
       busy(bt, true);
       api('helpdesk-run', {}).then(function (x) {
@@ -53673,7 +53690,13 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
         toast(r.error ? r.error : tr('done: {0} raised, {1} commented, {2} closed, {3} held').replace('{0}', r.made || 0).replace('{1}', r.commented || 0).replace('{2}', r.closed || 0).replace('{3}', r.held || 0), r.error ? 'bad' : 'good');
         drawPane();
       }).catch(oops).then(function () { busy(bt, false); });
-    }));
+    });
+    /* Off is nothing, a turn by hand included (1.10.387). */
+    if (!HD.cfg.on) {
+      turn.disabled = true;
+      turn.title = 'The helpdesk is switched off - Trial or Live first';
+    }
+    row.appendChild(turn);
     row.appendChild(btn('Raise a test ticket', 'flag', 'ghost', function () {
       if (dirty()) { toast('Save the settings first', 'warn'); return; }
       confirmThen(tr('Raise a test ticket'), htmlText(tr('A real ticket is raised in Jira now, saying it is a test from isemon - whatever the trial and the limits. It can be closed at once.')), 'Raise it', function () {
