@@ -122,6 +122,16 @@ for node in ast.walk(tree):
                 for v in sub.elts:
                     if isinstance(v, ast.Constant) and isinstance(v.value, str) and ' ' in v.value:
                         add(v.value)
+    # The helpdesk's kinds of problem (1.10.386): each one's title and what it
+    # is - not its icon, prefixes or defaults.
+    if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'HD_CATEGORIES'
+                                            for t in node.targets) and \
+            isinstance(node.value, ast.List):
+        for row in node.value.elts:
+            if isinstance(row, ast.Tuple):
+                for v in row.elts[1:3]:
+                    if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                        add(v.value)
     # What a refusal says.
     if isinstance(node, ast.Call):
         f = node.func
