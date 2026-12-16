@@ -732,6 +732,10 @@
    "source": "a directory object was undeleted",
    "text": "objekt adresáře byl obnoven ze smazaných"
   },
+  "s.a-disk-filling-up-logs-that.14115a5d": {
+   "source": "A disk filling up, logs that nothing rotates, logrotate refusing to run.",
+   "text": "Zaplňující se disk, logy, které nic nerotuje, logrotate, který odmítá běžet."
+  },
   "s.a-disk-that-spins-answers-one.f9ba4488": {
    "source": "a disk that spins answers one read at a time",
    "text": "rotační disk vyřizuje jedno čtení po druhém"
@@ -1771,6 +1775,10 @@
   "s.a-second-whitelist-for-a-machine.62880c2d": {
    "source": "A second whitelist, for a machine whose whole configuration is written by something else. It means exactly what the Whitelist page means and neither wins over the other; the page is the easier of the two to read six months later. Put your own offices and your own VPN concentrators in one or the other.",
    "text": "Druhý whitelist, pro stroj, jehož celou konfiguraci zapisuje něco jiného. Znamená přesně totéž co stránka Whitelist a žádný z nich nemá přednost; stránka se za šest měsíců čte snáz. Vlastní kanceláře a vlastní VPN koncentrátory uveďte v jednom nebo druhém."
+  },
+  "s.a-security-log-of-a-domain.108ce0c0": {
+   "source": "A Security log of a domain controller was cleared, or an account that is no controller asked to replicate the directory (every password at once).",
+   "text": "Někdo vymazal Security log řadiče domény, nebo účet, který není řadič, požádal o replikaci adresáře (všechna hesla najednou)."
   },
   "s.a-self-signed-certificate-for-the.3b182f4c": {
    "source": "A self-signed certificate for the dashboard",
@@ -3408,6 +3416,10 @@
    "source": "an API key",
    "text": "API klíčem"
   },
+  "s.an-attack-on-the-domain.188f6135": {
+   "source": "An attack on the domain",
+   "text": "Útok na doménu"
+  },
   "s.an-attempt-with-no-name-at.bf6bbb43": {
    "source": "An attempt with no name at all was made",
    "text": "Byl proveden pokus úplně bez jména"
@@ -3871,6 +3883,10 @@
   "s.anything-ban-and-unban-change-the.ccc30b6c": {
    "source": "Anything: ban and unban, change the settings, talk to the router, make and change accounts.",
    "text": "Cokoli: blokovat a odblokovat, měnit nastavení, komunikovat s routerem, vytvářet a měnit účty."
+  },
+  "s.anything-else.ead90642": {
+   "source": "Anything else",
+   "text": "Cokoli dalšího"
   },
   "s.anything-in-a-line.b64c3e70": {
    "source": "anything in a line…",
@@ -7991,6 +8007,10 @@
   "s.disk.ef995260": {
    "source": "Disk",
    "text": "Disk"
+  },
+  "s.disks.2b90b686": {
+   "source": "Disks",
+   "text": "Disky"
   },
   "s.display-flex-flex-wrap-wrap-gap.30c82867": {
    "source": "display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px",
@@ -14823,6 +14843,10 @@
   "s.isemon-status.d3af700e": {
    "source": "isemon --status",
    "text": "isemon --status"
+  },
+  "s.isemon-stopped-protecting.2e0451a7": {
+   "source": "isemon stopped protecting",
+   "text": "isemon přestal chránit"
   },
   "s.isemon-stops-looking-after-it-nginx.095231f5": {
    "source": "isemon stops looking after it (nginx keeps what it has)",
@@ -26820,6 +26844,10 @@
    "source": "security",
    "text": "bezpečnostní"
   },
+  "s.security.f25ce1b8": {
+   "source": "Security",
+   "text": "Zabezpečení"
+  },
   "s.see-the-whole-list.dc60a824": {
    "source": "See the whole list…",
    "text": "Zobrazit celý seznam…"
@@ -26883,6 +26911,10 @@
   "s.selinux-refused-nothing-on-this-server.09f275c4": {
    "source": "SELinux refused nothing on this server",
    "text": "SELinux na tomto serveru nic neodmítl"
+  },
+  "s.selinux-refuses-isemon-something-that-can.2577647e": {
+   "source": "SELinux refuses isemon something that can be put right.",
+   "text": "SELinux isemonu něco odmítá a dá se to spravit."
   },
   "s.selinux.dd5c47ec": {
    "source": "selinux",
@@ -30740,6 +30772,10 @@
    "source": "The certificate the dashboard answers with, ordered from Let's Encrypt or another ACME CA and renewed by itself well before it runs out. The CA checks the name by asking it on port 80 (HTTP-01), or by a record in DNS (DNS-01) for a server it cannot see from the internet. It goes in as an uploaded one does, and the TLS settings stay as they are.",
    "text": "Certifikát, kterým dashboard odpovídá, objednaný od Let's Encrypt nebo jiné ACME CA a obnovovaný sám dlouho předtím, než vyprší. CA ověřuje jméno dotazem na portu 80 (HTTP-01), nebo záznamem v DNS (DNS-01) u serveru, který z internetu nevidí. Vloží se tak jako nahraný a nastavení TLS zůstává, jak je."
   },
+  "s.the-certificate-the-dashboard-answers-with.e458b00c": {
+   "source": "The certificate the dashboard answers with has run out, or runs out within 14 days.",
+   "text": "Certifikát, kterým dashboard odpovídá, vypršel nebo vyprší do 14 dnů."
+  },
   "s.the-certificate-the-firewall-chose.45a65876": {
    "source": "the certificate the firewall chose",
    "text": "certifikát, který zvolil firewall"
@@ -31132,6 +31168,10 @@
    "source": "The dashboard’s certificate ordered from the CA and renewed by itself. The CA checks the name: by HTTP-01 port 80 of the name must reach this server; by DNS-01 nothing has to be open. Off until switched on.",
    "text": "Certifikát dashboardu objednaný od CA a obnovovaný sám. CA ověřuje jméno: u HTTP-01 musí port 80 jména dosáhnout na tento server; u DNS-01 nemusí být otevřeno nic. Vypnuto, dokud se nezapne."
   },
+  "s.the-dashboard-s-certificate.ce0be85a": {
+   "source": "The dashboard’s certificate",
+   "text": "Certifikát dashboardu"
+  },
   "s.the-dashboard-s-files.3b544d43": {
    "source": "the dashboard’s files",
    "text": "soubory dashboardu"
@@ -31183,6 +31223,10 @@
   "s.the-database-is-left-as-it.3bd38cd4": {
    "source": "the database is left as it is",
    "text": "databáze zůstane, jak je"
+  },
+  "s.the-database-is-not-open-or.c9ca3e23": {
+   "source": "The database is not open or refuses writes, the ISE log is not there or cannot be read, the firewall is out of sync - nothing is banned until it is put right. The database sooner: after 10 minutes at the most.",
+   "text": "Databáze není otevřená nebo odmítá zápisy, ISE log chybí nebo nejde číst, firewall není sesynchronizovaný – dokud se to nespraví, nic se neblokuje. U databáze dřív: nejpozději po 10 minutách."
   },
   "s.the-database-is-not-open.8f36d6f4": {
    "source": "the database is not open",
@@ -32500,6 +32544,10 @@
    "source": "The last backup did not reach every destination",
    "text": "Poslední záloha nedošla do všech cílů"
   },
+  "s.the-last-backup-to-another-machine.f24146f6": {
+   "source": "The last backup to another machine failed.",
+   "text": "Poslední záloha na jiný stroj selhala."
+  },
   "s.the-last-backup-went-to-every.a475dff7": {
    "source": "The last backup went to every destination",
    "text": "Poslední záloha odešla do všech cílů"
@@ -33368,6 +33416,10 @@
    "source": "The other log beside it: what acme sends as acme - sign-ins, accounts, settings, backups, the portal, HA - where isemon_events is on in acme.",
    "text": "Druhý log vedle: co acme posílá jako acme - přihlášení, účty, nastavení, zálohy, portál, HA - kde je v acme zapnuté isemon_events."
   },
+  "s.the-other-patterns-of-the-domain.8f915db2": {
+   "source": "The other patterns of the domain controllers: a password spray, one account failing over and over, lockouts, somebody put into a group that runs the domain, tickets in RC4.",
+   "text": "Ostatní vzorce z řadičů domény: password spray, jeden účet, který stále selhává, zamčené účty, někdo přidaný do skupiny, která spravuje doménu, tikety v RC4."
+  },
   "s.the-otp-logs-over-tls.201c25e0": {
    "source": "The otp logs over TLS",
    "text": "Logy otp přes TLS"
@@ -33451,6 +33503,10 @@
   "s.the-parts-of-the-configuration-commands.5bb2f89f": {
    "source": "The parts of the configuration commands changed - by the management centre deploying or by somebody on the command line: an ACL, a group policy, an interface. Commands that only looked are left out.",
    "text": "Části konfigurace, které příkazy změnily - nasazením z centra správy nebo někým na příkazové řádce: ACL, group policy, rozhraní. Příkazy, které jen zobrazovaly, jsou vynechány."
+  },
+  "s.the-parts-root-installs-are-older.ffc4085d": {
+   "source": "The parts root installs are older than isemon, a step to do by hand under Upgrades.",
+   "text": "Části, které instaluje root, jsou starší než isemon – krok k ručnímu provedení v Upgrades."
   },
   "s.the-passkey-was-added.3a033858": {
    "source": "the passkey was added",
@@ -37364,6 +37420,10 @@
    "source": "Updates waiting",
    "text": "Čekající aktualizace"
   },
+  "s.updates.c76d1807": {
+   "source": "Updates",
+   "text": "Aktualizace"
+  },
   "s.updating.6cb858ee": {
    "source": "updating",
    "text": "aktualizuje se"
@@ -38408,6 +38468,10 @@
    "source": "What isemon sees wrong raised as tickets in Jira Service Management, Cloud or Data Center - only the worst kinds unless more are switched on; off until it is switched on, and then a trial that sends nothing.",
    "text": "Co isemon vidí špatně, založené jako tikety v Jira Service Management, Cloud nebo Data Center – jen nejhorší druhy, pokud se nezapnou další; vypnuté, dokud se nezapne, a pak zkouška, která nic neposílá."
   },
+  "s.what-isemon-sees-wrong-that-is.6650a9e4": {
+   "source": "What isemon sees wrong that is in none of the above.",
+   "text": "Co isemon vidí špatně a nepatří do žádné z výše uvedených."
+  },
   "s.what-isemon-sees-wrong-with-itself.27a20ca9": {
    "source": "What isemon sees wrong with itself, raised as a ticket in Jira Service Management - a request of a service desk or an issue of a project, on Jira Cloud or Data Center: one ticket a problem while it lasts, closed when it has been over long enough. Only the worst go by default - isemon no longer protecting, an attack on the domain, a disk filling up - and nothing is sent until it is switched on and out of its trial.",
    "text": "Co isemon vidí špatně sám u sebe, založené jako tiket v Jira Service Management – požadavek service desku nebo issue projektu, na Jira Cloud nebo Data Center: jeden tiket na problém, dokud trvá, uzavřený, když pominul dost dlouho. Ve výchozím stavu jdou jen ty nejhorší – isemon přestal chránit, útok na doménu, zaplňující se disk – a nic se neposílá, dokud se nezapne a neskončí zkouška."
@@ -38775,6 +38839,10 @@
   "s.what-the-domain-saw.397179e6": {
    "source": "What the domain saw",
    "text": "Co doména viděla"
+  },
+  "s.what-the-domain-says.99be4be8": {
+   "source": "What the domain says",
+   "text": "Co říká doména"
   },
   "s.what-the-domain-turned-away.4823cc02": {
    "source": "What the domain turned away",
