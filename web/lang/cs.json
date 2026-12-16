@@ -3,7 +3,7 @@
   "code": "cs",
   "name": "Čeština",
   "english": "Czech",
-  "version": "1.10.384",
+  "version": "1.10.385",
   "made": "2026-10-02",
   "about": "Texty dashboardu v češtině. Stejná ID jako en.json; měňte jen \"text\", nikdy \"source\". Prázdný text znamená: zobrazit anglicky."
  },
@@ -3824,6 +3824,10 @@
    "source": "appcat",
    "text": "appcat"
   },
+  "s.appearance.41def7a0": {
+   "source": "Appearance",
+   "text": "Vzhled"
+  },
   "s.application-control.9175c709": {
    "source": "application control",
    "text": "řízení aplikací"
@@ -3964,6 +3968,10 @@
    "source": "(as it comes) for every job step by step. rsyslog files the lines as",
    "text": "(výchozí) pro každou úlohu krok za krokem. rsyslog ukládá řádky jako"
   },
+  "s.as-it-is-now.51fdfcda": {
+   "source": "as it is now",
+   "text": "beze změny"
+  },
   "s.as-it-is-now.5acc75ce": {
    "source": "As it is now",
    "text": "Jak je to teď"
@@ -3987,6 +3995,10 @@
   "s.as-the-dashboard.6c35b880": {
    "source": "As the dashboard",
    "text": "Jako dashboard"
+  },
+  "s.as-the-device.76d83bf1": {
+   "source": "As the device",
+   "text": "Podle zařízení"
   },
   "s.as-the-dns-server-knows-it.3697dcb8": {
    "source": "As the DNS server knows it,",
@@ -4019,6 +4031,14 @@
   "s.as-the-other-logs.c829d0e7": {
    "source": "as the other logs",
    "text": "jako ostatní logy"
+  },
+  "s.as-the-server-has-it-choose.388e2ee9": {
+   "source": "As the server has it - choose Spectro yourself to choose other colours.",
+   "text": "Jako na serveru – pro jiné barvy si zvolte Spectro sami."
+  },
+  "s.as-the-server.efce44ae": {
+   "source": "As the server",
+   "text": "Jako server"
   },
   "s.as-the-source-of-a.6b5c8901": {
    "source": "as the source of a",
@@ -6184,6 +6204,22 @@
    "source": "cl",
    "text": "cl"
   },
+  "s.classic-is-the-look-isemon-has.3274ec0e": {
+   "source": "Classic is the look isemon has always had. Spectro is the look of acme’s Spectro design: flat cards, the Zalando Sans face, a light and a dark scheme. Everything works the same in both - only the look differs.",
+   "text": "Klasický je vzhled, který isemon měl vždy. Spectro je vzhled designu Spectro z acme: ploché karty, písmo Zalando Sans, světlé i tmavé barvy. Všechno funguje v obou stejně – liší se jen vzhled."
+  },
+  "s.classic-the-pages-as-they-have.dcd597ec": {
+   "source": "Classic - the pages as they have always been - or Spectro: flat surfaces, its own faces, and light, dark or as the device is. What everybody sees who has not chosen for themselves under Your account.",
+   "text": "Klasický – stránky, jak vždy vypadaly – nebo Spectro: ploché plochy, vlastní písma a světlé, tmavé nebo podle zařízení. Co vidí každý, kdo si nezvolil vlastní v Můj účet."
+  },
+  "s.classic.130cd7fe": {
+   "source": "Classic",
+   "text": "Klasický"
+  },
+  "s.classic.290b7518": {
+   "source": "classic",
+   "text": "klasický"
+  },
   "s.claude.f1dda22f": {
    "source": "claude",
    "text": "claude"
@@ -7127,6 +7163,14 @@
   "s.dap-records.2304333d": {
    "source": "DAP records",
    "text": "DAP záznamy"
+  },
+  "s.dark.3d09ba44": {
+   "source": "dark",
+   "text": "tmavé"
+  },
+  "s.dark.ae1ef014": {
+   "source": "Dark",
+   "text": "Tmavé"
   },
   "s.dashboard.f90453ec": {
    "source": "dashboard",
@@ -10768,6 +10812,10 @@
    "source": "flags",
    "text": "flags"
   },
+  "s.flat-cards-the-zalando-sans-face.9c1a00c2": {
+   "source": "Flat cards, the Zalando Sans face, words as they are written; dark, light or as the device is set.",
+   "text": "Ploché karty, písmo Zalando Sans, slova psaná, jak jsou; tmavé, světlé nebo podle nastavení zařízení."
+  },
   "s.flex.60fbb771": {
    "source": "flex",
    "text": "flex"
@@ -10920,6 +10968,10 @@
    "source": "For every local user, however the password is changed - passwd, a password run out at sign-in, these pages. Put into the server's own files: pam_pwquality, pam_pwhistory, pam_faillock and login.defs (with authselect, the features that put the modules in). Not set here, the server keeps what its system has, and nothing is written.",
    "text": "Pro každého lokálního uživatele, ať se heslo mění jakkoli – passwd, vypršené heslo při přihlášení, tyto stránky. Zapisuje se do vlastních souborů serveru: pam_pwquality, pam_pwhistory, pam_faillock a login.defs (s authselect funkce, které moduly zapnou). Když není nastaveno zde, server si ponechá to, co má jeho systém, a nic se nezapisuje."
   },
+  "s.for-everybody.29461347": {
+   "source": "For everybody",
+   "text": "Pro všechny"
+  },
   "s.for-good-every-time.d1a40776": {
    "source": "for good, every time",
    "text": "pokaždé natrvalo"
@@ -10975,6 +11027,10 @@
   "s.for-which-firewall.cbdaa2b2": {
    "source": "For which firewall",
    "text": "Pro který firewall"
+  },
+  "s.for-you-alone.971f90c3": {
+   "source": "For you alone",
+   "text": "Jen pro vás"
   },
   "s.for.f7880600": {
    "source": "For",
@@ -12792,6 +12848,14 @@
    "source": "how the keys were agreed",
    "text": "jak byly dohodnuty klíče"
   },
+  "s.how-the-pages-look-classic-as.fed0d2cc": {
+   "source": "How the pages look: Classic, as they always have, or Spectro - light, dark or as the device is. For everybody, and for you alone.",
+   "text": "Jak stránky vypadají: Klasický, jak vždy, nebo Spectro – světlé, tmavé nebo podle zařízení. Pro všechny i jen pro vás."
+  },
+  "s.how-the-pages-look.0dedf913": {
+   "source": "How the pages look",
+   "text": "Jak stránky vypadají"
+  },
   "s.how-the-renewals-went-by-the.cec0fbac": {
    "source": "How the renewals went, by the source they were issued from.",
    "text": "Jak dopadly obnovy podle zdroje, ze kterého byly vydány."
@@ -14588,6 +14652,10 @@
    "source": "Its checks",
    "text": "Jeho kontroly"
   },
+  "s.its-colours-for-everybody.610dc069": {
+   "source": "Its colours, for everybody",
+   "text": "Jeho barvy, pro všechny"
+  },
   "s.its-configuration-is-not-readable-or.9c9596bf": {
    "source": "its configuration is not readable, or not one of isemon",
    "text": "její konfigurace není čitelná, nebo to není konfigurace isemonu"
@@ -15171,6 +15239,10 @@
   "s.kept-sealed-type-a-new-one.a7f3eca7": {
    "source": "Kept, sealed. Type a new one to change it.",
    "text": "Uloženo, zapečetěné. Pro změnu napište nové."
+  },
+  "s.kept-with-your-account-on-every.733503f1": {
+   "source": "Kept with your account, on every device you sign in on; this browser remembers it for the sign-in page too. \"As the server\" follows what is set for everybody.",
+   "text": "Uloženo u vašeho účtu, na každém zařízení, kde se přihlásíte; tento prohlížeč si to pamatuje i pro přihlašovací stránku. „Jako server“ se řídí tím, co je nastaveno pro všechny."
   },
   "s.kept.1e61fe1e": {
    "source": "kept",
@@ -16003,6 +16075,18 @@
   "s.liechtenstein.b0ddce0f": {
    "source": "Liechtenstein",
    "text": "Lichtenštejnsko"
+  },
+  "s.light-or-dark-as-the-device.e5cb9deb": {
+   "source": "Light or dark as the device is set, and it changes with it.",
+   "text": "Světlé nebo tmavé podle nastavení zařízení, a mění se s ním."
+  },
+  "s.light.a36ef8ab": {
+   "source": "Light",
+   "text": "Světlé"
+  },
+  "s.light.dfccc06f": {
+   "source": "light",
+   "text": "světlé"
   },
   "s.limit.e4d68c5a": {
    "source": "limit",
@@ -21268,6 +21352,10 @@
    "source": "only a full admin changes another account’s passkeys",
    "text": "passkeys jiného účtu mění jen plný administrátor"
   },
+  "s.only-a-full-admin-changes-this.7033f034": {
+   "source": "Only a full admin changes this.",
+   "text": "Mění to jen plný administrátor."
+  },
   "s.only-a-full-admin-sees-another.6a55604c": {
    "source": "only a full admin sees another account’s passkeys",
    "text": "passkeys jiného účtu vidí jen plný administrátor"
@@ -25540,6 +25628,10 @@
    "source": "Save",
    "text": "Uložte"
   },
+  "s.saved-everybody-who-has-not-chosen.a917818a": {
+   "source": "saved: everybody who has not chosen their own sees it from now on",
+   "text": "uloženo: od teď to vidí každý, kdo si nezvolil vlastní"
+  },
   "s.saved-on-this-dashboard-wins-over.7ac5120c": {
    "source": "saved on this dashboard — wins over config.json",
    "text": "uloženo v tomto dashboardu — má přednost před config.json"
@@ -26400,6 +26492,10 @@
    "source": "Shown here and as the comment of the rule in iptables.",
    "text": "Zobrazí se zde a jako komentář pravidla v iptables."
   },
+  "s.shown-to-you-now.c8c54901": {
+   "source": "Shown to you now:",
+   "text": "Teď vidíte:"
+  },
   "s.shows-the-card-going-back-to.4065fd27": {
    "source": "Shows the card Going back to an older version below, and lets it be done - here, with isemon --downgrade and in the console. Only as far back as can still run on the database as it is; the database is never copied or put back. Off, nothing goes back but by hand.",
    "text": "Zobrazí níže kartu Návrat ke starší verzi a dovolí ho provést – zde, příkazem isemon --downgrade i v konzoli. Jen tak daleko, aby starší verze ještě uměla běžet nad databází tak, jak je; databáze se nikdy nekopíruje ani neobnovuje. Vypnuto: zpět se dá jen ručně."
@@ -27115,6 +27211,14 @@
   "s.spares-every-address-in-it-and.94e3466a": {
    "source": "spares every address in it, and",
    "text": "ušetří každou adresu v něm, a"
+  },
+  "s.spectro.bb4956b2": {
+   "source": "spectro",
+   "text": "spectro"
+  },
+  "s.spectro.d8b0eed7": {
+   "source": "Spectro",
+   "text": "Spectro"
   },
   "s.spi.576bfa95": {
    "source": "SPI",
@@ -29640,6 +29744,10 @@
    "source": "The ciphers it uses",
    "text": "Použité šifry"
   },
+  "s.the-classic-look-is-always-dark.da33de69": {
+   "source": "The Classic look is always dark.",
+   "text": "Klasický vzhled je vždy tmavý."
+  },
   "s.the-client-software.5ff91869": {
    "source": "The client software",
    "text": "Klientský software"
@@ -29687,6 +29795,10 @@
   "s.the-code-was-wrong-confirming-a.5c2f1148": {
    "source": "the code was wrong confirming a new token",
    "text": "chybný kód při potvrzování nového tokenu"
+  },
+  "s.the-colours-of-the-spectro-look.57c53f04": {
+   "source": "The colours of the Spectro look",
+   "text": "Barvy vzhledu Spectro"
   },
   "s.the-columns-of-this-card-or.eb67b9e5": {
    "source": "The columns of this card — or type a word to find it anywhere",
@@ -31508,6 +31620,18 @@
    "source": "The longest any ban may be (min)",
    "text": "Nejdelší možná blokace (min)"
   },
+  "s.the-look-every-page-opens-in.6aa38eb6": {
+   "source": "The look every page opens in - the sign-in page too - until somebody chooses their own below. On the server: isemon --set ui_look=spectro, isemon --set ui_theme=light.",
+   "text": "Vzhled, ve kterém se otevírá každá stránka – i přihlašovací – dokud si někdo nezvolí vlastní níže. Na serveru: isemon --set ui_look=spectro, isemon --set ui_theme=light."
+  },
+  "s.the-look-isemon-has-always-had.c0769dd8": {
+   "source": "The look isemon has always had: dark, with the system’s own face.",
+   "text": "Vzhled, který isemon měl vždy: tmavý, s písmem systému."
+  },
+  "s.the-look-of-the-pages-for.18868c38": {
+   "source": "The look of the pages, for everybody",
+   "text": "Vzhled stránek, pro všechny"
+  },
   "s.the-mac-it-shows-outside.aad71a91": {
    "source": "The MAC it shows outside",
    "text": "MAC, kterou ukazuje navenek"
@@ -33295,6 +33419,10 @@
   "s.the-span-those-failures-are-counted.eb209444": {
    "source": "The span those failures are counted over.",
    "text": "Období, za které se tato selhání počítají."
+  },
+  "s.the-spectro-look-s-colours-dark.2e85e0bb": {
+   "source": "The Spectro look's colours: dark, light, or as the device is set (and as it changes, without the page being opened again). The Classic look is dark whatever this says.",
+   "text": "Barvy vzhledu Spectro: tmavé, světlé nebo podle nastavení zařízení (a jak se mění, bez znovuotevření stránky). Klasický vzhled je tmavý bez ohledu na toto nastavení."
   },
   "s.the-spn-on.58c0a9ef": {
    "source": ", the SPN on",
@@ -36115,6 +36243,14 @@
   "s.use-face-id.f3ef71ec": {
    "source": "Use Face ID",
    "text": "Použít Face ID"
+  },
+  "s.use-it-for-everybody.350a1583": {
+   "source": "Use it for everybody",
+   "text": "Použít pro všechny"
+  },
+  "s.use-it-for-me.8c54402b": {
+   "source": "Use it for me",
+   "text": "Použít pro mě"
   },
   "s.use-my-own-authority.95e67319": {
    "source": "Use my own authority",

@@ -3,8 +3,8 @@
   "code": "en",
   "name": "English",
   "english": "English",
-  "version": "1.10.384",
-  "made": "2026-12-10",
+  "version": "1.10.385",
+  "made": "2026-12-16",
   "about": "The words of the dashboard in English. Every other language file has the same IDs. Change \"text\", never \"source\": the source is what the page is looked through for."
  },
  "strings": {
@@ -3824,6 +3824,10 @@
    "source": "appcat",
    "text": "appcat"
   },
+  "s.appearance.41def7a0": {
+   "source": "Appearance",
+   "text": "Appearance"
+  },
   "s.application-control.9175c709": {
    "source": "application control",
    "text": "application control"
@@ -3964,6 +3968,10 @@
    "source": "(as it comes) for every job step by step. rsyslog files the lines as",
    "text": "(as it comes) for every job step by step. rsyslog files the lines as"
   },
+  "s.as-it-is-now.51fdfcda": {
+   "source": "as it is now",
+   "text": "as it is now"
+  },
   "s.as-it-is-now.5acc75ce": {
    "source": "As it is now",
    "text": "As it is now"
@@ -3987,6 +3995,10 @@
   "s.as-the-dashboard.6c35b880": {
    "source": "As the dashboard",
    "text": "As the dashboard"
+  },
+  "s.as-the-device.76d83bf1": {
+   "source": "As the device",
+   "text": "As the device"
   },
   "s.as-the-dns-server-knows-it.3697dcb8": {
    "source": "As the DNS server knows it,",
@@ -4019,6 +4031,14 @@
   "s.as-the-other-logs.c829d0e7": {
    "source": "as the other logs",
    "text": "as the other logs"
+  },
+  "s.as-the-server-has-it-choose.388e2ee9": {
+   "source": "As the server has it - choose Spectro yourself to choose other colours.",
+   "text": "As the server has it - choose Spectro yourself to choose other colours."
+  },
+  "s.as-the-server.efce44ae": {
+   "source": "As the server",
+   "text": "As the server"
   },
   "s.as-the-source-of-a.6b5c8901": {
    "source": "as the source of a",
@@ -6184,6 +6204,22 @@
    "source": "cl",
    "text": "cl"
   },
+  "s.classic-is-the-look-isemon-has.3274ec0e": {
+   "source": "Classic is the look isemon has always had. Spectro is the look of acme’s Spectro design: flat cards, the Zalando Sans face, a light and a dark scheme. Everything works the same in both - only the look differs.",
+   "text": "Classic is the look isemon has always had. Spectro is the look of acme’s Spectro design: flat cards, the Zalando Sans face, a light and a dark scheme. Everything works the same in both - only the look differs."
+  },
+  "s.classic-the-pages-as-they-have.dcd597ec": {
+   "source": "Classic - the pages as they have always been - or Spectro: flat surfaces, its own faces, and light, dark or as the device is. What everybody sees who has not chosen for themselves under Your account.",
+   "text": "Classic - the pages as they have always been - or Spectro: flat surfaces, its own faces, and light, dark or as the device is. What everybody sees who has not chosen for themselves under Your account."
+  },
+  "s.classic.130cd7fe": {
+   "source": "Classic",
+   "text": "Classic"
+  },
+  "s.classic.290b7518": {
+   "source": "classic",
+   "text": "classic"
+  },
   "s.claude.f1dda22f": {
    "source": "claude",
    "text": "claude"
@@ -7127,6 +7163,14 @@
   "s.dap-records.2304333d": {
    "source": "DAP records",
    "text": "DAP records"
+  },
+  "s.dark.3d09ba44": {
+   "source": "dark",
+   "text": "dark"
+  },
+  "s.dark.ae1ef014": {
+   "source": "Dark",
+   "text": "Dark"
   },
   "s.dashboard.f90453ec": {
    "source": "dashboard",
@@ -10768,6 +10812,10 @@
    "source": "flags",
    "text": "flags"
   },
+  "s.flat-cards-the-zalando-sans-face.9c1a00c2": {
+   "source": "Flat cards, the Zalando Sans face, words as they are written; dark, light or as the device is set.",
+   "text": "Flat cards, the Zalando Sans face, words as they are written; dark, light or as the device is set."
+  },
   "s.flex.60fbb771": {
    "source": "flex",
    "text": "flex"
@@ -10920,6 +10968,10 @@
    "source": "For every local user, however the password is changed - passwd, a password run out at sign-in, these pages. Put into the server's own files: pam_pwquality, pam_pwhistory, pam_faillock and login.defs (with authselect, the features that put the modules in). Not set here, the server keeps what its system has, and nothing is written.",
    "text": "For every local user, however the password is changed - passwd, a password run out at sign-in, these pages. Put into the server's own files: pam_pwquality, pam_pwhistory, pam_faillock and login.defs (with authselect, the features that put the modules in). Not set here, the server keeps what its system has, and nothing is written."
   },
+  "s.for-everybody.29461347": {
+   "source": "For everybody",
+   "text": "For everybody"
+  },
   "s.for-good-every-time.d1a40776": {
    "source": "for good, every time",
    "text": "for good, every time"
@@ -10975,6 +11027,10 @@
   "s.for-which-firewall.cbdaa2b2": {
    "source": "For which firewall",
    "text": "For which firewall"
+  },
+  "s.for-you-alone.971f90c3": {
+   "source": "For you alone",
+   "text": "For you alone"
   },
   "s.for.f7880600": {
    "source": "For",
@@ -12792,6 +12848,14 @@
    "source": "how the keys were agreed",
    "text": "how the keys were agreed"
   },
+  "s.how-the-pages-look-classic-as.fed0d2cc": {
+   "source": "How the pages look: Classic, as they always have, or Spectro - light, dark or as the device is. For everybody, and for you alone.",
+   "text": "How the pages look: Classic, as they always have, or Spectro - light, dark or as the device is. For everybody, and for you alone."
+  },
+  "s.how-the-pages-look.0dedf913": {
+   "source": "How the pages look",
+   "text": "How the pages look"
+  },
   "s.how-the-renewals-went-by-the.cec0fbac": {
    "source": "How the renewals went, by the source they were issued from.",
    "text": "How the renewals went, by the source they were issued from."
@@ -14588,6 +14652,10 @@
    "source": "Its checks",
    "text": "Its checks"
   },
+  "s.its-colours-for-everybody.610dc069": {
+   "source": "Its colours, for everybody",
+   "text": "Its colours, for everybody"
+  },
   "s.its-configuration-is-not-readable-or.9c9596bf": {
    "source": "its configuration is not readable, or not one of isemon",
    "text": "its configuration is not readable, or not one of isemon"
@@ -15171,6 +15239,10 @@
   "s.kept-sealed-type-a-new-one.a7f3eca7": {
    "source": "Kept, sealed. Type a new one to change it.",
    "text": "Kept, sealed. Type a new one to change it."
+  },
+  "s.kept-with-your-account-on-every.733503f1": {
+   "source": "Kept with your account, on every device you sign in on; this browser remembers it for the sign-in page too. \"As the server\" follows what is set for everybody.",
+   "text": "Kept with your account, on every device you sign in on; this browser remembers it for the sign-in page too. \"As the server\" follows what is set for everybody."
   },
   "s.kept.1e61fe1e": {
    "source": "kept",
@@ -16003,6 +16075,18 @@
   "s.liechtenstein.b0ddce0f": {
    "source": "Liechtenstein",
    "text": "Liechtenstein"
+  },
+  "s.light-or-dark-as-the-device.e5cb9deb": {
+   "source": "Light or dark as the device is set, and it changes with it.",
+   "text": "Light or dark as the device is set, and it changes with it."
+  },
+  "s.light.a36ef8ab": {
+   "source": "Light",
+   "text": "Light"
+  },
+  "s.light.dfccc06f": {
+   "source": "light",
+   "text": "light"
   },
   "s.limit.e4d68c5a": {
    "source": "limit",
@@ -21268,6 +21352,10 @@
    "source": "only a full admin changes another account’s passkeys",
    "text": "only a full admin changes another account’s passkeys"
   },
+  "s.only-a-full-admin-changes-this.7033f034": {
+   "source": "Only a full admin changes this.",
+   "text": "Only a full admin changes this."
+  },
   "s.only-a-full-admin-sees-another.6a55604c": {
    "source": "only a full admin sees another account’s passkeys",
    "text": "only a full admin sees another account’s passkeys"
@@ -25540,6 +25628,10 @@
    "source": "Save",
    "text": "Save"
   },
+  "s.saved-everybody-who-has-not-chosen.a917818a": {
+   "source": "saved: everybody who has not chosen their own sees it from now on",
+   "text": "saved: everybody who has not chosen their own sees it from now on"
+  },
   "s.saved-on-this-dashboard-wins-over.7ac5120c": {
    "source": "saved on this dashboard — wins over config.json",
    "text": "saved on this dashboard — wins over config.json"
@@ -26400,6 +26492,10 @@
    "source": "Shown here and as the comment of the rule in iptables.",
    "text": "Shown here and as the comment of the rule in iptables."
   },
+  "s.shown-to-you-now.c8c54901": {
+   "source": "Shown to you now:",
+   "text": "Shown to you now:"
+  },
   "s.shows-the-card-going-back-to.4065fd27": {
    "source": "Shows the card Going back to an older version below, and lets it be done - here, with isemon --downgrade and in the console. Only as far back as can still run on the database as it is; the database is never copied or put back. Off, nothing goes back but by hand.",
    "text": "Shows the card Going back to an older version below, and lets it be done - here, with isemon --downgrade and in the console. Only as far back as can still run on the database as it is; the database is never copied or put back. Off, nothing goes back but by hand."
@@ -27115,6 +27211,14 @@
   "s.spares-every-address-in-it-and.94e3466a": {
    "source": "spares every address in it, and",
    "text": "spares every address in it, and"
+  },
+  "s.spectro.bb4956b2": {
+   "source": "spectro",
+   "text": "spectro"
+  },
+  "s.spectro.d8b0eed7": {
+   "source": "Spectro",
+   "text": "Spectro"
   },
   "s.spi.576bfa95": {
    "source": "SPI",
@@ -29640,6 +29744,10 @@
    "source": "The ciphers it uses",
    "text": "The ciphers it uses"
   },
+  "s.the-classic-look-is-always-dark.da33de69": {
+   "source": "The Classic look is always dark.",
+   "text": "The Classic look is always dark."
+  },
   "s.the-client-software.5ff91869": {
    "source": "The client software",
    "text": "The client software"
@@ -29687,6 +29795,10 @@
   "s.the-code-was-wrong-confirming-a.5c2f1148": {
    "source": "the code was wrong confirming a new token",
    "text": "the code was wrong confirming a new token"
+  },
+  "s.the-colours-of-the-spectro-look.57c53f04": {
+   "source": "The colours of the Spectro look",
+   "text": "The colours of the Spectro look"
   },
   "s.the-columns-of-this-card-or.eb67b9e5": {
    "source": "The columns of this card — or type a word to find it anywhere",
@@ -31508,6 +31620,18 @@
    "source": "The longest any ban may be (min)",
    "text": "The longest any ban may be (min)"
   },
+  "s.the-look-every-page-opens-in.6aa38eb6": {
+   "source": "The look every page opens in - the sign-in page too - until somebody chooses their own below. On the server: isemon --set ui_look=spectro, isemon --set ui_theme=light.",
+   "text": "The look every page opens in - the sign-in page too - until somebody chooses their own below. On the server: isemon --set ui_look=spectro, isemon --set ui_theme=light."
+  },
+  "s.the-look-isemon-has-always-had.c0769dd8": {
+   "source": "The look isemon has always had: dark, with the system’s own face.",
+   "text": "The look isemon has always had: dark, with the system’s own face."
+  },
+  "s.the-look-of-the-pages-for.18868c38": {
+   "source": "The look of the pages, for everybody",
+   "text": "The look of the pages, for everybody"
+  },
   "s.the-mac-it-shows-outside.aad71a91": {
    "source": "The MAC it shows outside",
    "text": "The MAC it shows outside"
@@ -33295,6 +33419,10 @@
   "s.the-span-those-failures-are-counted.eb209444": {
    "source": "The span those failures are counted over.",
    "text": "The span those failures are counted over."
+  },
+  "s.the-spectro-look-s-colours-dark.2e85e0bb": {
+   "source": "The Spectro look's colours: dark, light, or as the device is set (and as it changes, without the page being opened again). The Classic look is dark whatever this says.",
+   "text": "The Spectro look's colours: dark, light, or as the device is set (and as it changes, without the page being opened again). The Classic look is dark whatever this says."
   },
   "s.the-spn-on.58c0a9ef": {
    "source": ", the SPN on",
@@ -36115,6 +36243,14 @@
   "s.use-face-id.f3ef71ec": {
    "source": "Use Face ID",
    "text": "Use Face ID"
+  },
+  "s.use-it-for-everybody.350a1583": {
+   "source": "Use it for everybody",
+   "text": "Use it for everybody"
+  },
+  "s.use-it-for-me.8c54402b": {
+   "source": "Use it for me",
+   "text": "Use it for me"
   },
   "s.use-my-own-authority.95e67319": {
    "source": "Use my own authority",

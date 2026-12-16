@@ -45,7 +45,7 @@ dashboard reads. Every part of it is also a command:
 """
 
 # Bumped by hand with every change to this file.
-__version__ = '1.10.384'
+__version__ = '1.10.385'
 # How far back it is safe to go from this version (1.10.232): the oldest one
 # that can still run on a database this version has used - the same tables,
 # the same columns, nothing written that it would misread. Going back to it
@@ -1046,6 +1046,11 @@ DEFAULTS = {
     'db_split_whole_days': 1,
     'site_name': '',              # what to call this installation on the page
     'perf_meter': 0,              # the performance meter of the header (1.10.300)
+    # The page's look (1.10.385): the Classic one - the page as it always was -
+    # unless Spectro is chosen here; and Spectro's colours. Each person may
+    # choose their own under Your account.
+    'ui_look': 'classic',
+    'ui_theme': 'dark',
     'api_port': 9851,
     'debug': False,
     # ...and WHAT to write down while it is on. One switch a thing, so any
@@ -22799,6 +22804,10 @@ CREATE TABLE IF NOT EXISTS mac_vendors (
 # config.json and nowhere else.
 
 ENGINES = ('sqlite', 'mariadb', 'postgres')
+# The pages' looks and the Spectro look's colours (1.10.385); the first of
+# each is what there was before.
+UI_LOOKS = ('classic', 'spectro')
+UI_THEMES = ('dark', 'light', 'system')
 ENGINE_WORDS = {'sqlite': 'the file on this machine',
                 'mariadb': 'MariaDB', 'postgres': 'PostgreSQL'}
 ENGINE_PORTS = {'sqlite': 0, 'mariadb': 3306, 'postgres': 5432}
@@ -65631,6 +65640,7 @@ class Daemon(object):
         'proxy_acme_dns': (0, 1), 'proxy_lists': (0, 1), 'proxy_geo': (0, 1), 'proxy_mac': (0, 1),
         'db_split': (0, 1), 'db_split_whole_days': (0, 1),
         'site_name': 'str', 'perf_meter': (0, 1), 'api_port': (1, 65535), 'debug': (0, 1),
+        'ui_look': UI_LOOKS, 'ui_theme': UI_THEMES,
         'debug_sql': (0, 1), 'debug_ldap': (0, 1), 'debug_api': (0, 1),
         'debug_logs': (0, 1), 'debug_router': (0, 1),
         'db_engine': ENGINES, 'db_host': 'str', 'db_port': (0, 65535),
@@ -65986,6 +65996,8 @@ class Daemon(object):
         'db_timeout_s': 'Give up reaching it after (s)',
         'site_name': 'What to call this installation',
         'perf_meter': 'The performance meter in the header',
+        'ui_look': 'The look of the pages, for everybody',
+        'ui_theme': 'Its colours, for everybody',
         'api_port': 'The daemon answers on port',
         'debug': 'Write down everything it does (loud)',
         'debug_sql': 'Write down: every statement put to the database',
@@ -67335,6 +67347,12 @@ class Daemon(object):
                        'hold the address of itself.' % CONFIG_FILE,
         'db_timeout_s': 'How long to wait for that server before giving up on one attempt.',
         'site_name': 'What to call this installation at the top of the page.',
+        'ui_look': 'Classic - the pages as they have always been - or Spectro: flat surfaces, '
+                   'its own faces, and light, dark or as the device is. What everybody sees '
+                   'who has not chosen for themselves under Your account.',
+        'ui_theme': 'The Spectro look\'s colours: dark, light, or as the device is set (and as '
+                    'it changes, without the page being opened again). The Classic look is dark '
+                    'whatever this says.',
         'perf_meter': 'How busy the server is - the processor, the memory, the disks and the '
                       'network - beside the state at the top of the page, every 5 s, with the '
                       'cores, the temperatures, the disks and the processes behind each number. '
@@ -69109,6 +69127,9 @@ class Daemon(object):
             # The performance meter of the header (1.10.300): off, the page
             # draws none and asks nothing.
             'perf_meter': bool(int(CONFIG.get('perf_meter') or 0)),
+            # The look of the pages for everybody (1.10.385).
+            'ui_look': CONFIG.get('ui_look') if CONFIG.get('ui_look') in UI_LOOKS else 'classic',
+            'ui_theme': CONFIG.get('ui_theme') if CONFIG.get('ui_theme') in UI_THEMES else 'dark',
             'acmelog_attention': (self.held('acmelog/attention', 30, self.store.acme_attention)
                                   if self.acmelog_on() else 0),
             'eduroam_on': self.eduroam_on(),
@@ -84143,7 +84164,10 @@ def pk_client_data(raw, kind, user, host, session):
 
 # What a person may choose for the performance meter (1.10.297).
 PREF_CHOICES = {'hload': ('off', 'graphs', 'pills', 'line', 'rings'),
-                'hpanel': ('tiles', 'table', 'map', 'wide', 'off')}
+                'hpanel': ('tiles', 'table', 'map', 'wide', 'off'),
+                # ...and the look of the pages, and its colours, for themselves
+                # (1.10.385); none chosen is the server's.
+                'look': UI_LOOKS, 'theme': UI_THEMES}
 
 
 _HALVES_AT = [0.0]

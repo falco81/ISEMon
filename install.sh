@@ -1927,6 +1927,12 @@ if [[ -n "$DO_UPGRADE" ]]; then
         run install -D -m 0644 "$SOURCE_DIR/web/apple-touch-icon.png" "$WEB_DIR/apple-touch-icon.png"
         run rm -rf "$WEB_DIR/flags"
         run cp -r "$SOURCE_DIR/web/flags" "$WEB_DIR/flags"
+        # The Spectro look and its faces (1.10.385): files of the page's own,
+        # replaced whole like the flags.
+        for extra in looks fonts; do
+            run rm -rf "$WEB_DIR/$extra"
+            [[ -d "$SOURCE_DIR/web/$extra" ]] && run cp -r "$SOURCE_DIR/web/$extra" "$WEB_DIR/$extra"
+        done
         # The languages of the page. Ours are put there afresh; a file
         # somebody added of their own (de.json, say) is left where it is.
         if [[ -d "$SOURCE_DIR/web/lang" ]]; then
@@ -2397,6 +2403,10 @@ if [[ -n "$WITH_WEB" ]]; then
     run install -D -m 0644 "$SOURCE_DIR/web/apple-touch-icon.png" "$WEB_DIR/apple-touch-icon.png"
     run rm -rf "$WEB_DIR/flags"
     run cp -r "$SOURCE_DIR/web/flags" "$WEB_DIR/flags"
+    for extra in looks fonts; do
+        run rm -rf "$WEB_DIR/$extra"
+        [[ -d "$SOURCE_DIR/web/$extra" ]] && run cp -r "$SOURCE_DIR/web/$extra" "$WEB_DIR/$extra"
+    done
     if [[ -d "$SOURCE_DIR/web/lang" ]]; then
         run install -d -m 0755 "$WEB_DIR/lang"
         run cp -f "$SOURCE_DIR"/web/lang/*.json "$WEB_DIR/lang/"

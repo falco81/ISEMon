@@ -166,6 +166,61 @@ function isemon_lang_pick(?array $me): string
     return ($want !== '' && isset($langs[$want])) ? $want : 'en';
 }
 
+/** The page's look (1.10.385, from acme's Spectro UI kit): "classic" - the
+    page as it always was, and the default - or "spectro"; and the Spectro
+    look's colours, "dark", "light" or "system" (the device's own). The
+    person's own choice, then this browser's (when nobody is signed in), then
+    the server's (Settings, Appearance); anything else is the default. */
+const ISEMON_LOOKS  = ['classic', 'spectro'];
+const ISEMON_THEMES = ['dark', 'light', 'system'];
+function isemon_look_pick(?array $me, ?array $server): array
+{
+    $out = [];
+    foreach (['look' => ISEMON_LOOKS, 'theme' => ISEMON_THEMES] as $k => $ok) {
+        $want = '';
+        /* An account's choices can come as an object (none at all): never read
+           as an array then. */
+        if ($me && isset($me['prefs']) && is_array($me['prefs'])) {
+            $want = (string) ($me['prefs'][$k] ?? '');
+        }
+        if ($want === '' && !$me) {
+            $want = (string) ($_COOKIE['isemon_' . $k] ?? '');
+        }
+        if ($want === '' || !in_array($want, $ok, true)) {
+            $want = (string) (is_array($server) ? ($server['ui_' . $k] ?? '') : '');
+        }
+        $out[$k] = in_array($want, $ok, true) ? $want : $ok[0];
+    }
+    return $out;
+}
+
+/** A person's own look and colours as kept with the account: '' each where
+    they follow the server. */
+function isemon_look_own(?array $me): array
+{
+    $p = ($me && isset($me['prefs']) && is_array($me['prefs'])) ? $me['prefs'] : [];
+    $look = (string) ($p['look'] ?? '');
+    $theme = (string) ($p['theme'] ?? '');
+    return ['look' => in_array($look, ISEMON_LOOKS, true) ? $look : '',
+            'theme' => in_array($theme, ISEMON_THEMES, true) ? $theme : ''];
+}
+
+/** The look and colours set for everybody, as the daemon said them. */
+function isemon_look_server($status): array
+{
+    $look = is_array($status) ? (string) ($status['ui_look'] ?? '') : '';
+    $theme = is_array($status) ? (string) ($status['ui_theme'] ?? '') : '';
+    return ['look' => in_array($look, ISEMON_LOOKS, true) ? $look : ISEMON_LOOKS[0],
+            'theme' => in_array($theme, ISEMON_THEMES, true) ? $theme : ISEMON_THEMES[0]];
+}
+
+/** Where one of the Spectro look's stylesheets is, with when it was written
+    so a browser never keeps an older one. */
+function isemon_look_css(string $file): string
+{
+    return 'looks/spectro/' . $file . '?v=' . (int) @filemtime(__DIR__ . '/looks/spectro/' . $file);
+}
+
 /** The file of one language, cut down to what a browser needs: every text
     that says something other than the English it stands for, keyed by that
     English. null when there is no such file or it cannot be read - and then
@@ -1254,6 +1309,23 @@ if ($me && ($_COOKIE['isemon_lang'] ?? '') !== $lang) {
         'samesite' => 'Strict',
     ]);
 }
+/* The look (1.10.385): chosen as the language is, and remembered by this
+   browser the same way, so the sign-in page after signing out is drawn in it. */
+$look    = isemon_look_pick($me, is_array($initial) ? $initial : null);
+$spectro = $look['look'] === 'spectro';
+if ($me) {
+    foreach ($look as $k => $v) {
+        if (($_COOKIE['isemon_' . $k] ?? '') !== $v) {
+            setcookie('isemon_' . $k, $v, [
+                'expires'  => time() + 365 * 86400,
+                'path'     => '/',
+                'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+                'httponly' => false,
+                'samesite' => 'Strict',
+            ]);
+        }
+    }
+}
 /* English first, being what the page is written in; then the others. */
 $lang_list = [isset($langs['en'])
     ? ['code' => 'en', 'name' => $langs['en']['name'], 'english' => $langs['en']['english']]
@@ -1266,7 +1338,7 @@ foreach ($langs as $one) {
 }
 ?>
 <!doctype html>
-<html lang="<?= h($lang) ?>" class="app-shell-root<?= $lang_load ? ' i18n-wait' : '' ?>">
+<html lang="<?= h($lang) ?>" class="app-shell-root<?= $lang_load ? ' i18n-wait' : '' ?>"<?php if ($spectro): ?> data-look="spectro" data-theme="<?= h($look['theme']) ?>"<?php endif; ?>>
 <head>
 <meta charset="utf-8">
 <?php if ($lang_load): ?>
@@ -1780,7 +1852,14 @@ function srcText(el) {
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<?php if (!$spectro): ?>
 <meta name="theme-color" content="#0d1117">
+<?php elseif ($look['theme'] === 'system'): ?>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c2024">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f9fb">
+<?php else: ?>
+<meta name="theme-color" content="<?= $look['theme'] === 'light' ? '#f6f9fb' : '#1c2024' ?>">
+<?php endif; ?>
 <title><?= h($title) ?> — <?= h($host) ?></title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <?php /* The icon of a shortcut on a home screen (1.10.302): Safari on an iPad
@@ -5903,7 +5982,101 @@ function srcText(el) {
      does not fit a row of its own under it - nothing else moves. */
   @media (max-width:2050px){.hload.look-graphs .hl-spark{width:34px}.hload .hl{padding:3px 7px;gap:5px}}
   @media (max-width:1850px){header .hload{order:10;flex-basis:100%}}
+  /* Settings → Appearance (1.10.385, from acme 1.0.195): the looks, each as a
+     small picture of a page in its own colours. */
+  .lk-hero{display:flex;gap:16px;align-items:flex-start}
+  .lk-hero h2{margin:0 0 4px}
+  .lk-hero p{margin:0 0 10px;max-width:760px}
+  .lk-hero-ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--info-bg);color:var(--info)}
+  .lk-now{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lk-sec h3{margin:0 0 4px;font-size:15px}
+  .lk-words b{font-weight:600}
+  .lk-sec > p{margin:0 0 14px;max-width:820px}
+  .lk-choose{display:flex;flex-direction:column;gap:16px}
+  .lk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .lk-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--panel2);overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .lk-card:hover:not(:disabled){border-color:color-mix(in oklch, var(--info) 55%, var(--line));transform:translateY(-1px)}
+  .lk-card:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+  .lk-card.on{border-color:var(--info);box-shadow:0 0 0 3px color-mix(in oklch, var(--info) 22%, transparent)}
+  .lk-card:disabled{cursor:default}
+  .lk-cap{padding:11px 13px 13px;display:flex;flex-direction:column;gap:3px}
+  .lk-name{display:flex;align-items:center;gap:8px;font-size:15px}
+  .lk-radio{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--tx-mut);box-sizing:border-box}
+  .lk-card.on .lk-radio{border-color:var(--info);background:radial-gradient(circle,var(--info) 0 4px,transparent 4.5px)}
+  .lk-says{color:var(--tx-dim);font-size:13px;line-height:1.4}
+  .lk-schemes{display:flex;flex-direction:column;gap:7px;transition:opacity .15s}
+  .lk-schemes.off{opacity:.55}
+  .lk-sch-h{font-weight:600;font-size:13px;color:var(--tx-dim)}
+  .lk-seg{align-self:flex-start;display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;
+    background:var(--panel2);border:1px solid var(--line)}
+  .lk-seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;
+    border-radius:9px;cursor:pointer;color:var(--tx-dim);font-size:13.5px;font-weight:600}
+  .lk-seg button.on{background:var(--panel);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .lk-seg button:disabled{cursor:default}
+  .lk-seg button:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+  /* look-build: off - the swatches and the pictures show each look's own colours,
+     whatever look the page is in; the Spectro look's copy leaves them out */
+  .lk-sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(128,128,128,.5);flex:none}
+  .lk-sw-dark{background:#22272e}
+  .lk-sw-light{background:#f4f6f8}
+  .lk-sw-system{background:linear-gradient(135deg,#22272e 0 50%,#f4f6f8 50% 100%)}
+  /* look-build: on */
+  .lk-sch-n:empty{display:none}
+  .lk-bar1{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  /* look-build: off */
+
+  /* the pictures */
+  .lk-prev{--p-bg:#0d1117;--p-pan:#161b22;--p-pan2:#1c222b;--p-ln:#262c37;--p-tx:#e6e9ef;--p-dim:#5b6472;
+    --p-ok:#3fb950;--p-warn:#d29922;--p-crit:#f85149;--p-info:#58a6ff;--p-r:7px;--p-r2:4px;
+    height:150px;padding:10px;background:var(--p-bg);display:flex;flex-direction:column;gap:7px;border-bottom:1px solid var(--line)}
+  .lk-prev.lk-spectro.lk-dark{--p-bg:#0e1216;--p-pan:#1b1f23;--p-pan2:#22272c;--p-ln:#2d3339;--p-tx:#f0f3f6;--p-dim:#9aa4ae;
+    --p-ok:#5cd08a;--p-warn:#ecb85b;--p-crit:#f2836f;--p-info:#6db6f5;--p-r:5px;--p-r2:3px}
+  .lk-prev.lk-spectro.lk-light,.lk-half.lk-light{--p-bg:#e7ecf1;--p-pan:#fbfcfd;--p-pan2:#f1f4f7;--p-ln:#d5dce3;--p-tx:#1d2329;--p-dim:#5e6770;
+    --p-ok:#2e8a4b;--p-warn:#9c6a12;--p-crit:#c43c2f;--p-info:#2a6fcb;--p-r:5px;--p-r2:3px}
+  .lk-half.lk-dark{--p-bg:#0e1216;--p-pan:#1b1f23;--p-pan2:#22272c;--p-ln:#2d3339;--p-tx:#f0f3f6;--p-dim:#9aa4ae;
+    --p-ok:#5cd08a;--p-warn:#ecb85b;--p-crit:#f2836f;--p-info:#6db6f5;--p-r:5px;--p-r2:3px}
+  .lk-prev.lk-split{flex-direction:row;padding:0;gap:0}
+  .lk-half{flex:1 1 0;min-width:0;padding:10px;background:var(--p-bg);display:flex;flex-direction:column;gap:7px}
+  .lk-bar{display:flex;align-items:center;gap:6px;height:16px}
+  .lk-logo{width:14px;height:14px;border-radius:4px;background:var(--p-info)}
+  .lk-pill{margin-left:auto;width:26px;height:9px;border-radius:9px;background:var(--p-pan2);border:1px solid var(--p-ln)}
+  .lk-ln{display:block;height:6px;border-radius:3px;background:var(--p-dim);opacity:.6}
+  .lk-ln.w40{width:40%}.lk-ln.w50{width:50%}.lk-ln.w60{width:60%}
+  .lk-tabs{display:flex;gap:5px}
+  .lk-tab{width:28px;height:7px;border-radius:7px;background:var(--p-pan2)}
+  .lk-tab.on{background:var(--p-info)}
+  .lk-spectro .lk-tab.on,.lk-half .lk-tab.on{border-radius:2px;height:3px;margin-top:4px}
+  .lk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .lk-tile{background:var(--p-pan);border:1px solid var(--p-ln);border-radius:var(--p-r);padding:6px;display:flex;flex-direction:column;gap:4px}
+  .lk-dot{width:6px;height:6px;border-radius:50%}
+  .lk-num{display:block;width:55%;height:9px;border-radius:3px}
+  .lk-classic .lk-tile{background:linear-gradient(180deg,var(--p-pan2),var(--p-pan))}
+  .lk-dot.ok,.lk-num.ok{background:var(--p-ok)}.lk-dot.warn,.lk-num.warn{background:var(--p-warn)}.lk-dot.crit,.lk-num.crit{background:var(--p-crit)}
+  .lk-spectro .lk-num.ok,.lk-half .lk-num.ok{background:var(--p-tx)}
+  .lk-list{flex:1;background:var(--p-pan);border:1px solid var(--p-ln);border-radius:var(--p-r);padding:5px 7px;display:flex;flex-direction:column;justify-content:space-around}
+  .lk-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .lk-tag{width:22px;height:7px;border-radius:7px;opacity:.85}
+  .lk-tag.ok{background:var(--p-ok)}.lk-tag.info{background:var(--p-info)}.lk-tag.warn{background:var(--p-warn)}
+  @media (max-width:640px){.lk-hero{flex-direction:column}.lk-cards{grid-template-columns:1fr}}
+  /* look-build: on */
+  /* the account's dialog: the same choice, smaller */
+  .lk-compact .lk-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .lk-compact .lk-prev{height:96px;padding:7px;gap:5px}
+  .lk-compact .lk-half{padding:7px;gap:5px}
+  .lk-compact .lk-list{display:none}
+  .lk-compact .lk-says{font-size:12px}
+  @media (max-width:640px){.lk-compact .lk-cards{grid-template-columns:1fr}}
 </style>
+<?php if ($spectro): /* after the page's own rules, which they restate (1.10.385) */ ?>
+<link rel="stylesheet" href="<?= h(isemon_look_css('theme.css')) ?>">
+<link rel="stylesheet" href="<?= h(isemon_look_css('page.css')) ?>">
+<link rel="stylesheet" href="<?= h(isemon_look_css('look.css')) ?>">
+<?php endif; ?>
+<script nonce="<?= h($nonce) ?>">window.ISEMON_LOOK = <?= json_encode($look + [
+    'own' => isemon_look_own($me), 'server' => isemon_look_server($initial),
+], JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
 </head>
 <body class="app-shell<?= $me ? ' framed' : '' ?>">
 <div class="wrap">
@@ -7596,6 +7769,7 @@ auditpol /set /subcategory:"Logon" /success:enable /failure:enable</pre>
     <button type="button" data-pane="carry"   data-icon="download" title="Everything that makes this installation what it is, as one file to carry to another machine.">Export and import</button>
     <div class="ctl-group">Monitoring and updates</div>
     <button type="button" data-pane="upgrade" data-icon="up" title="A new version, put in from here; this server in and out of service.">Upgrades</button>
+    <button type="button" data-pane="look"    data-icon="eye"    title="How the pages look: Classic, as they always have, or Spectro - light, dark or as the device is. For everybody, and for you alone.">Appearance</button>
     <button type="button" data-pane="about"   data-icon="info"   title="Version, uptime, what is being read and how long the last read took.">About</button>
   </nav>
 
@@ -9227,6 +9401,11 @@ isemon --upgrade-status                    # an upgrade started on these pages</
   </div>
 
   <!-- ---------- about ---------- -->
+  <!-- ---------- the look of the pages (1.10.385) ---------- -->
+  <div class="ctl-pane" id="pane-look" hidden>
+    <div id="look-host"></div>
+  </div>
+
   <div class="ctl-pane" id="pane-about" hidden>
     <div class="ctl-head">
       <h2 class="ctl-title">About</h2>
@@ -30888,7 +31067,9 @@ var SETTINGS_ELSEWHERE = ['fwlog_type', 'fwlog_paths', 'fwlog_name', 'feeds',
      the command line now: isemon --set api_port=N. */
   'api_port',
   /* The NPS source's switch of before (1.10.194): not a setting of its own any more. */
-  'judge_nps_vpn'];
+  'judge_nps_vpn',
+  /* The look of the pages (1.10.385): chosen under Appearance, with a picture of each. */
+  'ui_look', 'ui_theme'];
 /* A heading inside a pane, where one pane holds two different things. */
 var PANE_HEADS = {
   ios: {ios_acl_name: 'The IPv4 list', ios_acl_name6: 'The IPv6 list'},
@@ -35286,6 +35467,7 @@ function showPane(name, quietly) {
   if (name === 'sshkeys' && typeof loadSshKeys === 'function') loadSshKeys();
   if (name === 'osusers' && typeof loadOsUsers === 'function') loadOsUsers();
   if (name === 'selinux' && typeof loadSelinux === 'function') loadSelinux();
+  if (name === 'look' && typeof drawLook === 'function') drawLook();
   if (name === 'tls' && typeof osrLoad === 'function') osrLoad();
   if (name === 'otp' && typeof loadOtpTls === 'function') loadOtpTls();
   if (name === 'acmelog' && typeof loadAcmeTls === 'function') loadAcmeTls();
@@ -38704,6 +38886,285 @@ function langChoose(code, done) {
   });
 }
 
+/* ==========================================================================
+   The look of the pages (1.10.385, from acme 1.0.195's Spectro UI kit)
+   --------------------------------------------------------------------------
+   Classic - the pages as they have always been, and the default - or
+   Spectro: flat surfaces, its own faces, light, dark or as the device is.
+   For everybody (Settings → Appearance, the settings ui_look and ui_theme)
+   and for oneself (kept with the account, and in Your account too). A choice
+   takes effect when the page is drawn again, which it then is.
+   ========================================================================== */
+var LOOKS = [
+  {id: 'classic', name: 'Classic', says: 'The look isemon has always had: dark, with the system’s own face.'},
+  {id: 'spectro', name: 'Spectro', says: 'Flat cards, the Zalando Sans face, words as they are written; dark, light or as the device is set.'}];
+var LOOK_SCHEMES = [['dark', 'Dark'], ['light', 'Light'], ['system', 'As the device']];
+function lookNow() {
+  var L = window.ISEMON_LOOK || {};
+  return {look: L.look || 'classic', theme: L.theme || 'dark',
+          own: L.own || {look: '', theme: ''}, server: L.server || {look: 'classic', theme: 'dark'}};
+}
+/* A look in words: its name, and Spectro's colours beside it. */
+function lookWords(look, theme) {
+  var box = el('span', 'lk-words');
+  var l = LOOKS.filter(function (x) { return x.id === look; })[0] || LOOKS[0];
+  box.appendChild(el('b', '', l.name));
+  if (l.id === 'spectro') {
+    var t = LOOK_SCHEMES.filter(function (x) { return x[0] === theme; })[0] || LOOK_SCHEMES[0];
+    box.appendChild(document.createTextNode(' · '));
+    box.appendChild(el('span', '', t[1]));
+  }
+  return box;
+}
+/* A small picture of a look: a header, the tabs, three tiles and a list - in
+   the look's own colours, whatever look the page is in now. */
+function lookPreview(look, theme) {
+  var box = el('div', 'lk-prev lk-' + look
+    + (look === 'spectro' ? ' lk-' + (theme === 'light' ? 'light' : 'dark') : ''));
+  box.setAttribute('aria-hidden', 'true');
+  if (look === 'spectro' && theme === 'system') box.classList.add('lk-split');
+  var draw = function (host) {
+    var bar = el('div', 'lk-bar');
+    bar.appendChild(el('span', 'lk-logo'));
+    bar.appendChild(el('span', 'lk-ln w40'));
+    bar.appendChild(el('span', 'lk-pill'));
+    host.appendChild(bar);
+    var tabs = el('div', 'lk-tabs');
+    for (var i = 0; i < 4; i++) tabs.appendChild(el('span', 'lk-tab' + (i === 0 ? ' on' : '')));
+    host.appendChild(tabs);
+    var tiles = el('div', 'lk-tiles');
+    ['ok', 'warn', 'crit'].forEach(function (k) {
+      var t = el('div', 'lk-tile');
+      t.appendChild(el('span', 'lk-dot ' + k));
+      t.appendChild(el('span', 'lk-num ' + k));
+      t.appendChild(el('span', 'lk-ln w60'));
+      tiles.appendChild(t);
+    });
+    host.appendChild(tiles);
+    var list = el('div', 'lk-list');
+    for (var j = 0; j < 3; j++) {
+      var r = el('div', 'lk-row');
+      r.appendChild(el('span', 'lk-ln w50'));
+      r.appendChild(el('span', 'lk-tag ' + ['ok', 'info', 'warn'][j]));
+      list.appendChild(r);
+    }
+    host.appendChild(list);
+  };
+  if (box.classList.contains('lk-split')) {
+    ['dark', 'light'].forEach(function (k) {
+      var half = el('div', 'lk-half lk-' + k);
+      draw(half);
+      box.appendChild(half);
+    });
+  } else {
+    draw(box);
+  }
+  return box;
+}
+/* One choice of a look and its colours: a card each (Classic, Spectro), and
+   under them Spectro's colours. withServer: a first card "As the server",
+   for a person's own choice. */
+function lookChooser(cur, opts) {
+  var wrap = el('div', 'lk-choose');
+  var state = {look: cur.look || '', theme: cur.theme || ''};
+  var cards = el('div', 'lk-cards');
+  var schemes = el('div', 'lk-schemes');
+  var schemeSeg = el('div', 'lk-seg');
+  wrap.appendChild(cards);
+  wrap.appendChild(schemes);
+  var server = opts.server || {look: 'classic', theme: 'dark'};
+  var rows = (opts.withServer ? [{id: '', name: 'As the server', says: ''}] : []).concat(LOOKS);
+  var btns = [];
+  rows.forEach(function (l) {
+    var b = el('button', 'lk-card');
+    b.type = 'button';
+    b.disabled = !!opts.readOnly;
+    var lk = l.id || server.look;
+    var th = l.id ? (state.theme || server.theme) : server.theme;
+    b._look = l.id;
+    b._prev = lookPreview(lk, lk === 'spectro' ? th : 'dark');
+    b.appendChild(b._prev);
+    var cap = el('div', 'lk-cap');
+    var nm = el('div', 'lk-name');
+    nm.appendChild(el('span', 'lk-radio'));
+    nm.appendChild(el('b', '', l.name));
+    cap.appendChild(nm);
+    if (l.id) cap.appendChild(el('div', 'lk-says', l.says));
+    else {
+      var says = el('div', 'lk-says');
+      says.appendChild(el('span', '', 'now:'));
+      says.appendChild(document.createTextNode(' '));
+      says.appendChild(lookWords(server.look, server.theme));
+      cap.appendChild(says);
+    }
+    b.appendChild(cap);
+    b.onclick = function () { state.look = l.id; draw(); };
+    cards.appendChild(b);
+    btns.push(b);
+  });
+  schemes.appendChild(el('div', 'lk-sch-h', 'The colours of the Spectro look'));
+  var segBtns = LOOK_SCHEMES.map(function (x) {
+    var b = el('button', '', x[1]);
+    b.type = 'button';
+    b.disabled = !!opts.readOnly;
+    b.insertBefore(el('span', 'lk-sw lk-sw-' + x[0]), b.firstChild);
+    b.onclick = function () { state.theme = x[0]; draw(); };
+    schemeSeg.appendChild(b);
+    return [x[0], b];
+  });
+  schemes.appendChild(schemeSeg);
+  var schNote = el('div', 'muted small lk-sch-n', '');
+  schemes.appendChild(schNote);
+  function draw() {
+    var effLook = state.look || server.look;
+    var effTheme = (opts.withServer && !state.look) ? server.theme
+      : (state.theme || server.theme || 'dark');
+    btns.forEach(function (b) {
+      var on = b._look === state.look;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (b._look === 'spectro') {
+        var np = lookPreview('spectro', effTheme);
+        b.replaceChild(np, b._prev);
+        b._prev = np;
+      }
+    });
+    var spectroOn = effLook === 'spectro';
+    schemes.classList.toggle('off', !spectroOn);
+    segBtns.forEach(function (x) {
+      x[1].classList.toggle('on', x[0] === effTheme);
+      x[1].setAttribute('aria-pressed', x[0] === effTheme ? 'true' : 'false');
+      x[1].disabled = !!opts.readOnly || !spectroOn || (opts.withServer && !state.look);
+    });
+    schNote.textContent = !spectroOn ? 'The Classic look is always dark.'
+      : (opts.withServer && !state.look)
+        ? 'As the server has it - choose Spectro yourself to choose other colours.'
+      : effTheme === 'system' ? 'Light or dark as the device is set, and it changes with it.' : '';
+    /* Told of a change only once it is all drawn (acme's "_get of undefined"). */
+    if (opts.onChange && wrap._ready) opts.onChange();
+  }
+  draw();
+  wrap._ready = true;
+  wrap._get = function () {
+    return {look: state.look,
+            theme: state.look === 'spectro' ? (state.theme || server.theme || 'dark') : ''};
+  };
+  return wrap;
+}
+/* One's own look, kept with the account; this browser remembers it for the
+   sign-in page. Drawn again at once in it. */
+function lookSaveOwn(g, button) {
+  busy(button, true);
+  return api('prefs', {prefs: {look: g.look || '', theme: g.look ? g.theme : ''}}).then(function () {
+    location.reload();
+  }).catch(function (e) { busy(button, false); oops(e); });
+}
+function drawLook() {
+  var host = $('look-host');
+  if (!host) return;
+  clear(host);
+  var L = lookNow();
+  var server = L.server, own = L.own;
+  var mine = !!(ME && ME.role === 'fulladmin');
+
+  var hero = el('div', 'card full lk-hero');
+  var hi = el('div', 'lk-hero-ic');
+  hi.innerHTML = iconMarkup('eye', 22);
+  hero.appendChild(hi);
+  var ht = el('div', '');
+  ht.appendChild(el('h2', '', 'How the pages look'));
+  ht.appendChild(el('p', 'muted', 'Classic is the look isemon has always had. Spectro is the '
+    + 'look of acme’s Spectro design: flat cards, the Zalando Sans face, a light and a dark '
+    + 'scheme. Everything works the same in both - only the look differs.'));
+  var now = el('div', 'lk-now');
+  now.appendChild(el('span', 'muted', 'Shown to you now:'));
+  now.appendChild(lookWords(L.look, L.theme));
+  ht.appendChild(now);
+  hero.appendChild(ht);
+  host.appendChild(hero);
+
+  /* For everybody: the server's. */
+  var c1 = el('div', 'card full lk-sec');
+  c1.appendChild(el('h3', '', 'For everybody'));
+  c1.appendChild(el('p', 'muted small', 'The look every page opens in - the sign-in page too - '
+    + 'until somebody chooses their own below. On the server: isemon --set ui_look=spectro, '
+    + 'isemon --set ui_theme=light.'));
+  var save1 = el('button', 'btn primary', 'Use it for everybody');
+  var s1n = el('span', 'muted small', '');
+  var allC = lookChooser(server, {readOnly: !mine, server: server, onChange: function () { mark1(); }});
+  c1.appendChild(allC);
+  var bar1 = el('div', 'lk-bar1');
+  save1.type = 'button';
+  bar1.appendChild(save1);
+  bar1.appendChild(s1n);
+  if (mine) c1.appendChild(bar1);
+  else c1.appendChild(el('p', 'muted small', 'Only a full admin changes this.'));
+  function mark1() {
+    var g = allC._get();
+    var same = g.look === server.look && (g.look !== 'spectro' || g.theme === server.theme);
+    save1.disabled = same;
+    s1n.textContent = same ? 'as it is now' : '';
+  }
+  mark1();
+  save1.onclick = function () {
+    var g = allC._get();
+    var want = {ui_look: g.look, ui_theme: g.look === 'spectro' ? g.theme : server.theme};
+    busy(save1, true);
+    api('settings', {settings: want}).then(function () {
+      toast('saved: everybody who has not chosen their own sees it from now on', 'good');
+      if (!own.look) { setTimeout(function () { location.reload(); }, 400); return; }
+      busy(save1, false);
+      window.ISEMON_LOOK.server = {look: want.ui_look, theme: want.ui_theme};
+      drawLook();
+    }).catch(function (e) { busy(save1, false); oops(e); });
+  };
+  host.appendChild(c1);
+
+  /* For oneself. */
+  var c2 = el('div', 'card full lk-sec');
+  c2.appendChild(el('h3', '', 'For you alone'));
+  c2.appendChild(el('p', 'muted small', 'Kept with your account, on every device you sign in on; '
+    + 'this browser remembers it for the sign-in page too. "As the server" follows what is set '
+    + 'for everybody.'));
+  var save2 = el('button', 'btn primary', 'Use it for me');
+  var s2n = el('span', 'muted small', '');
+  var meC = lookChooser(own, {withServer: true, server: server, onChange: function () { mark2(); }});
+  c2.appendChild(meC);
+  var bar2 = el('div', 'lk-bar1');
+  save2.type = 'button';
+  bar2.appendChild(save2);
+  bar2.appendChild(s2n);
+  c2.appendChild(bar2);
+  function mark2() {
+    var g = meC._get();
+    var same = g.look === (own.look || '') && (g.look !== 'spectro' || g.theme === (own.theme || ''));
+    save2.disabled = same;
+    s2n.textContent = same ? 'as it is now' : '';
+  }
+  mark2();
+  save2.onclick = function () { lookSaveOwn(meC._get(), save2); };
+  host.appendChild(c2);
+}
+/* Your account: the same choice for oneself, smaller - for everybody, who may
+   not see Settings at all. */
+function lookMine(body) {
+  var L = lookNow();
+  var asec = el('div', 'me-sec');
+  asec.appendChild(el('h3', '', 'Appearance'));
+  var save = el('button', 'btn primary', 'Use it for me');
+  var meLook = lookChooser(L.own, {withServer: true, server: L.server,
+    onChange: function () { save.disabled = false; }});
+  meLook.classList.add('lk-compact');
+  asec.appendChild(meLook);
+  save.type = 'button';
+  save.disabled = true;
+  save.onclick = function () { lookSaveOwn(meLook._get(), save); };
+  var ab = el('div', 'lk-bar1');
+  ab.appendChild(save);
+  asec.appendChild(ab);
+  body.appendChild(asec);
+}
+
 function meImport(file) {
   if (file.size > 2 * 1024 * 1024) {
     toast('that file is far bigger than any settings file (' + bytes(file.size) + ')', 'bad');
@@ -40801,6 +41262,9 @@ function showMe() {
     tline.appendChild(pickLang);
     tongue.appendChild(tline);
     body.appendChild(tongue);
+
+    /* The look of the page, for oneself (1.10.385). */
+    if (typeof lookMine === 'function') lookMine(body);
 
     /* The performance meter of the header (1.10.297): a full admin's,
        off until they choose how it looks. */

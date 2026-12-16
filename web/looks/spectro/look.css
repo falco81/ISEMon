@@ -1,0 +1,57 @@
+/* look.css - the Spectro look's own rules (isemon 1.10.385, after acme
+   1.0.195's Spectro UI kit), loaded after page.css. Surfaces, lines, depth and
+   type only: no size of a box and no place on the page changes, so what fits
+   in the Classic look fits here.
+
+   Under :where(html[data-look="spectro"]) like page.css: each rule weighs what
+   its selector weighs, and coming last it takes over from the page's rule of
+   the same name and of no other. */
+
+/* ---- type ---------------------------------------------------------------- */
+:where(html[data-look="spectro"]) body{font-size:13px;line-height:1.5}
+:where(html[data-look="spectro"]) .card h2{font-size:16px;font-weight:600}
+:where(html[data-look="spectro"]) th{color:var(--tx-dim);font-weight:500;font-size:12px}
+:where(html[data-look="spectro"]) td{font-variant-numeric:tabular-nums}
+
+/* ---- cards: flat, a fine line, the top edge a little lighter, a soft shadow */
+:where(html[data-look="spectro"]) .card{
+  background:var(--panel);border-color:var(--border-subtle);border-top-color:var(--border-shiny);
+  box-shadow:var(--elevation);border-radius:var(--radius-strong)}
+
+/* ---- the fields: a control surface, pressed in ---------------------------- */
+:where(html[data-look="spectro"]) :is(input[type=text],input[type=search],input[type=password],
+  input[type=number],input[type=email],input[type=url],input[type=tel],input[type=date],
+  input[type=time],input[type=datetime-local],textarea,select){
+  background-color:var(--surface-control);border-color:var(--border-strong);
+  box-shadow:var(--embossment);color:var(--tx)}
+:where(html[data-look="spectro"]) :is(input,select,textarea):focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in oklch, var(--accent) 25%, transparent)}
+:where(html[data-look="spectro"]) :is(input,select,textarea):disabled{
+  background-color:var(--panel2);color:var(--tx-dim)}
+
+/* ---- buttons: a control surface with a line round it; one solid primary -- */
+:where(html[data-look="spectro"]) .btn{
+  background:var(--surface-control);border-color:var(--border-strong);color:var(--tx);
+  box-shadow:var(--elevation)}
+:where(html[data-look="spectro"]) .btn:hover:not(:disabled){
+  background:color-mix(in oklch, var(--surface-control) 92%, var(--tx))}
+:where(html[data-look="spectro"]) .btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+:where(html[data-look="spectro"]) .btn.primary{
+  background:var(--accent);border-color:transparent;color:var(--on-solid)}
+:where(html[data-look="spectro"]) .btn.primary:hover:not(:disabled){
+  background:color-mix(in oklch, var(--accent) 88%, var(--tx));border-color:transparent;
+  color:var(--on-solid)}
+:where(html[data-look="spectro"]) .btn.primary svg{opacity:1}
+:where(html[data-look="spectro"]) .btn.danger{
+  background:var(--crit-bg);border-color:color-mix(in oklch, var(--crit) 45%, transparent);
+  color:var(--crit)}
+
+/* ---- popups: raised further than a card -------------------------------- */
+:where(html[data-look="spectro"]) #modal-box{
+  background:var(--surface-front);border-color:var(--border-subtle);
+  box-shadow:var(--elevation-raised)}
+
+/* ---- the keyboard's focus, the same everywhere -------------------------- */
+:where(html[data-look="spectro"]) :is(a,button,[tabindex]):focus-visible{
+  outline:none;box-shadow:var(--focus-ring)}

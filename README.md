@@ -372,6 +372,25 @@ working.
 
 ## Version
 
+1.10.385
+
+- **The Spectro look, beside the Classic one** (docs/looks.md,
+  test/fixes385_look.py) - from acme 1.0.195's Spectro UI kit:
+  - **Classic** stays the default and the page as it was; nothing of Spectro
+    applies without choosing it (every rule of it is under
+    `html[data-look="spectro"]`, and its stylesheets are linked only then).
+  - **Spectro**: flat cards, the Zalando Sans and Roboto Mono faces (served by
+    this server, `web/fonts/`), no capitals made of words, the type and the
+    corners on one scale; dark, light, or as the device is set - followed as
+    the device changes.
+  - Chosen for everybody under Settings, **Appearance** (or `isemon --set
+    ui_look=spectro`, `ui_theme=dark|light|system`), and by anybody for
+    themselves there or under **Your account**, a picture of each look beside
+    it; this browser remembers it for the sign-in page.
+  - The look's copy of the page's own rules (`web/looks/spectro/page.css`) is
+    made by `tools/look_build.py` from the `<style>` blocks of `web/index.php`
+    and checked by the tests, so the two cannot drift apart.
+
 1.10.384
 
 - **otp: "pincodes file not found!" said as what it is** (test/fixes384_otp.py):
