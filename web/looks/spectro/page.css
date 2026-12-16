@@ -2198,19 +2198,23 @@
   color: var(--tx-mut);
   border-bottom: 1px solid var(--line);
 }
-:where(html[data-look="spectro"]) .save-bar {
+:where(html[data-look="spectro"]) .save-bar,
+:where(html[data-look="spectro"]) .hd-savebar {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel2);
   box-shadow: 0 12px 30px color-mix(in oklch, var(--shadow) 45%, transparent);
 }
-:where(html[data-look="spectro"]) .save-bar.dirty {
+:where(html[data-look="spectro"]) .save-bar.dirty,
+:where(html[data-look="spectro"]) .hd-savebar.dirty {
   border-color: color-mix(in oklch, var(--info) 40%, transparent);
 }
-:where(html[data-look="spectro"]) .save-bar::before {
+:where(html[data-look="spectro"]) .save-bar::before,
+:where(html[data-look="spectro"]) .hd-savebar::before {
   background: linear-gradient(to top,var(--bg) 20%,color-mix(in oklch, var(--bg) 0%, transparent));
 }
-:where(html[data-look="spectro"]) .save-bar:not(.dirty) {
+:where(html[data-look="spectro"]) .save-bar:not(.dirty),
+:where(html[data-look="spectro"]) .hd-savebar:not(.dirty) {
   background: none;
   border-color: transparent;
   box-shadow: none;
@@ -5432,7 +5436,8 @@
 :where(html[data-look="spectro"]) .box.ac-name .btn.primary,
 :where(html[data-look="spectro"]) #pane-about .btn.primary,
 :where(html[data-look="spectro"]) #pane-upgrade .btn.primary,
-:where(html[data-look="spectro"]) .save-bar .btn.primary {
+:where(html[data-look="spectro"]) .save-bar .btn.primary,
+:where(html[data-look="spectro"]) .hd-savebar .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-solid);
@@ -5446,7 +5451,8 @@
 :where(html[data-look="spectro"]) .box.ac-name .btn.primary:hover:not(:disabled),
 :where(html[data-look="spectro"]) #pane-about .btn.primary:hover:not(:disabled),
 :where(html[data-look="spectro"]) #pane-upgrade .btn.primary:hover:not(:disabled),
-:where(html[data-look="spectro"]) .save-bar .btn.primary:hover:not(:disabled) {
+:where(html[data-look="spectro"]) .save-bar .btn.primary:hover:not(:disabled),
+:where(html[data-look="spectro"]) .hd-savebar .btn.primary:hover:not(:disabled) {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-solid);
@@ -7467,29 +7473,6 @@
   font-size: 10px;
   line-height: 1.5;
   background: var(--bg);
-}
-:where(html[data-look="spectro"]) .hd-savebar {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-  box-shadow: 0 -8px 24px -18px color-mix(in oklch, var(--shadow) 60%, transparent);
-}
-:where(html[data-look="spectro"]) .hd-savebar .hd-save-w {
-  font-size: 13px;
-  color: var(--tx-dim);
-}
-:where(html[data-look="spectro"]) .hd-savebar.dirty {
-  border-color: color-mix(in srgb,var(--warn) 45%,var(--line));
-}
-:where(html[data-look="spectro"]) .hd-savebar.dirty .hd-save-w {
-  color: var(--warn);
-  font-weight: 600;
-}
-:where(html[data-look="spectro"]) .hd-savebar > .hd-ic {
-  color: var(--tx-mut);
-}
-:where(html[data-look="spectro"]) .hd-savebar.dirty > .hd-ic {
-  color: var(--warn);
 }
 
 html[data-look="spectro"] .rb-hero {

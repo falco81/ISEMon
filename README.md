@@ -372,6 +372,15 @@ working.
 
 ## Version
 
+1.10.387
+
+- **Helpdesk (Jira): its save bar as the rest of Settings** - the same card
+  while a change waits and nothing but the buttons when all is saved,
+  **Save the changes** first and **Put them back** after it, what waits
+  said beside them; neither button greyed out any more.
+- The helpdesk's kinds of problem and what each one is, in Czech on the page
+  as well (`tools/i18n/extract_py.py` now finds them in `HD_CATEGORIES`).
+
 1.10.386
 
 - **Helpdesk (Jira): what isemon sees wrong as tickets in Jira**

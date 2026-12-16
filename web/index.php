@@ -3460,19 +3460,19 @@ function srcText(el) {
      a card now, lifted off the page, with the page fading out under it so
      the content scrolling behind does not run into a line. With nothing to
      save it is not a card at all and sits where it falls. */
-  .save-bar{position:sticky;bottom:12px;z-index:20;margin:16px 0 4px;
+  .save-bar,.hd-savebar{position:sticky;bottom:12px;z-index:20;margin:16px 0 4px;
             padding:12px 16px;border:1px solid var(--line);border-radius:14px;
             background:var(--panel2);box-shadow:0 12px 30px rgba(0,0,0,.45);
             display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .save-bar.dirty{border-color:rgba(88,166,255,.4)}
+  .save-bar.dirty,.hd-savebar.dirty{border-color:rgba(88,166,255,.4)}
   /* The page fading out above it, rather than a rule drawn across the page. */
-  .save-bar::before{content:'';position:absolute;left:-8px;right:-8px;bottom:calc(100% + 1px);
+  .save-bar::before,.hd-savebar::before{content:'';position:absolute;left:-8px;right:-8px;bottom:calc(100% + 1px);
     height:26px;pointer-events:none;
     background:linear-gradient(to top,var(--bg) 20%,rgba(13,17,23,0))}
-  .save-bar:not(.dirty){position:static;background:none;border-color:transparent;
+  .save-bar:not(.dirty),.hd-savebar:not(.dirty){position:static;background:none;border-color:transparent;
     box-shadow:none;padding-left:0;padding-right:0}
-  .save-bar:not(.dirty)::before{display:none}
-  .save-bar:not(.dirty) #set-save{opacity:.55}
+  .save-bar:not(.dirty)::before,.hd-savebar:not(.dirty)::before{display:none}
+  .save-bar:not(.dirty) #set-save,.hd-savebar:not(.dirty) #hd-save{opacity:.55}
 
   /* ---- charts ---------------------------------------------------------- */
   .chart{position:relative;width:100%;height:230px}
@@ -5340,15 +5340,15 @@ function srcText(el) {
      taken back red. */
   #pane-network .btn.primary,#pane-time .btn.primary,#pane-power .btn.primary,#pane-backup .btn.primary,
   #pane-osup .btn.primary,#pane-acme .btn.primary,.box.ac-name .btn.primary,
-  #pane-about .btn.primary,#pane-upgrade .btn.primary,.save-bar .btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+  #pane-about .btn.primary,#pane-upgrade .btn.primary,.save-bar .btn.primary,.hd-savebar .btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
   #pane-network .btn.primary:hover:not(:disabled),#pane-time .btn.primary:hover:not(:disabled),
   #pane-power .btn.primary:hover:not(:disabled),#pane-backup .btn.primary:hover:not(:disabled),
   #pane-osup .btn.primary:hover:not(:disabled),#pane-acme .btn.primary:hover:not(:disabled),.box.ac-name .btn.primary:hover:not(:disabled),
   #pane-about .btn.primary:hover:not(:disabled),#pane-upgrade .btn.primary:hover:not(:disabled),
-  .save-bar .btn.primary:hover:not(:disabled){background:#388bfd;border-color:#388bfd;color:#fff}
+  .save-bar .btn.primary:hover:not(:disabled),.hd-savebar .btn.primary:hover:not(:disabled){background:#388bfd;border-color:#388bfd;color:#fff}
   #pane-network .btn.primary svg,#pane-time .btn.primary svg,#pane-power .btn.primary svg,#pane-backup .btn.primary svg,
   #pane-osup .btn.primary svg,#pane-acme .btn.primary svg,.box.ac-name .btn.primary svg,
-  #pane-about .btn.primary svg,#pane-upgrade .btn.primary svg,.save-bar .btn.primary svg{opacity:1}
+  #pane-about .btn.primary svg,#pane-upgrade .btn.primary svg,.save-bar .btn.primary svg,.hd-savebar .btn.primary svg{opacity:1}
   #pane-network .btn.danger,#pane-time .btn.danger,#pane-power .btn.danger,#pane-backup .btn.danger,
   #pane-osup .btn.danger,
   #pane-about .btn.danger,#pane-upgrade .btn.danger{color:var(--crit);border-color:rgba(248,81,73,.45);background:var(--crit-bg)}
@@ -6385,14 +6385,8 @@ function srcText(el) {
 
   /* The pane's own save bar: the helpdesk's settings are one object of their
      own, not settings of isemon.conf, so they are not on the page's bar. */
-  .hd-savebar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:10px;
-    flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;
-    background:var(--panel);box-shadow:0 -8px 24px -18px rgba(0,0,0,.6)}
-  .hd-savebar .hd-save-w{flex:1 1 160px;min-width:0;font-size:13px;color:var(--tx-dim)}
-  .hd-savebar.dirty{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
-  .hd-savebar.dirty .hd-save-w{color:var(--warn);font-weight:600}
-  .hd-savebar > .hd-ic{color:var(--tx-mut)}
-  .hd-savebar.dirty > .hd-ic{color:var(--warn)}
+  /* ...dressed as the page's own bar (.save-bar above, 1.10.387): the same
+     card while something waits, nothing but the buttons when all is saved. */
 </style>
 <?php if ($spectro): /* after the page's own rules, which they restate (1.10.385) */ ?>
 <link rel="stylesheet" href="<?= h(isemon_look_css('theme.css')) ?>">
@@ -53344,9 +53338,10 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
     if (!bar) return;
     var d = dirty();
     bar.classList.toggle('dirty', d);
-    bar.querySelectorAll('button').forEach(function (b) { if (!b.classList.contains('busy')) b.disabled = !d; });
+    /* As the page's own bar: never greyed out, only the Save button faded
+       while nothing waits (1.10.387). */
     var w = bar.querySelector('.hd-save-w');
-    if (w) w.textContent = tr(d ? 'Changes not saved yet' : 'Everything here is saved');
+    if (w) w.textContent = d ? tr('Changes not saved yet') : '';
   }
   function numBox(v, min, max, set) {
     var i = el('input', 'hd-num');
@@ -53493,18 +53488,18 @@ setTimeout(function () { if (paneLive('selinux')) loadSelinux(); }, 0);
   function saveBar() {
     var bar = el('div', 'hd-savebar');
     bar.id = 'hd-savebar';
-    bar.appendChild(ic('save', 16));
-    bar.appendChild(el('span', 'hd-save-w', 'Everything here is saved'));
-    bar.appendChild(btn('Put them back', 'undo', 'small', function () {
-      if (HD.saved) HD.cfg = JSON.parse(HD.saved);
-      draw();
-    }));
-    var s = btn('Save', 'save', 'primary', function (b) {
+    var s = btn('Save the changes', 'save', 'primary', function (b) {
+      if (!dirty()) return;
       busy(b, true);
       saveNow().then(function () { busy(b, false); touch(); });
     });
     s.id = 'hd-save';
     bar.appendChild(s);
+    bar.appendChild(btn('Put them back', 'undo', '', function () {
+      if (HD.saved) HD.cfg = JSON.parse(HD.saved);
+      draw();
+    }));
+    bar.appendChild(el('span', 'muted small hd-save-w', ''));
     return bar;
   }
 

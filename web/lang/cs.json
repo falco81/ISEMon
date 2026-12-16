@@ -3,7 +3,7 @@
   "code": "cs",
   "name": "Čeština",
   "english": "Czech",
-  "version": "1.10.386",
+  "version": "1.10.387",
   "made": "2026-10-02",
   "about": "Texty dashboardu v češtině. Stejná ID jako en.json; měňte jen \"text\", nikdy \"source\". Prázdný text znamená: zobrazit anglicky."
  },
@@ -10163,10 +10163,6 @@
   "s.everything-here-can-be-got-again.282f77eb": {
    "source": "Everything here can be got again — read from the logs a second time, fetched from the internet, or worked out afresh — which is what makes it erasable. Choose what goes; nothing is erased that you have not ticked.",
    "text": "Vše zde lze získat znovu — znovu přečíst z logů, stáhnout z internetu nebo znovu spočítat — a proto to lze vymazat. Zvolte, co má zmizet; nevymaže se nic, co jste nezaškrtli."
-  },
-  "s.everything-here-is-saved.035b795a": {
-   "source": "Everything here is saved",
-   "text": "Vše zde je uloženo"
   },
   "s.everything-in-the-daemon-s-log.f0f88eff": {
    "source": "Everything, in the daemon’s log: every decision, every command sent to the router, every read of the logs, every request the dashboard makes, and every statement put to the database with how long it took. It is loud - thousands of lines a minute on a busy machine - so it is for finding one thing and then switching off again. Whatever this says, a statement that failed and a statement that took more than two seconds are always written down. What it writes is chosen by the five switches under it, so a machine being chased for one thing need not carry the other four.",
@@ -49257,6 +49253,10 @@
   "s.every-seconds.ece689ae": {
    "source": "Every (seconds)",
    "text": "Každých (sekund)"
+  },
+  "s.everything-here-is-saved.035b795a": {
+   "source": "Everything here is saved",
+   "text": "Vše zde je uloženo"
   },
   "s.everything-the-directories-say-about-their.4494eefe": {
    "source": "Everything the directories say about their accounts, in one place. Both of them, folded together: a site with two domains has an account in one of them and this does not need to know which.",
