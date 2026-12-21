@@ -372,6 +372,15 @@ working.
 
 ## Version
 
+1.10.390
+
+- **The acme tab after F5** (test/fixes390_acmef5.py): opened straight at
+  `#acmelog` - F5 on the acme tab - it said *Reading…* for good. The tab was
+  shown before the block of the page that reads acme's records had been
+  read, so nothing was asked. Once every block is read, the acme tab is
+  asked for its records then (and Before Windows Server 2025 drawn again),
+  the way the settings' panes already were.
+
 1.10.389
 
 - **Erase what acme sent from its own page** (test/fixes389_acmeerase.py):

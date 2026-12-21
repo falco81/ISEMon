@@ -57680,6 +57680,11 @@ setTimeout(function () {
   if (typeof TAB !== 'undefined' && TAB === 'settings' && PANE && $('pane-' + PANE)
       && !$('pane-' + PANE).hidden && PANE !== 'otp') showPane(PANE, true);
   else navShowOn();
+  /* The same for a tab whose code comes in a later block (1.10.390): acme's
+     tab after F5 said "Reading…" for good - shown before loadAcmeLog was
+     read, so nothing was asked. Asked now, unless it was asked already. */
+  if (typeof TAB !== 'undefined' && TAB === 'acmelog' && !AM.asked) loadAcmeLog();
+  if (typeof TAB !== 'undefined' && TAB === 'windows' && WPAGE_SHOWN === 'ad25') winShowPage('ad25');
 }, 0);
 </script>
 </body>
