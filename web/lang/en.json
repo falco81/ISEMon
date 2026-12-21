@@ -3,8 +3,8 @@
   "code": "en",
   "name": "English",
   "english": "English",
-  "version": "1.10.388",
-  "made": "2026-12-16",
+  "version": "1.10.389",
+  "made": "2026-12-21",
   "about": "The words of the dashboard in English. Every other language file has the same IDs. Change \"text\", never \"source\": the source is what the page is looked through for."
  },
  "strings": {
@@ -643,6 +643,10 @@
   "s.a-copy-is-made-first-then.621a1075": {
    "source": "A copy is made first, then what you ticked is emptied and the file rebuilt. You can close this and it carries on.",
    "text": "A copy is made first, then what you ticked is emptied and the file rebuilt. You can close this and it carries on."
+  },
+  "s.a-copy-is-made-first-then.9b1e723a": {
+   "source": "A copy is made first, then what acme sent is emptied and the file rebuilt. You can close this and it carries on.",
+   "text": "A copy is made first, then what acme sent is emptied and the file rebuilt. You can close this and it carries on."
   },
   "s.a-copy-of-the-database-is.78410b34": {
    "source": "A copy of the database is made first, so this can be undone by restoring it.",
@@ -9104,6 +9108,14 @@
    "source": "Erase the story of every ban: when it started, what earned it, when it ended. Whoever is banned now stays banned, but the ladder counts this history, so everybody starts again at the bottom step.",
    "text": "Erase the story of every ban: when it started, what earned it, when it ended. Whoever is banned now stays banned, but the ladder counts this history, so everybody starts again at the bottom step."
   },
+  "s.erase-what-acme-sent.4576e31b": {
+   "source": "Erase what acme sent…",
+   "text": "Erase what acme sent…"
+  },
+  "s.erase-what-acme-sent.7257850e": {
+   "source": "Erase what acme sent?",
+   "text": "Erase what acme sent?"
+  },
   "s.erase-what-is-ticked.f3a8f43c": {
    "source": "Erase what is ticked…",
    "text": "Erase what is ticked…"
@@ -9119,6 +9131,10 @@
   "s.erasing-the-ise-records-does.f4b58005": {
    "source": "Erasing the ISE records does",
    "text": "Erasing the ISE records does"
+  },
+  "s.erasing-what-acme-sent.e381a59e": {
+   "source": "Erasing what acme sent",
+   "text": "Erasing what acme sent"
   },
   "s.eritrea.18740af5": {
    "source": "Eritrea",
@@ -9387,6 +9403,10 @@
   "s.every-certificate-acme-issued-renewed-deployed.5369d547": {
    "source": "every certificate acme issued, renewed, deployed, let run out or failed with - and, where it sends them, its sign-ins and settings",
    "text": "every certificate acme issued, renewed, deployed, let run out or failed with - and, where it sends them, its sign-ins and settings"
+  },
+  "s.every-certificate-renewal-deployment-and-failure.e674ba83": {
+   "source": "Every certificate, renewal, deployment and failure acme sent, its jobs step by step and what it synced - what the acme tab shows. Erasing it empties the acme tab; your settings, the encrypted receiving and the files rsyslog wrote are not touched.",
+   "text": "Every certificate, renewal, deployment and failure acme sent, its jobs step by step and what it synced - what the acme tab shows. Erasing it empties the acme tab; your settings, the encrypted receiving and the files rsyslog wrote are not touched."
   },
   "s.every-certificate.333ac1d1": {
    "source": "every certificate",
@@ -13815,6 +13835,10 @@
   "s.in-that-directory.a4a1e9a3": {
    "source": "in that directory",
    "text": "in that directory"
+  },
+  "s.in-the-database-now.c06724fe": {
+   "source": "in the database now.",
+   "text": "in the database now."
   },
   "s.in-the-directory.f4cf8c12": {
    "source": "In the directory",
@@ -20672,6 +20696,10 @@
    "source": "Nothing kept.",
    "text": "Nothing kept."
   },
+  "s.nothing-kept.f64e60e5": {
+   "source": "Nothing kept",
+   "text": "Nothing kept"
+  },
   "s.nothing-knocks-for-it-that-is.1947ff21": {
    "source": "✓ Nothing knocks for it that is not forwarded.",
    "text": "✓ Nothing knocks for it that is not forwarded."
@@ -22159,6 +22187,10 @@
   "s.only-a-full-administrator-may-change.ba6e5f9c": {
    "source": "Only a full administrator may change the network.",
    "text": "Only a full administrator may change the network."
+  },
+  "s.only-a-full-administrator-may-erase.2d4e266f": {
+   "source": "Only a full administrator may erase.",
+   "text": "Only a full administrator may erase."
   },
   "s.only-a-full-administrator-may-look.c40154db": {
    "source": "Only a full administrator may look for updates or update this server.",
@@ -24928,6 +24960,14 @@
    "source": "Read acme’s jobs, step by step",
    "text": "Read acme’s jobs, step by step"
   },
+  "s.read-acme-s-log-is-on.13905acb": {
+   "source": "Read acme’s log is on: erased now, whatever is still in the files is read again from the beginning. Switch it off and save first to be rid of it.",
+   "text": "Read acme’s log is on: erased now, whatever is still in the files is read again from the beginning. Switch it off and save first to be rid of it."
+  },
+  "s.read-acme-s-log-is.e4463c7d": {
+   "source": "Read acme’s log is",
+   "text": "Read acme’s log is"
+  },
   "s.read-acme-s-log.1c15d105": {
    "source": "Read acme’s log",
    "text": "Read acme’s log"
@@ -26151,6 +26191,10 @@
   "s.routingmark.e46bc0fe": {
    "source": "routingmark",
    "text": "routingmark"
+  },
+  "s.row-s-every-certificate-renewal-deployment.0a517905": {
+   "source": "row(s): every certificate, renewal, deployment and failure acme sent, its jobs and what it synced. The acme tab is empty afterwards.",
+   "text": "row(s): every certificate, renewal, deployment and failure acme sent, its jobs and what it synced. The acme tab is empty afterwards."
   },
   "s.row.9bf7a8e8": {
    "source": "Row",
@@ -30132,6 +30176,10 @@
    "source": "The acme logs",
    "text": "The acme logs"
   },
+  "s.the-acme-tab-is-empty.c1846934": {
+   "source": "- the acme tab is empty.",
+   "text": "- the acme tab is empty."
+  },
   "s.the-address-and-port-inside-the.fc563dec": {
    "source": "the address and port inside the destination was made (a dst-nat)",
    "text": "the address and port inside the destination was made (a dst-nat)"
@@ -33996,6 +34044,10 @@
    "source": "the records read from a tac_plus server’s logs",
    "text": "the records read from a tac_plus server’s logs"
   },
+  "s.the-records-read-from-the-acme.d4dd01d6": {
+   "source": "the records read from the acme logs",
+   "text": "the records read from the acme logs"
+  },
   "s.the-records-read-from-the-eduroam.24ffb244": {
    "source": "the records read from the eduroam logs",
    "text": "the records read from the eduroam logs"
@@ -35851,6 +35903,10 @@
   "s.this-dump-was-taken-off-a.b457d7f2": {
    "source": "This dump was taken off a different engine from the one this installation is on now, so it cannot be put back here. Put that engine back on, or use a copy — a copy goes into any of the three.",
    "text": "This dump was taken off a different engine from the one this installation is on now, so it cannot be put back here. Put that engine back on, or use a copy — a copy goes into any of the three."
+  },
+  "s.this-erases-for-good.01d4d192": {
+   "source": "This erases, for good,",
+   "text": "This erases, for good,"
   },
   "s.this-erases-for-good.60718b5a": {
    "source": "This erases, for good:",
@@ -38216,9 +38272,9 @@
    "source": "What acme sees here",
    "text": "What acme sees here"
   },
-  "s.what-acme-sent.e6c3a245": {
-   "source": "what acme sent",
-   "text": "what acme sent"
+  "s.what-acme-sent-kept-here.3f2533c2": {
+   "source": "What acme sent, kept here",
+   "text": "What acme sent, kept here"
   },
   "s.what-acme-the-certificate-manager-sent.9f12148f": {
    "source": "What acme - the certificate manager - sent here: every certificate as it stands, when each runs out, where it went, what failed, its targets and its nodes, and every line it sent. There while Settings → The acme logs is on.",
@@ -39299,6 +39355,10 @@
   "s.what.a110e6b9": {
    "source": "what",
    "text": "what"
+  },
+  "s.whatever-is-still-in-the-files.4d9c5650": {
+   "source": ": whatever is still in the files is read again from the beginning.",
+   "text": ": whatever is still in the files is read again from the beginning."
   },
   "s.whatever-it-did.7e132808": {
    "source": "whatever it did",
@@ -41335,6 +41395,10 @@
   "s.your-accounts-every-setting-and-the.87910f11": {
    "source": "Your accounts, every setting and the whitelist are never touched by this.",
    "text": "Your accounts, every setting and the whitelist are never touched by this."
+  },
+  "s.your-accounts-every-setting-the-encrypted.73759ed1": {
+   "source": "Your accounts, every setting, the encrypted receiving and the files rsyslog wrote are not touched.",
+   "text": "Your accounts, every setting, the encrypted receiving and the files rsyslog wrote are not touched."
   },
   "s.your-domain-at-desec-example-dedyn.40fd5238": {
    "source": "Your domain at deSEC, example.dedyn.io (free) or one of your own whose DNS is there. The records go into it; your DNS has a CNAME to it for the name - In your DNS above says which.",

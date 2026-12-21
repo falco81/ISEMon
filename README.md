@@ -372,6 +372,19 @@ working.
 
 ## Version
 
+1.10.389
+
+- **Erase what acme sent from its own page** (test/fixes389_acmeerase.py):
+  Settings → The acme logs has a card, *What acme sent, kept here*, with how
+  many rows are kept and **Erase what acme sent…** - every certificate,
+  renewal, deployment and failure acme sent, its jobs and what it synced,
+  the acme tab empty afterwards. The same erasing as Settings → The
+  database (a copy of the database first, a full administrator's), which
+  had it under a name nobody looking for acme would find: it is now *the
+  records read from the acme logs*. Settings, the encrypted receiving and
+  the files rsyslog wrote are not touched; with acme's log still being
+  read, the card says that what is in the files is read again.
+
 1.10.388
 
 - **Signing in from Active Directory without asking for every group**

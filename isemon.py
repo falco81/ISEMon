@@ -45,7 +45,7 @@ dashboard reads. Every part of it is also a command:
 """
 
 # Bumped by hand with every change to this file.
-__version__ = '1.10.388'
+__version__ = '1.10.389'
 # How far back it is safe to go from this version (1.10.232): the oldest one
 # that can still run on a database this version has used - the same tables,
 # the same columns, nothing written that it would misread. Going back to it
@@ -48348,7 +48348,7 @@ class Storage(object):
         # What acme - the certificate manager - sent (1.10.287): never
         # judged; erased, its logs are read again from their beginning.
         'acmelog': {
-            'name': 'what acme sent',
+            'name': 'the records read from the acme logs',
             'says': 'Every line acme - the certificate manager - sent: what happened to '
                     'each certificate and, where it sends them, its sign-ins and settings. '
                     'None of it is judged. Erasing it also forgets where acme\u2019s logs '

@@ -5689,6 +5689,7 @@ function srcText(el) {
   #otptls-card .btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
   #otptls-card .btn.primary:hover:not(:disabled){background:#388bfd;border-color:#388bfd;color:#fff}
   #acmetls-card{margin-top:16px}
+  #acmedata-card{margin-top:16px}
   #at-host > .note{margin:0 0 12px}
   #at-host .pw-head{margin-top:4px}
   #at-host .net-facts{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
@@ -8183,6 +8184,16 @@ auditpol /set /subcategory:"Logon" /success:enable /failure:enable</pre>
         input on 514 keeps working for any node not switched over yet, and what arrives is filed
         in the same folders - nothing about reading the logs changes.</p>
       <div id="at-host"></div>
+    </div>
+    <!-- What acme sent, kept here: erased from its own page (1.10.389) -
+         the same erasing as Settings -> The database, one group of it. -->
+    <div class="card full wr" id="acmedata-card">
+      <h2>What acme sent, kept here</h2>
+      <p class="note">Every certificate, renewal, deployment and failure acme sent, its jobs
+        step by step and what it synced - what the acme tab shows. Erasing it empties the acme
+        tab; your settings, the encrypted receiving and the files rsyslog wrote are not
+        touched.</p>
+      <div id="ad-host"></div>
     </div>
   </div>
 
@@ -35808,6 +35819,7 @@ function showPane(name, quietly) {
   if (name === 'tls' && typeof osrLoad === 'function') osrLoad();
   if (name === 'otp' && typeof loadOtpTls === 'function') loadOtpTls();
   if (name === 'acmelog' && typeof loadAcmeTls === 'function') loadAcmeTls();
+  if (name === 'acmelog' && typeof loadAcmeData === 'function') loadAcmeData();
   if (name === 'osup' && typeof loadOsup === 'function') loadOsup();
   else if (typeof ouPoll === 'function') ouPoll(false);
   if (name === 'backup' && typeof loadRbackup === 'function') loadRbackup();
@@ -55375,6 +55387,57 @@ function loadAcmeTls() {
       api('acmetls', {action: 'refresh'}).then(function () { atPoll(true); }).catch(function () {});
     }
     atPoll(atPending());
+  }).catch(oops);
+}
+/* What acme sent, kept here, and the one button that erases it (1.10.389):
+   the group `acmelog` of Settings -> The database, a copy of the database
+   made first, as there. */
+function loadAcmeData() {
+  var host = $('ad-host');
+  if (!host) return;
+  api('db-erasable').then(function (d) {
+    clear(host);
+    var g = (d.groups || []).filter(function (x) { return x.key === 'acmelog'; })[0];
+    if (!g) return;
+    var on = settingByKey('acmelog');
+    on = !!(on && Number(on.value));
+    var row = el('p', 'note');
+    row.appendChild(el('b', '', g.rows ? num(g.rows) + ' row(s)' : 'Nothing kept'));
+    row.appendChild(document.createTextNode(' '));
+    row.appendChild(el('span', 'muted', g.rows ? 'in the database now.' : '- the acme tab is empty.'));
+    host.appendChild(row);
+    if (on && g.rows) {
+      host.appendChild(el('p', 'note warn', 'Read acme\u2019s log is on: erased now, whatever is still in the files is read again from the beginning. Switch it off and save first to be rid of it.'));
+    }
+    var b = el('button', 'btn cmd danger', 'Erase what acme sent\u2026');
+    b.type = 'button';
+    b.dataset.icon = 'trash';
+    b.id = 'ad-erase';
+    b.disabled = !ADMIN || !g.rows;
+    if (!ADMIN) b.title = 'Only a full administrator may erase.';
+    b.onclick = function () {
+      confirmThen('Erase what acme sent?',
+        '<p>This erases, for good, <b>' + num(g.rows) + '</b> row(s): every certificate, '
+        + 'renewal, deployment and failure acme sent, its jobs and what it synced. The acme '
+        + 'tab is empty afterwards.</p>'
+        + (on ? '<p class="ask-what">Read acme\u2019s log is <b>on</b>: whatever is still in the '
+                + 'files is read again from the beginning.</p>' : '')
+        + '<p><b>Your accounts, every setting, the encrypted receiving and the files '
+        + 'rsyslog wrote are not touched.</b></p>'
+        + '<p class="muted">A copy of the database is made first, so this can be undone by '
+        + 'restoring it.</p>',
+        'Erase it', function () {
+          api('db-erase', {groups: ['acmelog'], tidy: true, copy: true}).then(function (r) {
+            watchJob(r.job, 'Erasing what acme sent', function () {
+              setTimeout(loadAcmeData, 16000);
+              loadAcmeData();
+            }, 'A copy is made first, then what acme sent is emptied and the file rebuilt. '
+             + 'You can close this and it carries on.');
+          }).catch(oops);
+        }, true);
+    };
+    host.appendChild(b);
+    dressButtons(host);
   }).catch(oops);
 }
 function atPending() { return !!(AT.d && ((AT.d.pending || []).length || AT.d.busy)); }
