@@ -45,7 +45,7 @@ dashboard reads. Every part of it is also a command:
 """
 
 # Bumped by hand with every change to this file.
-__version__ = '1.10.390'
+__version__ = '1.10.391'
 # How far back it is safe to go from this version (1.10.232): the oldest one
 # that can still run on a database this version has used - the same tables,
 # the same columns, nothing written that it would misread. Going back to it
@@ -26787,6 +26787,33 @@ TUNE_MARIA_NAMES = ('innodb_buffer_pool_size', 'innodb_log_file_size', 'innodb_i
                     'innodb_write_io_threads', 'tmp_table_size', 'max_heap_table_size')
 
 
+def tune_cache_want(engine, ram, local=True):
+    """The server's own cache that tuning asks for on a machine of `ram`
+    bytes - shared_buffers, or MariaDB's buffer pool - before what is free
+    right now is counted (1.10.391). The same sums as `tune_plan_pg` and
+    `tune_plan_maria`, so the database page does not ask for more than the
+    tuning gives."""
+    R = int(ram)
+    if engine == 'postgres':
+        sb = min(32 * TUNE_GB, R // 4)
+        if local:
+            sb = min(sb, int((R - TUNE_BESIDE) * 0.4))
+        return tune_round(sb, 128 * TUNE_MB)
+    bp = R * 0.5 if local else R * 0.6
+    if local:
+        bp = min(bp, R - TUNE_BESIDE)
+    return tune_round(int(bp), 128 * TUNE_MB)
+
+
+def tune_ram_for(engine, cache, local=True):
+    """The least memory, in whole gigabytes, on which tuning gives the
+    server `cache` bytes of its own."""
+    for gb in range(1, 513):
+        if tune_cache_want(engine, gb * TUNE_GB, local) >= cache:
+            return gb
+    return None
+
+
 def tune_plan_pg(m, server, local=True, free=None):
     """PostgreSQL's settings for a machine: `m` is {'ram', 'cpus', 'disk',
     'avail'}, `server` what each setting is now (see `tune_settings`).
@@ -48597,9 +48624,19 @@ class Storage(object):
             except (ValueError, OSError, AttributeError):
                 ram = None
         low = bool(cache and cache < 1024 ** 3 and size > 4 * 1024 ** 3)
+        # Too small for the database, but as much as this machine can give
+        # it: tuning leaves it as it is, so "tune it" was a request nothing
+        # could answer - a VM given less memory said it for good (1.10.391).
+        # Said instead as what it is: the machine needs more memory.
+        small = None
+        if low and ram:
+            give = tune_cache_want(name, ram)
+            if cache >= give - 64 * 1024 ** 2:
+                low = False
+                small = {'need': tune_ram_for(name, 1024 ** 3)}
         return {'engine': 'PostgreSQL' if name == 'postgres' else 'MariaDB',
                 'setting': 'shared_buffers' if name == 'postgres' else 'innodb_buffer_pool_size',
-                'cache': cache, 'size': size, 'ram': ram, 'low': low,
+                'cache': cache, 'size': size, 'ram': ram, 'low': low, 'small': small,
                 'doc': 'docs/postgresql-tuning.md' if name == 'postgres' else ''}
 
     def server_local_kept(self):

@@ -3,7 +3,7 @@
   "code": "cs",
   "name": "Čeština",
   "english": "Czech",
-  "version": "1.10.390",
+  "version": "1.10.391",
   "made": "2026-10-02",
   "about": "Texty dashboardu v češtině. Stejná ID jako en.json; měňte jen \"text\", nikdy \"source\". Prázdný text znamená: zobrazit anglicky."
  },
@@ -3031,6 +3031,10 @@
   "s.allowed.c3de44d5": {
    "source": "allowed",
    "text": "povoleno"
+  },
+  "s.allows-the-system-and-isemon-need.48a7ad77": {
+   "source": "allows: the system and isemon need the rest, and tuning leaves it as it is. Its indexes do not fit, so writing at thousands of lines a second waits for the disk.",
+   "text": "dovoluje: zbytek potřebuje systém a isemon a ladění to nechá, jak to je. Indexy se do ní nevejdou, takže zápis tisíců řádků za sekundu čeká na disk."
   },
   "s.already-banned.a3f6534b": {
    "source": "(already banned)",
@@ -12083,6 +12087,10 @@
   "s.give-the-disk-back.eb52259c": {
    "source": "Give the disk back",
    "text": "Vrátit místo na disku"
+  },
+  "s.give-the-machine.9cc08fd7": {
+   "source": "Give the machine",
+   "text": "Dejte stroji"
   },
   "s.give-the-order-up.08fbe92c": {
    "source": "Give the order up",
@@ -21216,6 +21224,10 @@
    "source": "of its own in memory (",
    "text": "vlastní paměti ("
   },
+  "s.of-memory-or-more-then-tune.cc3e87ac": {
+   "source": "of memory or more, then tune it again.",
+   "text": "paměti nebo víc a pak ho znovu vylaďte."
+  },
   "s.of-the-account.2d3a0350": {
    "source": "of the account.",
    "text": "účtu."
@@ -29859,6 +29871,10 @@
   "s.that-file-is-too-big.3e63d759": {
    "source": "that file is too big",
    "text": "ten soubor je příliš velký"
+  },
+  "s.that-is-as-much-as-this.cb3e51f2": {
+   "source": "That is as much as this machine’s",
+   "text": "To je tolik, kolik paměť tohoto stroje"
   },
   "s.that-is-done-with-a-post.4baad9f5": {
    "source": "that is done with a POST",

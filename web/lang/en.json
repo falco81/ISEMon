@@ -3,8 +3,8 @@
   "code": "en",
   "name": "English",
   "english": "English",
-  "version": "1.10.390",
-  "made": "2026-12-21",
+  "version": "1.10.391",
+  "made": "2026-12-28",
   "about": "The words of the dashboard in English. Every other language file has the same IDs. Change \"text\", never \"source\": the source is what the page is looked through for."
  },
  "strings": {
@@ -3031,6 +3031,10 @@
   "s.allowed.c3de44d5": {
    "source": "allowed",
    "text": "allowed"
+  },
+  "s.allows-the-system-and-isemon-need.48a7ad77": {
+   "source": "allows: the system and isemon need the rest, and tuning leaves it as it is. Its indexes do not fit, so writing at thousands of lines a second waits for the disk.",
+   "text": "allows: the system and isemon need the rest, and tuning leaves it as it is. Its indexes do not fit, so writing at thousands of lines a second waits for the disk."
   },
   "s.already-banned.a3f6534b": {
    "source": "(already banned)",
@@ -12083,6 +12087,10 @@
   "s.give-the-disk-back.eb52259c": {
    "source": "Give the disk back",
    "text": "Give the disk back"
+  },
+  "s.give-the-machine.9cc08fd7": {
+   "source": "Give the machine",
+   "text": "Give the machine"
   },
   "s.give-the-order-up.08fbe92c": {
    "source": "Give the order up",
@@ -21216,6 +21224,10 @@
    "source": "of its own in memory (",
    "text": "of its own in memory ("
   },
+  "s.of-memory-or-more-then-tune.cc3e87ac": {
+   "source": "of memory or more, then tune it again.",
+   "text": "of memory or more, then tune it again."
+  },
   "s.of-the-account.2d3a0350": {
    "source": "of the account.",
    "text": "of the account."
@@ -29859,6 +29871,10 @@
   "s.that-file-is-too-big.3e63d759": {
    "source": "that file is too big",
    "text": "that file is too big"
+  },
+  "s.that-is-as-much-as-this.cb3e51f2": {
+   "source": "That is as much as this machine’s",
+   "text": "That is as much as this machine’s"
   },
   "s.that-is-done-with-a-post.4baad9f5": {
    "source": "that is done with a POST",

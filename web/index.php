@@ -2801,6 +2801,7 @@ function srcText(el) {
   .st-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
   .st-sub{font-size:11.5px;color:var(--tx-mut);line-height:1.4}
   .st-sub.bad,.note.bad{color:var(--crit)}
+  #db-disk .note.warn{color:var(--warn)}
   .st-strong{color:var(--tx);font-weight:600}
   .st-wrap{overflow-wrap:anywhere;word-break:break-word}
   .tag.dim.mono,.st-opts .tag{text-transform:none;letter-spacing:0}
@@ -42196,6 +42197,30 @@ function drawDisk(d) {
       go.onclick = openTune;
       host.appendChild(go);
     }
+  } else if (cache && cache.small) {
+    /* As much as this machine can give it (1.10.391): tuning leaves it as it
+       is, so it is not asked for - what would help is more memory. */
+    var few = el('p', 'note warn');
+    few.appendChild(el('b', '', cache.engine));
+    few.appendChild(document.createTextNode(' keeps '));
+    few.appendChild(el('b', '', bytes(cache.cache)));
+    few.appendChild(document.createTextNode(' of its own in memory ('));
+    few.appendChild(el('span', 'mono', cache.setting));
+    few.appendChild(document.createTextNode(') for a database of '));
+    few.appendChild(el('b', '', bytes(cache.size)));
+    few.appendChild(document.createTextNode('. '));
+    few.appendChild(document.createTextNode('That is as much as this machine\u2019s '));
+    few.appendChild(el('b', '', bytes(cache.ram)));
+    few.appendChild(document.createTextNode(' allows: the system and isemon need the rest, '
+      + 'and tuning leaves it as it is. Its indexes do not fit, so writing at thousands '
+      + 'of lines a second waits for the disk.'));
+    if (cache.small.need) {
+      few.appendChild(document.createTextNode(' '));
+      few.appendChild(document.createTextNode('Give the machine '));
+      few.appendChild(el('b', '', bytes(cache.small.need * 1073741824)));
+      few.appendChild(document.createTextNode(' of memory or more, then tune it again.'));
+    }
+    host.appendChild(few);
   }
   if (!disk.total) {
     host.appendChild(el('p', 'note', 'The disk this is on could not be measured.'));

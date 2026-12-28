@@ -1355,6 +1355,9 @@
 :where(html[data-look="spectro"]) .note.bad {
   color: var(--crit);
 }
+:where(html[data-look="spectro"]) #db-disk .note.warn {
+  color: var(--warn);
+}
 :where(html[data-look="spectro"]) .st-strong {
   color: var(--tx);
   font-weight: 600;

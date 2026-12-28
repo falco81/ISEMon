@@ -372,6 +372,19 @@ working.
 
 ## Version
 
+1.10.391
+
+- **"Tune it" only where tuning gives more** (test/fixes391_dbcache.py): a
+  machine of 1.7 GB with a database of 6 GB had, in red on Settings → The
+  database, PostgreSQL's 128 MB *does not fit - Tune it*, and tuning said
+  every setting was right: on that machine the system and isemon need the
+  rest. The red note and its button now come only where tuning would give
+  the server more (the same sums as the tuning, `tune_cache_want`); where it
+  cannot, an amber note says the cache is as much as the machine allows and
+  how much memory would do - 5 GB or more for PostgreSQL, 3 GB for MariaDB.
+  A server on another machine, whose memory is not known here, is told to
+  tune as before.
+
 1.10.390
 
 - **The acme tab after F5** (test/fixes390_acmef5.py): opened straight at
